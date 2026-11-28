@@ -2,7 +2,23 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
-## 最近一次执行: 2026-11-26 10:04
+## 最近一次执行: 2026-11-27 07:26
+
+**结果**: ✅ 成功（耗时 2m52s）
+- Remote OK: 100 / Remotive: 16 / 远程岛: 150
+- who-is-hiring: 436（含联系方式 436）
+- V2EX: 0（跳过 20 个非今日帖子）
+- 智联招聘: 28 / 远程.work: 38（共发现 42 链接）/ 远程工作网: 800（40/40 页有效）
+- Working Nomads: 37 / Himalayas: 100
+- **时效过滤(>89天)**: 丢弃 CN=383, Global=0
+- **汇总**: CN=1318, Global=2000（基线 CN=1295 → +23；Global 顶格不变）
+- CN 日期范围 2026-08-31 ~ 2026-11-27；CN/Global 均 0 重复 id、0 重复 sourceUrl、0 非法日期
+- **Git**: commit 2b6e1fc push 成功（23d388b..2b6e1fc, 3 files: jobs-cn.js / jobs-global.js / scrape.log），HEAD 与 origin/master 一致
+- **money.xlsx**: 正常，394KB；本次插入 0 条 V2EX + 5 条 who-is-hiring（去重后），save 秒级
+- **代理**: 7892 已在监听（PID 51379），v2ex 验证 200，无需重建桥
+- 精选/待审文件未改动；4 个 jobs-*.js 语法校验全部通过
+
+## 上一次执行: 2026-11-26 10:04
 
 **结果**: ⚠️ 数据抓取成功、Git 已推送；money.xlsx 环节故障并已修复
 - **汇总**: CN=1295, Global=2000（基线 CN=1269 → +26；Global 顶格不变）
