@@ -12,3 +12,6 @@ supabase/*.bak
 
 # 剥离敏感字段前的原文件备份
 *.bak
+
+# 本地开发 mock 数据：含真实联系方式，绝不入库/部署
+mock-job-access.js

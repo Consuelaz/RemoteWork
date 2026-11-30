@@ -1437,3 +1437,37 @@ body {
 .ad-slot ins.adsbygoogle[data-ad-status="unfilled"] {
   display: none !important;
 }
+
+/* ── 会员权益：联系方式解锁区 ── */
+.access-locked,
+.access-unlocked,
+.access-empty,
+.access-loading {
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.access-locked {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+.access-locked-icon { font-size: 20px; flex-shrink: 0; }
+.access-locked strong { color: #1e293b; display: block; margin-bottom: 2px; }
+.access-locked p { margin: 0; color: #64748b; }
+.access-unlocked {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+.access-unlocked-head { font-weight: 600; margin-bottom: 8px; }
+.access-line { margin: 6px 0; word-break: break-all; }
+.access-line a { color: #15803d; text-decoration: underline; font-weight: 500; }
+.access-empty { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.access-loading { background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; }
+.access-member-badge { display: inline-flex; align-items: center; padding: 10px 0; color: #15803d; font-weight: 600; }

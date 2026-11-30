@@ -238,6 +238,12 @@
   <!-- 账号与会员（必须在 app.js 之前加载） -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <!-- 本地开发 mock 权益数据：仅 localhost 加载（该文件已 gitignore，线上不请求、不 404） -->
+  <script>
+    if (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.LOCAL_MOCK) {
+      document.write('<script src="mock-job-access.js"><\/script>');
+    }
+  </script>
   <script src="auth.js"></script>
 
   <script src="jobs-featured.js"></script>

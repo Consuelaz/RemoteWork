@@ -659,26 +659,110 @@ function openModal(id) {
   renderJobAccess(job);
 }
 
-// ── 详情页底部按钮（所有岗位统一逻辑，无会员门控）──
-//   内推岗 → 加入社群内推；有申请链接 → 申请职位；都没有 → 查看原帖
+// ── 详情页底部按钮 + 会员权益 ──
+//   内推岗：会员 → 显示招聘方联系方式；非会员 → 引导开通会员（跳转 member.html）
+//   普通岗：有申请链接 → 申请职位；都没有 → 查看原帖
 const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
 ));
 
+// 联系方式纯文本 → 可点击链接（Telegram / 邮箱 / 微信 / 普通文本）
+function renderContactValue(contact, contactType) {
+  const raw = String(contact || '').trim();
+  if (!raw) return '';
+  const type = String(contactType || '').toLowerCase();
+  // "Telegram: @xxx" / "email:xxx" 这类带前缀的，拆出前缀与值
+  const m = raw.match(/^(telegram|email|微信|wechat|wx)\s*[:：]\s*(.+)$/i);
+  const value = m ? m[2].trim() : raw;
+  const label = m ? m[1] : (type === 'telegram' ? 'Telegram' : type === 'email' ? '邮箱' : type === 'wechat' ? '微信' : '联系方式');
+  if (/^@?[\w]{5,}$/.test(value) && (type === 'telegram' || /telegram/i.test(label))) {
+    const tg = value.startsWith('@') ? value.slice(1) : value;
+    return `<a href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">${escapeHtml(label)}：${escapeHtml(value)} ↗</a>`;
+  }
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return `<a href="mailto:${encodeURIComponent(value)}">${escapeHtml(label)}：${escapeHtml(value)} ↗</a>`;
+  }
+  return `<span>${escapeHtml(label)}：${escapeHtml(value)}</span>`;
+}
+
+const memberPageHTML = () =>
+  `<a href="member.html" class="btn btn-primary">开通会员，查看联系方式 →</a>`;
+
+// 带 contactUnlocked 标记的内推岗 = 联系方式已入库、走会员解锁；
+// 历史内推岗（无此标记）保持原逻辑：加入社群内推
+const isContactUnlockedJob = (job) => !!(job && job.canRefer && job.contactUnlocked === true);
+
 function defaultJobAction(job) {
   if (job.canRefer) {
-    return '<a href="community.html" target="_blank" class="btn btn-primary">加入社群内推 →</a>';
+    // 新岗走会员解锁；历史岗保持社群内推
+    return isContactUnlockedJob(job)
+      ? memberPageHTML()
+      : '<a href="community.html" target="_blank" class="btn btn-primary">加入社群内推 →</a>';
   }
   const url = job.applyUrl || job.sourceUrl || '#';
   const label = job.applyUrl ? '申请职位 →' : '查看原帖投递 →';
   return `<a href="${escapeHtml(url)}" target="_blank" class="btn btn-primary">${label}</a>`;
 }
 
-function renderJobAccess(job) {
+async function renderJobAccess(job) {
   const box = document.getElementById('modalAccess');
   const actions = document.getElementById('modalActions');
   if (!box || !actions) return;
   box.innerHTML = '';
+
+  // 历史内推岗：保持原逻辑，不显示会员门控区
+  if (job.canRefer && !isContactUnlockedJob(job)) {
+    actions.innerHTML =
+      defaultJobAction(job) +
+      '<button class="btn btn-outline" onclick="closeModal()">关闭</button>';
+    return;
+  }
+
+  // 新内推岗（contactUnlocked）：会员拉联系方式，非会员引导开通
+  if (isContactUnlockedJob(job)) {
+    const isMember = window.Auth && Auth.isMember();
+    if (!isMember) {
+      box.innerHTML = `<div class="access-locked">
+        <div class="access-locked-icon">🔒</div>
+        <div><strong>内推联系方式仅对会员开放</strong>
+        <p>开通会员后可直接查看招聘方联系方式，无需加入社群。</p></div>
+      </div>`;
+      actions.innerHTML = memberPageHTML() + '<button class="btn btn-outline" onclick="closeModal()">关闭</button>';
+      return;
+    }
+    // 会员：拉取联系方式（线上走 Supabase RPC，本地 mock 走 window.MOCK_JOB_ACCESS）
+    box.innerHTML = '<div class="access-loading">正在解锁联系方式…</div>';
+    actions.innerHTML = '<button class="btn btn-outline" onclick="closeModal()">关闭</button>';
+    try {
+      const access = (window.Auth && Auth.getJobAccess)
+        ? await Auth.getJobAccess([job.id]) : {};
+      const info = access[job.id];
+      const contactHTML = info && info.contact
+        ? renderContactValue(info.contact, info.contact_type)
+        : '';
+      const applyHTML = info && info.apply_url
+        ? `<a href="${escapeHtml(info.apply_url)}" target="_blank" rel="noopener">申请链接 ↗</a>`
+        : '';
+      if (contactHTML || applyHTML) {
+        box.innerHTML = `<div class="access-unlocked">
+          <div class="access-unlocked-head">✅ 已解锁 · 招聘方联系方式</div>
+          ${contactHTML ? `<div class="access-line">${contactHTML}</div>` : ''}
+          ${applyHTML ? `<div class="access-line">${applyHTML}</div>` : ''}
+        </div>`;
+        actions.innerHTML = (applyHTML
+          ? `<a href="${escapeHtml(info.apply_url)}" target="_blank" class="btn btn-primary">立即申请 →</a>`
+          : '<span class="access-member-badge">✓ 会员已解锁</span>') +
+          '<button class="btn btn-outline" onclick="closeModal()">关闭</button>';
+      } else {
+        box.innerHTML = `<div class="access-empty">该岗位暂未录入联系方式，我们会尽快补充。</div>`;
+      }
+    } catch (e) {
+      box.innerHTML = '<div class="access-empty">解锁失败，请稍后重试。</div>';
+    }
+    return;
+  }
+
+  // 普通岗：原有逻辑
   actions.innerHTML =
     defaultJobAction(job) +
     '<button class="btn btn-outline" onclick="closeModal()">关闭</button>';

@@ -16,6 +16,8 @@
 (function () {
   const cfg = window.SUPABASE_CONFIG || {};
   const DEV = () => !!cfg.DEV_ACTIVE;
+  // 本地强制 mock 模式（仅 localhost）：跳过 Supabase，用本地 mock 权益数据
+  const MOCK = () => !!cfg.LOCAL_MOCK;
 
   let client = null;
   if (cfg.URL && cfg.ANON_KEY && window.supabase && window.supabase.createClient) {
@@ -163,6 +165,10 @@
 
   // ── 会员状态 ──
   async function refreshMembership() {
+    if (MOCK()) {
+      state.membership = devRead(DEV_KEY_MEMBER, null);
+      return state.membership;
+    }
     if (DEV() && !client) {
       state.membership = devRead(DEV_KEY_MEMBER, null);
       return state.membership;
@@ -182,6 +188,27 @@
   async function init() {
     state.loading = true;
     try {
+      // 本地 mock 模式：登录由 UI（devLogin）驱动，不自动登录；
+      // URL 参数 ?mockMember=1/0 仅用于快速切换会员态（供列表页测试）。
+      if (MOCK()) {
+        state.user = devRead(DEV_KEY_USER, null);
+        if (cfg.MOCK_MEMBER === true) {
+          state.membership = {
+            plan: 'monthly',
+            expires_at: new Date(Date.now() + 30 * 86400000).toISOString(),
+            is_active: true,
+          };
+          devWrite(DEV_KEY_MEMBER, state.membership);
+        } else if (cfg.MOCK_MEMBER === false) {
+          state.membership = null;
+          localStorage.removeItem(DEV_KEY_MEMBER);
+        } else {
+          state.membership = devRead(DEV_KEY_MEMBER, null);
+        }
+        state.loading = false;
+        emit();
+        return;
+      }
       // 先把邮件链接带回的 token 换成 session（可能落在任意页面）
       if (client) await consumeEmailCallback();
       if (DEV() && !client) {
@@ -240,6 +267,7 @@
     async sendLoginLink(email) {
       const e = normalizeEmail(email);
       if (!e) return { ok: false, error: '请输入正确的邮箱地址' };
+      if (MOCK()) return devLogin(e);
       if (DEV() && !client) return devLogin(e);
       if (!client) return { ok: false, error: '未配置 Supabase，请填写 config.js' };
       const { error } = await client.auth.signInWithOtp({
@@ -256,6 +284,14 @@
     signInWithMagicLink(email) { return this.sendLoginLink(email); },
 
     async signOut() {
+      if (MOCK()) {
+        localStorage.removeItem(DEV_KEY_USER);
+        localStorage.removeItem(DEV_KEY_MEMBER);
+        state.user = null;
+        state.membership = null;
+        emit();
+        return;
+      }
       if (DEV() && !client) {
         localStorage.removeItem(DEV_KEY_USER);
         localStorage.removeItem(DEV_KEY_MEMBER);
@@ -271,6 +307,7 @@
     },
 
     async redeem(code) {
+      if (MOCK()) return devRedeem(code);
       if (DEV() && !client) return devRedeem(code);
       if (!client) return { ok: false, error: '未配置 Supabase' };
       const { data, error } = await client.rpc('redeem_code', { p_code: code });
@@ -295,6 +332,15 @@
     async getJobAccess(jobIds) {
       const ids = (jobIds || []).filter(Boolean);
       if (!ids.length) return {};
+      // 本地 mock：从 window.MOCK_JOB_ACCESS（本地生成，不入库）读取真实 CSV 数据
+      if (MOCK()) {
+        if (!Auth.isMember()) return {};
+        const src = window.MOCK_JOB_ACCESS || {};
+        return ids.reduce((acc, id) => {
+          if (src[id]) acc[id] = src[id];
+          return acc;
+        }, {});
+      }
       if (DEV() && !client) {
         // 本地模拟：直接返回假数据，用来看 UI
         if (!Auth.isMember()) return {};
