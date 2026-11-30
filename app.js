@@ -725,7 +725,7 @@ async function renderJobAccess(job) {
       box.innerHTML = `<div class="access-locked">
         <div class="access-locked-icon">🔒</div>
         <div><strong>内推联系方式仅对会员开放</strong>
-        <p>开通会员后可直接查看招聘方联系方式，无需加入社群。</p></div>
+        <p>开通会员后可直接查看招聘方联系方式，还可加入远程工作者互助社群。</p></div>
       </div>`;
       actions.innerHTML = memberPageHTML() + '<button class="btn btn-outline" onclick="closeModal()">关闭</button>';
       return;
