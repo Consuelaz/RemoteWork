@@ -82,7 +82,9 @@
     </p>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Supabase SDK：本地优先（免 CDN 被墙），失败才回退 CDN -->
+  <script src="supabase-js.js"></script>
+  <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
   <script src="config.js"></script>
   <script src="auth.js"></script>
   <script src="account.js"></script>

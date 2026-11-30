@@ -236,7 +236,9 @@
   </div>
 
   <!-- 账号与会员（必须在 app.js 之前加载） -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Supabase SDK：本地优先（免 CDN 被墙），失败才回退 CDN -->
+  <script src="supabase-js.js"></script>
+  <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
   <script src="config.js"></script>
   <!-- 本地开发 mock 权益数据：仅 localhost 加载（该文件已 gitignore，线上不请求、不 404） -->
   <script>
