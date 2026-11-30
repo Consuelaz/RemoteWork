@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Builders · 2026-12-01</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch { display: flex; gap: 4px; }
+        .lang-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
+        .audio-controls { display: flex; gap: 8px; align-items: center; }
+        .audio-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .audio-btn:hover { background: var(--tag-bg); }
+        .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .audio-btn svg { width: 13px; height: 13px; }
+        .voice-select {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+        .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+        .stats { font-size: 12px; color: var(--text-secondary); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .article:last-child { border-bottom: none; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .article-left { display: flex; align-items: center; gap: 12px; }
+        .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
+        .author-row { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #1c1917 0%, #57534e 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 11px; flex-shrink: 0;
+        }
+        .author-info { display: flex; flex-direction: column; }
+        .author-name { font-weight: 600; font-size: 13px; }
+        .author-handle { color: var(--accent); font-size: 12px; }
+        .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .article-actions { display: flex; gap: 6px; }
+        .action-btn {
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--tag-bg); }
+        .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn svg { width: 11px; height: 11px; }
+
+        .article-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
+        }
+        .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
+        .article-body { margin-left: 46px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .article-content.en { color: var(--text-secondary); }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
+        .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+        .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
+        .article-link:hover { text-decoration: underline; }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
+        .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+        .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
+        .archive-item:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; }
+            .hero, .archive-section { padding: 28px 20px 20px; }
+            .hero h1 { font-size: 1.4rem; }
+            .articles { padding: 0 20px 60px; }
+            .article-title, .article-body, .article-footer { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="audio-controls">
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
+            <button class="audio-btn" id="playAllBtn" onclick="playAll()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span id="playAllLabel">全文朗读</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="hero">
+        <p class="date" id="date-en">Tuesday, December 1, 2026</p>
+        <h1 id="title-zh">AI Builders 每日精选</h1>
+        <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
+    </header>
+
+    <!-- 文章列表 -->
+    <main class="articles">
+
+        <!-- 01 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">01</span>
+                    <div class="author-row">
+                        <div class="author-avatar">DA</div>
+                        <div class="author-info">
+                            <span class="author-name">Dario Amodei</span>
+                            <span class="author-handle">@DarioAmodei</span>
+                            <span class="author-bio">Anthropic 联合创始人兼 CEO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(1, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic Delays Next Model Pretraining to January as Amodei Calls for a Speed Limit on AI</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Amodei 在《We Must Pace the Frontier, Part 2》中宣布，下一代模型的预训练从 11 月推迟到明年 1 月，至少晚六周，理由是加固模型权重安全与对齐质量；同时暂停一款前沿模型的全面发布，并为每个新前沿模型设 14 天「冷静期」，期内不得用于改进下一代模型。过去几个月数十名强化学习、预训练、推理骨干被调往安全与监控团队，100 多人仍在调动中，内部已发现并修复逾 1.8 万个安全问题。他提出五项立法原则：强制测试、派驻独立评估员、为递归自我改进设 60-90 天等待期，并支持三项收紧对华芯片出口的法案。上市不到两周，股价当日不跌反涨。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Anthropic will push pretraining of its next frontier model from November to January - a delay of at least six weeks - and has paused the full release of one frontier model until abuse classifiers improve, Dario Amodei wrote in 'We Must Pace the Frontier, Part 2.' Every newly trained frontier model now sits through a 14-day cooling-off period before it can be used to improve its successor. Dozens of engineers from RL, pretraining and inference have been reassigned to alignment and monitoring, with more than 100 others in motion; Anthropic says it has found and fixed over 18,000 internal security issues. Amodei proposed five legislative principles - mandatory risk assessment, government testing, employee-level embedded evaluators, a 60-90 day wait on recursive self-improvement, and caps on frontier compute - and backed three bills tightening chip export controls to China.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>Anthropic</span><span>给 AI 限速</span></div>
+                <a href="https://darioamodei.com/post/we-must-pace-the-frontier" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">02</span>
+                    <div class="author-row">
+                        <div class="author-avatar">SA</div>
+                        <div class="author-info">
+                            <span class="author-name">Sam Altman &amp; Greg Brockman</span>
+                            <span class="author-handle">@OpenAI</span>
+                            <span class="author-bio">OpenAI 联合创始人</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(2, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">OpenAI Proposes Evolving Limits on Superintelligence and Publishes Its Perplexity Curve</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Amodei 发文五小时后，Altman 与 Brockman 联名发表《People must remain in control of the future》，提出两条原则：对超级智能相对人类的智能水平设定「可演进上限」；每跨越一道能力门槛前，必须先证明安全保障到位。文中少见的坦白是——即便完美对齐，远超人类理解的东西也可能超出控制，「我们宁愿永远不造出超级智能」。OpenAI 首次披露今年 9 月曾暂停最强模型的训练与评估以补安全，为此付出真实的竞争代价，并公开此前视为机密的困惑度曲线，提议以困惑度（GPT-3.5 交叉熵约 0.99、GPT-4 约 0.91、低于 0.8 对应网络与数学的变革性能力）作为行业共同的能力标尺。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Five hours after Amodei's essay, Sam Altman and Greg Brockman published 'People must remain in control of the future,' arguing for two principles: evolving limits on how intelligent superintelligence becomes relative to humans, and a requirement that labs demonstrate sufficient safeguards before crossing each capability threshold. 'Even if we succeed in building perfectly aligned AI, something vastly beyond our understanding may also be beyond our control,' they wrote, adding that OpenAI would rather never build superintelligence than surrender human control. The post discloses that OpenAI paused training and evaluation of its most capable models in September at a real competitive cost, and publishes its perplexity progress - GPT-3.5 near 0.99 cross-entropy, GPT-4 about 0.91, with sub-0.8 tied to transformative cyber and math capabilities - as a candidate shared yardstick.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>OpenAI</span><span>困惑度</span></div>
+                <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">03</span>
+                    <div class="author-row">
+                        <div class="author-avatar">AC</div>
+                        <div class="author-info">
+                            <span class="author-name">Anthropic Frontier Red Team</span>
+                            <span class="author-handle">@AnthropicAI</span>
+                            <span class="author-bio">Anthropic 前沿红队</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(3, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic Publishes Lattice-Cryptography Papers That Weaken Confidence in ML-KEM Foundations</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Anthropic 发布一组格密码理论研究论文，成果由一个尚未公开的 Claude 模型辅助得出。其中一篇提出一种量子算法，在求解 ML-KEM 与 ML-DSA 所依赖的部分结构化格问题上，渐进复杂度优于已知方案——代价是需要约 2.1 万量子比特，且只适用于远超现实规模的密钥，对现有部署不构成威胁。另外三篇论文反而提升了对非结构化格安全性的信心。密码事件审查小组 CIRG 的初步评估称，未发现针对主流格密码体系更优的经典攻击，也未找到攻击非结构性格的新型量子方法。Anthropic 已把草稿交外部密码学家与美国政府，并建议继续推进后量子迁移，采用混合加密与可快速切换的敏捷架构。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Anthropic published a set of theoretical lattice-cryptography papers produced with the help of an unreleased Claude model. One presents a quantum algorithm that is asymptotically faster than known methods at solving some structured-lattice problems underlying the ML-KEM and ML-DSA post-quantum standards - but only at key sizes far larger than anything deployed, and it would need on the order of 21,000 qubits. Anthropic says the result lowers its long-term confidence in structured lattices without threatening current systems; three companion papers raised its confidence in unstructured lattices. A preliminary review by the Cryptography Incident Review Group found no improved classical attack on mainstream lattice schemes and no new quantum attack on unstructured lattices. Drafts went to outside cryptographers and the US government; Anthropic recommends continuing migration with hybrid, crypto-agile designs.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>后量子密码</span><span>ML-KEM</span></div>
+                <a href="https://www.ithome.com/1/034/768.htm" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">04</span>
+                    <div class="author-row">
+                        <div class="author-avatar">SX</div>
+                        <div class="author-info">
+                            <span class="author-name">SpaceX AI</span>
+                            <span class="author-handle">@grok</span>
+                            <span class="author-bio">SpaceX 旗下 AI 产品线</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(4, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">SpaceX Renames Its $60 Billion Cursor Acquisition as Grok Build and Rewrites the Agents Window</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">8 月 14 日以 600 亿美元隐含股权估值被 SpaceX 收购的 Cursor，正式改名 Grok Build，独立品牌消失。官方称新版从零重写了智能体窗口，不再依赖 VS Code 内部架构，响应速度提升 3 倍，整体「快 3 到 10 倍」、内存占用更低，可支撑数十到数百个智能体并行；而这场重写本身就是用它自己完成的，数月工作量压缩到数周。终端版继续支持 Anthropic、Google 与开源模型，可导入 Claude Code 配置、接续 Codex 历史会话。被收购后头七周 Cursor 为 SpaceX 贡献 6.08 亿美元营收。12 月 7 日起 Slack/GitHub/Linear/Jira 里的 @Cursor 要改成 @Build；2027 年计划新增 10GW 算力并发射首颗 Starmind 卫星。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Cursor, acquired by SpaceX on August 14 at an implied $60 billion equity value, has been renamed Grok Build and folded into SpaceX's AI product line alongside Grok, Grok Bot, Grok API and Grok Origin. The headline change is a from-scratch rewrite of the Agents Window that drops the VS Code internals: SpaceX claims 3x faster response and '3-10x faster overall' with lower memory use, enough to run dozens or hundreds of parallel agents. The rewrite itself was done by a small team using multiple agents, compressing months of work into weeks. The terminal app still supports Anthropic, Google and open models and can resume Claude Code or Codex sessions. Cursor added $608 million of revenue in its first seven weeks under SpaceX. From December 7, @Cursor mentions become @Build.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>$60B</span><span>AI 编程</span></div>
+                <a href="https://www.ithome.com/1/034/760.htm" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">05</span>
+                    <div class="author-row">
+                        <div class="author-avatar">NV</div>
+                        <div class="author-info">
+                            <span class="author-name">NVIDIA / 黄仁勋</span>
+                            <span class="author-handle">@nvidia</span>
+                            <span class="author-bio">英伟达官方</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(5, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Nvidia Requires Overseas Neoclouds to Prove Where Their GPUs Are, on the Eve of Congress</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">在黄仁勋赴国会作证前夜，英伟达宣布扩大国家安全与出口管制合规计划：美国以外的新兴云厂商（neocloud）必须使用 Fleet Intelligence 工具，验证 GPU 的身份与实际所在地，以配合美国商务部 BIS 的稽核；该工具已覆盖逾 10 万颗数据中心 GPU，并将持续做出货后核验，确认芯片仍留在获批地点。公司新设首席合规官，直接向 CEO 与董事会汇报；安全官与全球情报及国家安全副总裁同样直报。英伟达还表示将配合商务部新的远程访问规则，堵住「境外通过云租算力」的口子。黄仁勋 12 月 1 日出席众议院三个委员会闭门会，12 月 3 日出席参议院银行委员会公开听证。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Nvidia expanded its national-security and export-control compliance program on the eve of CEO Jensen Huang's congressional appearances. Non-US neocloud providers will be required to run Nvidia's Fleet Intelligence tool, which verifies GPU identity and physical location for audits by the Commerce Department's BIS; it already covers more than 100,000 deployed data-center GPUs, and Nvidia will add post-shipment verification that hardware stays where it was approved to go. The company created a chief compliance officer reporting directly to the CEO and board, raised the security chief's reporting line, and appointed a global intelligence and national security VP. Nvidia also said it will align with Washington's new remote-access rules, closing the 'rent the compute from abroad' loophole. Huang briefs three House committees on December 1 and testifies before Senate Banking on December 3.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>NVIDIA</span><span>出口管制</span></div>
+                <a href="https://www.chinatimes.com/cn/realtimenews/20261130004651-260408" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">06</span>
+                    <div class="author-row">
+                        <div class="author-avatar">DP</div>
+                        <div class="author-info">
+                            <span class="author-name">Dwarkesh Patel</span>
+                            <span class="author-handle">@dwarkesh_sp</span>
+                            <span class="author-bio">Dwarkesh Podcast 主理人</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(6, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Kokotajlo and Ege Erdil Debate Whether We Get Superintelligence Before 2029</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">一场原本设定为辩论的对谈，最后变成了大量共识。Dwarkesh 请来 Daniel Kokotajlo 与 Ege Erdil，两人对「2029 年前是否出现能力超过任何人类专家的智能爆炸」给出的概率差距并不大——Ege 约 20%，Daniel 认为超过 50%，但都同意无论哪种结果，文明都必须认真对待。真正的分歧在于：未来的 AI（在数量与认知能力上都碾压人类）会如何对待我们，「现在的模型大体友善」这件事有多大的参考价值；以及错位本身会不会拖慢递归自我改进。两人一致认为，若最终需要全球条约，就应先停止对中国的对抗姿态。结尾各自给 2027 年下注：Daniel 押明年超级智能，Ege 中位数是全自动化 2040，但明年会出现能通关任何 Steam 游戏、以人类速度叠衣服的 AI。</p>
+                <p class="article-content en" data-lang="en" style="display:none">What was billed as a debate between Daniel Kokotajlo and Ege Erdil turned out to be mostly agreement. The crux they do differ on: the odds of an intelligence explosion producing AIs more competent than any human expert before 2029 - Ege puts it near 20%, Daniel above 50% - and both insist the situation is crazy enough that civilization needs an actual plan. They also disagree on how much weight to give the fact that today's models seem nice, given future AIs will swamp humans in population and cognitive power, and on whether misalignment itself will slow recursive self-improvement down. Both argue that if a global treaty is ever needed, the US should stop antagonizing China now. 'There is no plan, because people are in denial,' Kokotajlo says. For 2027, Daniel expects superintelligence; Ege's median for full automation is 2040 but he expects AIs that beat any Steam game and fold laundry at human speed.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>Dwarkesh</span><span>超级智能</span></div>
+                <a href="https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">07</span>
+                    <div class="author-row">
+                        <div class="author-avatar">AF</div>
+                        <div class="author-info">
+                            <span class="author-name">Andrey Fradkin × Martin Casado</span>
+                            <span class="author-handle">@a16z</span>
+                            <span class="author-bio">波士顿大学经济学家 × a16z 合伙人</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(7, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">a16z: Network Effects Are the Most Misused Word in Venture, and AI Labs Have No Moat Yet</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">用近 50 分钟，两人拆掉了硅谷最爱用的护城河话术。Fradkin 说，「网络效应」只在双边市场、通信网络和平台这三类业务里真正预测持久优势；普通 SaaS、多数「数据护城河」，尤其前沿实验室，都要用别的框架解释。Casado 的坦白更扎心：十年基础设施投资里，a16z 因为过度担心可防御性而错过了很多好公司，「在高速增长的市场里太早谈护城河非常危险」。他还补了一句：十年里没见过 AWS 把哪家基础设施公司做死，因为 AWS 选择当平台而不是复制每一个产品。Fradkin 预期基础模型厂商会像汽车工业一样从数百家收敛到少数几家，但警告任何人若以为经济模型能挑出赢家，都是在自欺。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Economist Andrey Fradkin and a16z's Martin Casado spend fifty minutes dismantling venture capital's favorite moat vocabulary. Fradkin argues 'network effect' only predicts durable advantage in a narrow set: two-sided marketplaces, communication networks and platforms. Plain SaaS, most 'data moats,' and especially frontier AI labs need a different explanation. Casado's confession lands harder - over a decade of infrastructure investing, a16z passed on many great companies out of worry about defensibility: 'it is also very dangerous to consider these things too early in growing markets.' He adds that he has never seen AWS put an infrastructure company out of business, because AWS chose to be a platform rather than clone every product. Fradkin expects foundation-model makers to consolidate like the auto industry, but warns that anyone who believes economic models can pick the winners is fooling himself.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>a16z</span><span>护城河</span></div>
+                <a href="https://a16z.com/podcasts/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">08</span>
+                    <div class="author-row">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <span class="author-name">Alex Matrosov</span>
+                            <span class="author-handle">@AnthropicAI</span>
+                            <span class="author-bio">Anthropic Frontier Red Team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(8, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">An 18-Year-Old Remote Code Execution Flaw in Server Firmware, Found by an Unreleased Claude</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Anthropic 用未公开的内部研究模型审 EDK II（支撑绝大多数服务器固件的开源项目）的网络代码，发现 CVE-2026-97631：TianoCore EDK II 网络启动驱动的远程代码执行漏洞，CVSS 4.0 评分 9.5。攻击者只需在机器 PXE 网络启动的几秒到几分钟窗口内投递一个构造的 ICMP 错误报文，就能在操作系统加载前、Secure Boot 生效前写入固件内存并执行代码。这段代码 2008 年 4 月引入，历经四次改版、多轮审计与模糊测试，在每一个 EDK II 版本里都存在，直到今年 10 月 15 日补丁合入；谷歌团队几乎同时独立发现了它。值得警惕的是：发现变快了，但固件更新要走完硅厂、IBV、OEM 层层分发，可能还要几个月——攻击者同样拿到了这份加速。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Using an unreleased internal research model, Anthropic audited the networking code of EDK II - the open-source project underpinning most server firmware - and found CVE-2026-97631, a remote code execution flaw in TianoCore's network-boot driver rated 9.5 under CVSS 4.0. An unauthenticated attacker who lands a crafted ICMP error message during the seconds-to-minutes window when a machine boots over PXE can corrupt firmware memory and run code before the OS loads and before Secure Boot applies. The bug dates to April 2008 and shipped in every EDK II release despite four maintainer revisions, security audits and fuzzing; NetworkPkg has had no designated owner since mid-2023. Anthropic's patch was merged October 15, and Google found the same flaw independently around the same time. Discovery now takes hours; firmware distribution still takes months - and attackers get the same speedup.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>CVE-2026-97631</span><span>固件安全</span></div>
+                <a href="https://www.anthropic.com/research/server-firmware-vulnerability" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+    </main>
+
+    
+        <!-- 历史存档 -->
+        <div class="archive-section">
+            <h3>📅 历史存档</h3>
+            <div class="archive-list">
+<a href="2026-11-30.html" class="archive-item">2026年11月30日</a>
+<a href="2026-11-29.html" class="archive-item">2026年11月29日</a>
+<a href="2026-11-27.html" class="archive-item">2026年11月27日</a>
+<a href="2026-11-26.html" class="archive-item">2026年11月26日</a>
+<a href="2026-11-25.html" class="archive-item">2026年11月25日</a>
+<a href="2026-11-24.html" class="archive-item">2026年11月24日</a>
+<a href="2026-11-23.html" class="archive-item">2026年11月23日</a>
+<a href="2026-11-20.html" class="archive-item">2026年11月20日</a>
+<a href="2026-11-19.html" class="archive-item">2026年11月19日</a>
+<a href="2026-11-17.html" class="archive-item">2026年11月17日</a>
+            </div>
+        </div>
+
+
+    <footer>
+        <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
+    </footer>
+
+    <script>
+        var LANG = 'zh';
+        var voices = [];
+        var isPlaying = false;
+        var currentUtterance = null;
+        var selectedVoice = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            var select = document.getElementById('voiceSelect');
+            select.innerHTML = '<option value="">默认语音</option>';
+            var zhGroup = document.createElement('optgroup');
+            zhGroup.label = '中文';
+            var enGroup = document.createElement('optgroup');
+            enGroup.label = 'English';
+            voices.forEach(function(v) {
+                var opt = document.createElement('option');
+                opt.value = v.name;
+                var label = v.name + (v.localService ? ' ★' : '');
+                opt.textContent = label;
+                if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
+                else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
+            });
+            if (zhGroup.children.length) select.appendChild(zhGroup);
+            if (enGroup.children.length) select.appendChild(enGroup);
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
+        }
+
+        document.getElementById('voiceSelect').addEventListener('change', function(e) {
+            selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
+        });
+
+        var LABELS = {
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
+        };
+
+        function setLang(lang) {
+            LANG = lang;
+            var ls = LABELS[lang];
+            document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+            document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+            document.getElementById('title-zh').textContent = ls.title;
+            document.getElementById('subtitle-zh').textContent = ls.subtitle;
+            document.getElementById('stats-zh').textContent = ls.stats;
+            document.getElementById('playAllLabel').textContent = isPlaying ? ls.stopAll : ls.playAll;
+            document.querySelectorAll('.action-btn').forEach(function(btn) {
+                var playing = btn.classList.contains('playing');
+                btn.querySelector('.btn-text').textContent = playing ? ls.stopBtn : ls.playBtn;
+            });
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            try { localStorage.setItem('ai-news-lang', lang); } catch(e) {}
+        }
+
+        function getTextForArticle(num, lang) {
+            var arts = document.querySelectorAll('.article');
+            if (!arts[num - 1]) return '';
+            var art = arts[num - 1];
+            var parts = [];
+            art.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) {
+                if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+            });
+            return parts.join('。');
+        }
+
+        function playArticle(num, btn) {
+            var text = getTextForArticle(num, LANG);
+            if (!text) return;
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
+                var ls = LABELS[LANG];
+                document.getElementById('playAllLabel').textContent = ls.playAll;
+                document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
+                return;
+            }
+            var ls = LABELS[LANG];
+            var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function playAll() {
+            var btn = document.getElementById('playAllBtn');
+            var label = document.getElementById('playAllLabel');
+            var ls = LABELS[LANG];
+            if (isPlaying) {
+                speechSynthesis.cancel();
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); label.textContent = ls.playAll;
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
+                return;
+            }
+            var texts = [];
+            document.querySelectorAll('.article').forEach(function(art) {
+                var parts = [];
+                art.querySelectorAll('[data-lang="' + LANG + '"]').forEach(function(el) {
+                    if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+                });
+                if (parts.length) texts.push(parts.join('。'));
+            });
+            var fullText = texts.join('。');
+            var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
+            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
+    </script>
+</body>
+</html>
