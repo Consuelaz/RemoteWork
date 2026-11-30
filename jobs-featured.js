@@ -29,6 +29,43 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261130-03',
+    'title': '【企业直招】【全职远程】自媒体运营 / 私域流量运营｜12K-25K',
+    'company': '私域流量运营团队',
+    'logo': '📣',
+    'category': '运营',
+    'tags': ['自媒体运营', '私域流量', '社群运营', '短视频', '抖音', '小红书', '用户转化', '远程', '全职', '内推岗'],
+    'salary': '12K-25K/月',
+    'location': '全国远程',
+    'date': '2026-11-30',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': '私域流量运营团队招聘自媒体运营 / 私域流量运营（全职远程），薪资 12K-25K（底薪 + 绩效奖金 + 补贴）。负责公域流量获取与私域用户转化：研究抖音、快手、小红书等平台流量规则，通过内容运营、话题互动、社群合作等合规方式获取精准用户，并完成公域用户向私域渠道的转化、标签分类与后续运营。要求有自媒体、短视频、社群运营或私域引流相关经验，熟悉主流平台内容生态与流量机制，网感强，具备数据分析能力，能根据数据调整策略，执行力高，对流量获取和用户转化有较强目标意识。',
+    'responsibilities': [
+      '研究不同平台的流量规则及用户群体，寻找适合业务的流量入口',
+      '通过内容运营、话题互动、社群合作等合规方式获取精准用户',
+      '持续测试不同内容形式及运营策略，提升有效流量获取效率',
+      '负责公域用户向私域渠道的转化',
+      '通过用户沟通、需求了解及服务跟进，提高有效用户转化率',
+      '配合团队完成用户标签分类、用户维护及后续运营'
+    ],
+    'requirements': [
+      '有自媒体运营、短视频运营、社群运营或私域引流相关经验',
+      '熟悉抖音、快手、小红书等平台的内容生态及流量机制',
+      '具备较强的网感，能够独立策划内容及寻找流量入口',
+      '具备一定的数据分析能力，能够根据数据调整运营策略',
+      '沟通能力强，执行力高，对流量获取和用户转化有较强的目标意识'
+    ],
+    'contact': '',
+    'contact_type': '',
+  },
+  {
     'id': 'featured-20261130-02',
     'title': '【企业直招】【全职远程】高级安全攻防工程师/红队负责人（管理优先）｜40-150K',
     'company': '大型企业安全团队（红队方向）',
@@ -1050,7 +1087,7 @@ const JOBS_FEATURED = [
     'company_info': 'Green Tomato Media 是一家效果驱动的 SEO 与 YouTube 媒体公司，专注 iGaming（在线博彩）与科技领域，全球 100+ 员工分布于 40+ 国家。注意：所在行业为 iGaming 联盟营销，求职前请自行评估行业偏好。',
     'work_style': '全球远程',
     'contact': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261106-02',
@@ -1098,7 +1135,7 @@ const JOBS_FEATURED = [
     'company_info': 'Green Tomato Media 是一家效果驱动的 SEO 与 YouTube 媒体公司，专注 iGaming（在线博彩）与科技领域，通过长期、基于效果的合作帮助领先品牌提升可见度并获取高价值线索。全球 100+ 员工分布 40+ 国家。注意：所在行业为 iGaming 联盟营销，求职前请自行评估行业偏好。作品集需展示：移动+桌面的响应式 UI、视觉层级与细节、内容密集/转化导向设计、平面设计作品、设计推理与个人贡献、AI 辅助工作的运用与评估。',
     'work_style': '全球远程，结果导向（Outcomes over hours）',
     'contact': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261106-01',
@@ -1140,7 +1177,7 @@ const JOBS_FEATURED = [
     'company_info': 'Team247 自 2016 年起为美国互联网初创企业提供软件产品开发服务，同时积极探索自动化、数据和 AI 领域的市场机会，开发和运营自有产品。团队正在寻找有创业热情、产品思维和商业意识的 AI-First Builder，共同探索新的产品机会。',
     'work_style': '远程，周一至周五，北京时间 08:00–17:00（全职/实习均可）',
     'contact': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261104-02',
@@ -1185,7 +1222,7 @@ const JOBS_FEATURED = [
     'company_info': '美国创新健身应用科技公司，业务在美国、产研团队在中国。目前业务量增加，App 开发团队扩招一名兼职 React Native 移动开发工程师，公司直招，远程办公。',
     'work_style': '远程兼职（业务在美国，产研团队在中国）',
     'contact': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261104-01',
@@ -1230,7 +1267,7 @@ const JOBS_FEATURED = [
     'work_style': '全职远程',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261102-02',
@@ -1269,7 +1306,7 @@ const JOBS_FEATURED = [
     'work_style': '全职远程',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261102-01',
@@ -1312,7 +1349,7 @@ const JOBS_FEATURED = [
     'work_style': '全职远程（优秀候选人可长期兼职）',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261029-06',
@@ -1355,7 +1392,7 @@ const JOBS_FEATURED = [
     'work_style': '全职远程',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261029-05',
@@ -1397,7 +1434,7 @@ const JOBS_FEATURED = [
     'work_style': '全职远程',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261029-04',
@@ -1439,7 +1476,7 @@ const JOBS_FEATURED = [
     'work_style': '全职远程',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261029-03',
@@ -1481,7 +1518,7 @@ const JOBS_FEATURED = [
     'work_style': '远程工作',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261029-02',
@@ -1533,7 +1570,7 @@ const JOBS_FEATURED = [
     'work_style': '远程工作',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261102-03',
@@ -1579,7 +1616,7 @@ const JOBS_FEATURED = [
     'work_style': '远程工作',
     'contact': '',
     'contact_type': '',
-    'apply_url': ''
+    'apply_url': '',
   },
   {
     'id': 'featured-20261026-03',

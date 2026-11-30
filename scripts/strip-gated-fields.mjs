@@ -25,11 +25,12 @@ const APPLY = process.argv.includes('--apply');
 
 // 精选岗用下划线命名（apply_url / contact / contact_type），抓取数据用驼峰（applyUrl）
 const FILES = ['jobs-featured.js', 'jobs-cn.js', 'jobs-global.js'];
+// 键名带不带引号都兼容：'contact': '...' 与 contact: '...'；尾逗号可有可无
 const PATTERNS = [
-  { name: 'applyUrl', re: /^(\s*)applyUrl:\s*'.*',\s*$/gm, repl: "$1applyUrl: ''," },
-  { name: 'apply_url', re: /^(\s*)apply_url:\s*'.*',\s*$/gm, repl: "$1apply_url: ''," },
-  { name: 'contact', re: /^(\s*)contact:\s*'.*',\s*$/gm, repl: "$1contact: ''," },
-  { name: 'contact_type', re: /^(\s*)contact_type:\s*'.*',\s*$/gm, repl: "$1contact_type: ''," },
+  { name: 'applyUrl', re: /^(\s*)(['"]?)applyUrl\2:\s*'.*'?,?\s*$/gm, repl: "$1$2applyUrl$2: ''," },
+  { name: 'apply_url', re: /^(\s*)(['"]?)apply_url\2:\s*'.*'?,?\s*$/gm, repl: "$1$2apply_url$2: ''," },
+  { name: 'contact', re: /^(\s*)(['"]?)contact\2:\s*'.*'?,?\s*$/gm, repl: "$1$2contact$2: ''," },
+  { name: 'contact_type', re: /^(\s*)(['"]?)contact_type\2:\s*'.*'?,?\s*$/gm, repl: "$1$2contact_type$2: ''," },
 ];
 
 // 前置检查：权益 CSV 必须存在且非空
