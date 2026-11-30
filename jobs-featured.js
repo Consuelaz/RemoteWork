@@ -523,7 +523,7 @@ const JOBS_FEATURED = [
     'date': '2026-11-17',
     'canRefer': true,
     'source': '企业直招',
-    'sourceUrl': 'https://yuancheng.work/7227.html',
+    'sourceUrl': '',
     'description': '欧洲奢品跨境业务（成衣、箱包等）直招社媒获客运营专家，全面负责小红书、Instagram、Facebook 及微信小程序的推广获客与矩阵搭建，目标只有精准高净值客户的持续获取。不搞传统搬运流，要求会用私域钩子、场景化反差、测评流、热点借势等组合玩法，亲自操盘内容种草与引流转化全链路，并负责小红书/INS 垂类时尚达人（KOL/KOC）的建联、寄样与投放。要求 3 年以上奢品/跨境/时尚服饰行业的真实社媒推广操盘经验，简历需带成功案例或数据复盘，只看精准咨询量与获客成本（CPA），不唯阅读量和粉丝量。底薪 5K-10K + 提成，全职远程。',
     'responsibilities': [
       '负责欧洲奢品跨境业务在小红书、Instagram、Facebook 及微信小程序的全链路推广获客与矩阵搭建',

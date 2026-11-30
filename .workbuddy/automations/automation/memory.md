@@ -936,3 +936,14 @@
 **money.xlsx**: 更新 1 条 V2EX + 428 条 who-is-hiring
 
 ## 上一次执行: 2026-05-15 (app.js git add 修复版)
+
+## 上次执行: 2026-11-30 09:08
+
+**结果**: ✅ 成功
+- 代理桥 7892 正常（V2EX 验证 200）
+- Remote OK: 100 / Remotive: 16 / 远程岛: 150 / Working Nomads: 36 / Himalayas: 100
+- V2EX: 2 条新帖（跳过非今日 18）/ who-is-hiring: 436 / 智联: 24 / 远程.work: 46 / 远程工作网: 800
+- **汇总**: CN=1400（1352+新增，时效过滤丢弃 381 条>89天）, Global=2000
+- **money.xlsx**: 更新成功（插入 2 条 V2EX + 1 条 who-is-hiring，先去重）
+- **Git**: commit 9ce6039, push 成功（eeb1431..9ce6039）
+- **异常**: 无
