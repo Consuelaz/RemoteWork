@@ -108,6 +108,94 @@
       color: #fff;
       border-color: var(--primary);
     }
+
+    /* ── 深度调研板块 ── */
+    .research-section { margin: 20px 0 48px; }
+    .research-fresh {
+      font-size: 12px;
+      padding: 3px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 20px;
+      white-space: nowrap;
+      vertical-align: middle;
+      margin-left: 8px;
+      font-weight: normal;
+    }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .research-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .research-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      border-color: var(--primary);
+    }
+    .rc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .rc-logo {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      background: var(--primary-light);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .rc-name { font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .rc-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: 2px;
+    }
+    .rc-oneliner { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .rc-summary { font-size: 14px; line-height: 1.7; color: var(--text-dark); margin: 0 0 14px; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .research-article {
+      font-size: 13px;
+      color: var(--primary);
+      text-decoration: none;
+      margin-left: auto;
+    }
+    .research-article:hover { text-decoration: underline; }
+    .rc-gated { border-top: 1px solid #e5e7eb; padding-top: 16px; margin-top: auto; }
+    .rc-locked, .rc-unlocked { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .rc-unlocked { flex-direction: column; align-items: stretch; }
+    .rc-gated strong { font-size: 14px; color: var(--text-dark); }
+    .rc-gated p { font-size: 13px; color: var(--text-muted); margin: 6px 0 0; line-height: 1.7; }
+    .rc-locked p { font-size: 12px; }
+    .rc-locked .btn { white-space: nowrap; flex-shrink: 0; }
+    .rc-apply-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 18px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+    }
+    .rc-apply-btn:hover { opacity: 0.9; }
+    @media (max-width: 640px) {
+      .research-grid { grid-template-columns: 1fr; }
+      .rc-locked { flex-direction: column; align-items: stretch; }
+      .research-article { margin-left: 0; }
+    }
   </style>
 </head>
 <body>
@@ -121,7 +209,7 @@
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="index.html">岗位列表</a>
-        <a href="companies.html" style="color: var(--primary)">100+ fullyremote公司列表</a>
+        <a href="companies.html" style="color: var(--primary)">远程公司 · 深度调研</a>
         <a href="ai-news/index.html">AI资讯</a>
         <a href="community.html">加入社群</a>
       </nav>
@@ -135,10 +223,15 @@
   <!-- 主内容 -->
   <main class="submit-page">
     <div class="container">
-      <h1 class="page-title">🌍 100+ Fully Remote 公司列表</h1>
-      <p class="page-subtitle">精选全球最顶尖的100%远程工作公司，支持从 anywhere 工作的自由职业和远程岗位机会。</p>
+      <h1 class="page-title">🌍 远程公司 · 深度调研 <span class="research-fresh">每周更新 3 家</span></h1>
 
-      <!-- 筛选区域 -->
+      <!-- 深度调研板块（会员解锁招聘方式） -->
+      <section class="research-section" id="researchSection">
+        <div class="research-grid" id="researchList"></div>
+      </section>
+
+      <!-- 静态公司列表 -->
+      <h2 style="font-size:20px; color:var(--text-dark); margin:8px 0 0;">🗂 全部公司（100+）</h2>
       <div class="filter-section">
         <input type="text" class="filter-input" id="searchInput" placeholder="搜索公司名称、行业或关键词..." oninput="filterCompanies()">
         <div class="filter-tags" id="filterTags">
@@ -190,9 +283,84 @@
     </div>
   </footer>
 
+  <!-- 账号与会员（必须在渲染逻辑之前加载） -->
+  <script src="supabase-js.js"></script>
+  <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
+  <script src="config.js"></script>
+  <script>
+    if (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.LOCAL_MOCK) {
+      document.write('<script src="mock-job-access.js"><\/script>');
+    }
+  </script>
+  <script src="auth.js"></script>
   <script src="companies-data.js"></script>
+  <script src="companies-research.js"></script>
   <script>
     let currentTag = 'all';
+
+    // ── 深度调研板块 ──
+    function renderResearch() {
+      const wrap = document.getElementById('researchList');
+      const section = document.getElementById('researchSection');
+      if (!COMPANIES_RESEARCH || COMPANIES_RESEARCH.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = '';
+      wrap.innerHTML = COMPANIES_RESEARCH.map(c => {
+        const art = c.articleUrl
+          ? `<a href="${c.articleUrl}" target="_blank" class="research-article">读公众号完整调研 ↗</a>` : '';
+        return `
+        <div class="research-card">
+          <div class="rc-head">
+            <div class="rc-logo">${c.logo || '🏢'}</div>
+            <div>
+              <div class="rc-name">${c.name}<span class="rc-badge">深度调研</span></div>
+              <div class="rc-oneliner">${c.oneLiner || ''} · ${c.date || ''} 调研</div>
+            </div>
+          </div>
+          <p class="rc-summary">${c.summary || ''}</p>
+          <div class="rc-tags">
+            ${(c.tags || []).map(t => `<span class="company-tag">${t}</span>`).join('')}
+            ${art}
+          </div>
+          <div class="rc-gated" data-gated="${c.id}">
+            <div class="rc-locked">
+              <div>
+                <strong>🔒 招聘方式（会员专享）</strong>
+                <p>官方投递入口 · 招聘流程 · 渠道偏好，开通会员直接查看</p>
+              </div>
+              <a href="member.html" class="btn btn-primary">开通会员解锁</a>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      fillResearchGated();
+    }
+
+    async function fillResearchGated() {
+      if (!(window.Auth && Auth.isMember && Auth.isMember())) return;
+      const ids = COMPANIES_RESEARCH.map(c => c.id);
+      let access = {};
+      try {
+        access = (window.Auth && Auth.getJobAccess) ? await Auth.getJobAccess(ids) : {};
+      } catch (e) { /* 网络异常保持锁定态 */ }
+      ids.forEach(id => {
+        const box = document.querySelector(`[data-gated="${id}"]`);
+        const info = access && access[id];
+        if (!box || !info) return;
+        const apply = info.apply_url
+          ? `<a href="${info.apply_url}" target="_blank" rel="noopener" class="rc-apply-btn">前往投递入口 →</a>` : '';
+        box.innerHTML = `
+          <div class="rc-unlocked">
+            <strong>✓ 招聘方式（会员已解锁）</strong>
+            <p>${info.contact || ''}</p>
+            ${apply}
+          </div>`;
+      });
+    }
+
+    if (window.Auth) Auth.onChange(() => renderResearch());
 
     function renderCompanies(companies) {
       const list = document.getElementById('companyList');
@@ -254,6 +422,7 @@
 
     // 初始化
     document.addEventListener('DOMContentLoaded', () => {
+      renderResearch();
       renderCompanies(COMPANIES);
     });
 

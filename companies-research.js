@@ -1,0 +1,81 @@
+// ============================================================
+// 深度调研公司（Junes 每周约 3 篇远程公司分析）
+// ------------------------------------------------------------
+// 这是手动维护的数据源，scrape.sh 不会覆盖它。
+// 展示在 companies.html「深度调研」板块，逐步替代静态 122 家列表。
+//
+// 字段说明：
+//   id            research-<slug>，同时是 job_access 表的 job_id
+//   name / logo   公司名与 emoji
+//   oneLiner      一句话定位（免费展示）
+//   date          调研日期 YYYY-MM-DD（新的在前）
+//   summary       调研摘要 2-3 句（免费展示）
+//   tags          标签数组（免费展示）
+//   articleUrl    公众号完整调研文章链接（免费展示，可为空）
+//   ---- 以下为会员专属，入库 job_access 后必须剥离明文 ----
+//   applyUrl      招聘/投递入口链接（会员专享 → job_access.apply_url）
+//   recruitMethod 招聘方式说明（会员专享 → job_access.contact）
+//   contact_type  类型标记（一般填 other）
+//
+// 【入库流程（同精选岗）】
+//   1. 条目里 applyUrl / recruitMethod 填明文
+//   2. node scripts/export-job-access.mjs        # 生成 CSV（含 research-* 行）
+//   3. service_role REST upsert job_access（或导入 CSV）
+//   4. node scripts/strip-gated-fields.mjs --apply   # 剥离前端明文
+//   5. 跑完必须 grep 具体链接/内容确认 0 残留
+// ============================================================
+
+const COMPANIES_RESEARCH = [
+  {
+    'id': 'research-fuseenergy',
+    'name': 'Fuse Energy',
+    'logo': '⚡',
+    'oneLiner': '英国能源独角兽 · 中国供应链远程岗',
+    'date': '2026-12-01',
+    'summary': 'Revolut 前高管创办的伦敦能源公司，3 年做到集团盈利、ARR 超 5.5 亿美元、估值 50 亿美元。70 个在招岗里 40+ 个远程，其中多个标「Remote, China」——集中在供应链方向（质量工程师/供应链经理/招聘官），因为它的硬件供应链根在中国。调研拆解了岗位画像、远程边界与口碑红旗（WLB 2.4）。',
+    'tags': ['能源科技', '英国独角兽', '中国供应链岗'],
+    'articleUrl': 'https://mp.weixin.qq.com/s/oV4r820ucjuVnPBj0YBwvQ',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  },
+  {
+    'id': 'research-grokglobal',
+    'name': 'Grok Global',
+    'logo': '🎓',
+    'oneLiner': '大学海外招生代雇 · 9 个中国远程岗',
+    'date': '2026-12-01',
+    'summary': '和马斯克的 Grok AI 无关——这家 2005 年成立的纽约公司替全球大学在中国、印度等生源市场「代雇」本地招生官，服务 160+ 教育机构、团队一年增长 37%。当前 17 个在招岗里 9 个远程，多个标注「Remote, China」——对留学中介、语培机构从业者，是一条从「乙方」跳到「大学官方编制外岗位」的通道。调研拆解了岗位画像、差旅真相与投递入口。',
+    'tags': ['国际教育', 'Remote China', '企业直聘'],
+    'articleUrl': 'https://mp.weixin.qq.com/s/4MUWYrqqrr4tB387pGM03g',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  },
+  {
+    'id': 'research-modesens',
+    'name': 'ModeSens',
+    'logo': '🛍️',
+    'oneLiner': '奢侈品比价平台 · 中国区全员居家办公',
+    'date': '2026-12-01',
+    'summary': '微软工程师为买手太太写的比价工具，10 年零融资做到覆盖 950+ 家电商、8.2 万个品牌。对中文读者最友好的一点：中国区岗位全部居家办公、不限城市（大同都能投），Python 工程师开到 20-30K，美区产品岗甚至要求会中文。调研拆解了在招岗位、薪资口径与真实投递通道。',
+    'tags': ['电商比价', '零融资', '中国远程'],
+    'articleUrl': 'https://mp.weixin.qq.com/s/wvFIY-JgkRmte9E2JdqAAg',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  },
+  {
+    'id': 'research-genscript',
+    'name': '金斯瑞 GenScript',
+    'logo': '🧬',
+    'oneLiner': '全球最大基因合成商 · 欧美销售岗可远程',
+    'date': '2026-12-01',
+    'summary': '全球每 2.8 个合成基因就有 1 个出自这家南京总部公司，港交所上市、6000+ 员工。它不是全远程公司，但欧美商业化条线约两成岗位可 100% 远程——80 个在招岗里藏着一条给有海外背景生命科学人才的真实通道。调研拆解了具体远程岗、薪资口径与招聘流程。',
+    'tags': ['生命科学', '上市巨头', '欧美远程岗'],
+    'articleUrl': '',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  }
+];
