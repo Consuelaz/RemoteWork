@@ -29,6 +29,42 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261202-04',
+    'title': '【远程/上海】海外社媒运营｜HeyBondio（Ins/TikTok/Facebook）',
+    'company': 'HeyBondio',
+    'logo': '📱',
+    'category': '运营',
+    'tags': ['社媒运营', '内容运营', 'TikTok', 'Instagram', 'Facebook', '北美市场', 'AI native', '上海徐汇', '内推岗'],
+    'salary': '面议（有竞争力）',
+    'location': '上海徐汇模速空间 · 远程',
+    'date': '2026-12-02',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'contact_type': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': 'HeyBondio 是面向北美家庭的 AI 情感陪伴硬件公司，已完成千万级种子轮融资。招聘海外社媒运营：负责官方账号（Ins/TikTok/Facebook）的内容选题与日常互动，追热点、做有网感的内容，在评论区与北美用户自然接梗互动。账号已有跑通的盘子——上线数月总播放 3,485 万+、粉丝 1.1 万+，主力受众为美国 40-65 岁家庭用户，非冷启动。要求海外社媒重度用户、摸得清 TikTok/Ins 平台调性；AI native——日常习惯用 ChatGPT/Claude/Grok 等 AI 工具干活。团队全员 AI 工作流，扁平小团队决策快。',
+    'responsibilities': [
+      '负责海外社媒账号（Ins/TikTok/Facebook）的内容选题与日常互动',
+      '追热点、做有网感的内容，评论区与北美用户自然接梗互动'
+    ],
+    'requirements': [
+      '海外社媒重度用户，摸得清 TikTok/Ins 平台调性',
+      'AI native——日常习惯用 ChatGPT/Claude/Grok 等 AI 工具干活'
+    ],
+    'benefits': [
+      '已跑通的账号盘子（3,485 万播放基础，非冷启动）',
+      '全员 AI 工作流，扁平小团队，决策快',
+      '已获千万级种子轮融资'
+    ],
+    'company_info': 'HeyBondio——面向北美家庭的 AI 情感陪伴硬件公司，Base 上海徐汇模速空间，已完成千万级种子轮融资。海外官方账号上线数月总播放 3,485 万+、粉丝 1.1 万+，主力受众为美国 40-65 岁家庭用户。',
+    'work_style': '远程（团队 Base 上海徐汇）',
+  },
+  {
     'id': 'featured-20261202-03',
     'title': '【远程/上海】产品运营｜HeyBondio（AI 情感陪伴硬件 · 北美市场）',
     'company': 'HeyBondio',
