@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Builders · 2026-12-02</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch { display: flex; gap: 4px; }
+        .lang-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
+        .audio-controls { display: flex; gap: 8px; align-items: center; }
+        .audio-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .audio-btn:hover { background: var(--tag-bg); }
+        .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .audio-btn svg { width: 13px; height: 13px; }
+        .voice-select {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+        .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+        .stats { font-size: 12px; color: var(--text-secondary); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .article:last-child { border-bottom: none; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .article-left { display: flex; align-items: center; gap: 12px; }
+        .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
+        .author-row { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #1c1917 0%, #57534e 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 11px; flex-shrink: 0;
+        }
+        .author-info { display: flex; flex-direction: column; }
+        .author-name { font-weight: 600; font-size: 13px; }
+        .author-handle { color: var(--accent); font-size: 12px; }
+        .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .article-actions { display: flex; gap: 6px; }
+        .action-btn {
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--tag-bg); }
+        .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn svg { width: 11px; height: 11px; }
+
+        .article-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
+        }
+        .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
+        .article-body { margin-left: 46px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .article-content.en { color: var(--text-secondary); }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
+        .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+        .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
+        .article-link:hover { text-decoration: underline; }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
+        .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+        .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
+        .archive-item:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; }
+            .hero, .archive-section { padding: 28px 20px 20px; }
+            .hero h1 { font-size: 1.4rem; }
+            .articles { padding: 0 20px 60px; }
+            .article-title, .article-body, .article-footer { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="audio-controls">
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
+            <button class="audio-btn" id="playAllBtn" onclick="playAll()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span id="playAllLabel">全文朗读</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="hero">
+        <p class="date" id="date-en">Wednesday, December 2, 2026</p>
+        <h1 id="title-zh">AI Builders 每日精选</h1>
+        <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
+    </header>
+
+    <!-- 文章列表 -->
+    <main class="articles">
+
+        <!-- 01 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">01</span>
+                    <div class="author-row">
+                        <div class="author-avatar">DA</div>
+                        <div class="author-info">
+                            <span class="author-name">Dario Amodei</span>
+                            <span class="author-handle">@AnthropicAI</span>
+                            <span class="author-bio">Anthropic CEO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(1, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic delays next-gen model pretraining by six weeks and proposes a 60-90 day wait for recursive self-improvement</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Anthropic CEO Dario Amodei 发表「We Must Pace the Frontier, Part 2」，宣布下一代前沿模型预训练从 11 月推迟至少六周至明年 1 月，若安全与安保进展不达标将继续推迟，100 多名预训练相关人员无限期转岗对齐、安全与保障项目。他同时向国会提出五项立法原则：风险评估、测试审计、派驻式评估员、递归自我改进限速（新模型 60-90 天内不得用于研发下一代模型），Anthropic 先自行试行 14 天「新模型冷静期」。公司称已修复超过 18,000 个内部安全问题，强调推迟并非由安全事件引起，而是主动为之。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Anthropic CEO Dario Amodei announced next-generation frontier model pretraining will slip from November to January, at least six weeks, with further delays possible if safety progress falls short. Over 100 pretraining staff are moving indefinitely to alignment, security and assurance work, and the company says it has fixed 18,000+ internal security issues. Amodei also proposed five legislative principles to Congress, including a 60-90 day waiting period before new frontier models can be used to develop stronger successors - a first small speed limit on recursive self-improvement, which Anthropic will pilot with a 14-day internal cool-down.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#AISafety</span><span>#Anthropic</span><span>#立法提案</span></div>
+                <a href="https://news.qq.com/rain/a/20261201A04OM200" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">02</span>
+                    <div class="author-row">
+                        <div class="author-avatar">SA</div>
+                        <div class="author-info">
+                            <span class="author-name">Sam Altman</span>
+                            <span class="author-handle">@sama</span>
+                            <span class="author-bio">OpenAI CEO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(2, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">OpenAI: People must remain in control of the future - evolving limits on superintelligence and perplexity as a shared progress metric</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">ChatGPT 上线四周年当天，Sam Altman 与 Greg Brockman 联名发文「People must remain in control of the future」，提出两项全行业原则：一是超智能相对人类的聪明程度应有「不断演进的上限」，可随安全信心与人类能力增长逐步放宽；二是跨越每个能力阈值前必须先证明保障措施到位。OpenAI 披露今年 9 月曾为安全工作暂停最强模型训练，「付出了真实的竞争代价」，并承诺公开自家预训练困惑度数据。首席科学家 Jakub Pachocki 提议以 log-perplexity 作为各实验室比较进度、制定共同安全节奏的标尺。与 Anthropic 方案的关键差别：OpenAI 版本没有给政府留执法角色。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On ChatGPT's fourth anniversary, Sam Altman and Greg Brockman published 'People must remain in control of the future', proposing two shared principles: superintelligence should face evolving limits on how far it exceeds human intelligence, and crossing each capability threshold should require demonstrating adequate safeguards first. OpenAI revealed it paused training of its most capable models in September for safety work at a real competitive cost, and will publish its pretraining perplexity progress. Chief scientist Jakub Pachocki proposes log-perplexity as the closest proxy for model IQ and a basis for shared pacing standards. Notably, unlike Anthropic's proposal, OpenAI's version assigns no enforcement role to government.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#OpenAI</span><span>#超智能</span><span>#安全边界</span></div>
+                <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">03</span>
+                    <div class="author-row">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <span class="author-name">Anthropic Research</span>
+                            <span class="author-handle">@AnthropicAI</span>
+                            <span class="author-bio">Anthropic 官方研究团队</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(3, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic teases post-quantum crypto break: Claude reportedly found an attack on ML-KEM, 21 cryptographers form incident review group</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Anthropic 即将宣布一项重大密码学公告：据《卫报》与路透社报道，其 AI 系统发现了针对 ML-KEM 的攻击方法——这正是美国 NIST 为抵御量子计算威胁力推的新一代抗量子加密标准，被 Signal、Amazon、VPN 厂商和 NSA 采用。密码学家 Nadim Kobeissi 称已拿到未公开结果并承诺 24 小时内公开，标题哈希指向格密码方向；此前马斯克转发的「破解 RSA-2048」传闻被多方拆解降温。斯坦福、MIT 等 21 位密码学家已成立 Cryptography Incident Review Group，研究重大突破该如何披露、通知受影响方并组织迁移。完整论文尚未刊出，市场热度已推高 Anthropic 股价五天涨约 30%。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Anthropic is set to announce a major cryptography result: per The Guardian and Reuters, its AI system found an attack on ML-KEM, the NIST-backed post-quantum encryption standard adopted by Signal, Amazon, VPN providers and the NSA. Cryptographer Nadim Kobeissi says he has seen unpublished results and will publish within 24 hours; earlier rumors of a full RSA-2048 break have been walked back. Meanwhile 21 cryptographers from Stanford, MIT and elsewhere formed a Cryptography Incident Review Group to decide how such breakthroughs should be disclosed and migrated. The full paper is not yet out, but the story helped push Anthropic stock up roughly 30% in five days.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#MLKEM</span><span>#后量子密码</span><span>#AIforScience</span></div>
+                <a href="https://agihunt.info/daily/latest" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">04</span>
+                    <div class="author-row">
+                        <div class="author-avatar">EM</div>
+                        <div class="author-info">
+                            <span class="author-name">Elon Musk</span>
+                            <span class="author-handle">@elonmusk</span>
+                            <span class="author-bio">SpaceX / SpaceXAI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(4, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">SpaceX renames Cursor to GrokBuild: IDE sessions, agent history and third-party model access all preserved</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">SpaceX 将 8 月以 600 亿美元收购的 Cursor 正式更名 GrokBuild，完成与 Grok 品牌的整合：桌面应用换名但沿用原 Logo，IDE 界面、历史 Agent 会话和第三方模型访问全部保留，12 月 7 日起协作应用中需改用 @Build 调用。官方宣传「快 3 到 10 倍」，但正式公告实际只把提速限定在重写后的 Agents Window，交互响应提至 3 倍，未附基准测试。终端换用改进版 Cursor Agent 框架，支持数百个子 Agent 并行、一键导入 Claude Code 配置。至此马斯克旗下两款 AI 编程产品完成品牌统一，但更名在海外开发者社区引发明显反弹。</p>
+                <p class="article-content en" data-lang="en" style="display:none">SpaceX has renamed Cursor - acquired for $60 billion in August - to Grok Build, completing its Grok brand integration: the desktop app changes name but keeps the logo, and IDE state, agent session history and third-party model access are all preserved, with @Build required in the collaboration app from December 7. Marketing claims 3-10x speedups, though the official announcement limits the gain to the rewritten Agents Window with 3x interactive response and no benchmarks. The terminal now runs an improved Cursor Agent framework supporting hundreds of parallel sub-agents and one-click Claude Code config import. The rebrand has drawn backlash from developers.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#GrokBuild</span><span>#AI编程</span><span>#品牌整合</span></div>
+                <a href="https://atlas.prashish.com/launches" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">05</span>
+                    <div class="author-row">
+                        <div class="author-avatar">OA</div>
+                        <div class="author-info">
+                            <span class="author-name">OpenAI Watch</span>
+                            <span class="author-handle">@wallstcn</span>
+                            <span class="author-bio">华尔街见闻</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(5, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">OpenAI new round hits a wall: valuation cut to $1.25T, raise shrinks to $20B as cash burn hits $45B this year</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">OpenAI 新一轮融资遇冷：估值从 1.4 万亿美元下调至 1.25 万亿，募资额从 300 亿缩水到 200 亿，投资者仍嫌贵。上季度经营亏损约 135 亿美元，已超过 Anthropic 成立以来累计亏损，而对手已率先以 1.5 万亿美元估值上市。华尔街见闻报道，因与 Anthropic 激烈竞争，芯片与数据中心投入巨大，OpenAI 今年现金消耗预计达 450 亿美元，明年还将再烧 400 亿；叠加为抢市场份额连续下调模型定价，上市计划已推迟至明年，甚至面临进一步缩水的风险。同日英伟达 Vera Rubin 平台在 AWS EC2 正式商用、亚马逊开源 1.1T 参数模型 Ergo，基础设施军备竞赛仍在加码。</p>
+                <p class="article-content en" data-lang="en" style="display:none">OpenAI's new funding round has hit resistance: valuation cut from $1.4T to $1.25T and the raise downsized from $30B to $20B, with investors still calling it expensive. Last quarter's operating loss of roughly $13.5B now exceeds Anthropic's cumulative lifetime losses, while its rival went public at a $1.5T valuation. Wall Street CN reports the company will burn an estimated $45B in cash this year and another $40B next year on chips and data centers, compounded by price cuts to win share - pushing its IPO to next year with downside risk. The same day, NVIDIA's Vera Rubin platform went GA on AWS EC2 and Amazon open-sourced the 1.1T-parameter Ergo model.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#OpenAI</span><span>#融资</span><span>#烧钱竞赛</span></div>
+                <a href="https://news.qq.com/rain/a/20261202A04TXR00" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">06</span>
+                    <div class="author-row">
+                        <div class="author-avatar">VJ</div>
+                        <div class="author-info">
+                            <span class="author-name">Viren Jain</span>
+                            <span class="author-handle">@virenjain</span>
+                            <span class="author-bio">Google Research 科学家</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(6, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Your Brain Is Not RAM: Your Personality Is In the Wetware - Viren Jain, Google Research</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Latent Space AI for Science 系列最新一期（82 分钟），主持人 RJ Honicky 与 Brandon Anderson 对话 Google Research 科学家 Viren Jain。话题从那张刷屏的果蝇大脑图谱说起：它究竟画出了什么、为什么距离「大脑上传」还差得远。Jain 拆解了连接组构建的完整链条——从 8 纳米逐层切片成像、机器学习自动分割加人工校对，到用 Neuroglancer 浏览 PB 级脑图像数据；并解释果蝇如何把头方向信号转成飞行路径、斑马鱼的活动-接线-行为数据如何用来检验神经模型的极限，以及一张小鼠大脑图谱将如何揭示药物作用于神经回路的机制。对关注 AI 与脑科学交叉的听众，这是一期稀缺的硬核对谈。</p>
+                <p class="article-content en" data-lang="en" style="display:none">The latest Latent Space AI for Science episode (82 min) features Google Research scientist Viren Jain with hosts RJ Honicky and Brandon Anderson. Starting from the viral fly brain connectome that got framed as a brain upload, Jain explains what was actually built and why a wiring diagram is not yet a behavior-predicting simulation: eight-nanometer serial sectioning, ML segmentation with human proofreading, and browsing petabytes of imagery in Neuroglancer. He also covers how flies convert head-direction signals into flight paths, what zebrafish activity-connectome-behavior data reveals about the limits of neural models, and what a mouse brain map could show about how drugs act on circuits.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#LatentSpace</span><span>#Connectome</span><span>#AIforScience</span></div>
+                <a href="https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/" class="article-link" target="_blank">收听 →</a>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">07</span>
+                    <div class="author-row">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <span class="author-name">Melvin Johnson</span>
+                            <span class="author-handle">@GoogleDeepMind</span>
+                            <span class="author-bio">Google DeepMind</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(7, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">How Gemini 4 got Google DeepMind back to the frontier - Melvin Johnson &amp; Omar Sanseviero</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Google DeepMind 的 Melvin Johnson 与 Omar Sanseviero 在 Latent Space 讨论Gemini 4 系列如何重回前沿：重点已从刷跑分转向读懂大型代码库、规划多步骤修改并在工具环境中稳定完成任务。对话覆盖 Gemini 4 Carbon（深度推理）、Hydrogen（快速编程）、Neon（中档编排）三档分工与互相调度子 Agent 的机制，以及 DeepMind 作为「AI 产品工厂」的新组织形态——哈萨比斯交棒后，部分研发算力已交给 AI 智能体自主做实验，新掌门 Kavukcuoglu 称这是 Gemini 扭转颓势的关键之一。真实工程工作的核心考验是长任务中的目标保持、结果校验与交付稳定性，而非单点基准分数。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Google DeepMind's Melvin Johnson and Omar Sanseviero join Latent Space to break down how the Gemini 4 family returned to the frontier - with the focus shifting from benchmarks to reading large codebases, planning multi-step changes, and completing tasks reliably in tool environments. They cover the tier split between Gemini 4 Carbon (deep reasoning), Hydrogen (fast coding) and Neon (mid-tier orchestrator directing Hydrogen sub-agents), plus DeepMind's evolution into an AI product factory: after Demis Hassabis handed over day-to-day management, part of R&amp;D compute now runs autonomous agent experiments, which new chief Koray Kavukcuoglu credits for the turnaround.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#LatentSpace</span><span>#Gemini4</span><span>#DeepMind</span></div>
+                <a href="https://latent.space/podcasts/" class="article-link" target="_blank">收听 →</a>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">08</span>
+                    <div class="author-row">
+                        <div class="author-avatar">WM</div>
+                        <div class="author-info">
+                            <span class="author-name">MIT CSAIL</span>
+                            <span class="author-handle">@MIT_CSAIL</span>
+                            <span class="author-bio">MIT 计算机科学与人工智能实验室</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(8, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Workspace Models give robots lightweight long-term memory by moving vision-language reasoning from deployment into training</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">MIT 与卡内基梅隆大学研究人员发布 Workspace Models，把视觉语言推理从部署阶段转移到训练阶段，让机器人拥有轻量级长期记忆。核心思路：训练时一个 VLM 审阅视频、另一个提取空间信息，把值得保留的观察压缩成高维潜向量「工作区令牌」（workspace tokens），配合集合重建解码器损失提炼信息；部署后小型策略直接根据令牌毫秒级规划动作，无需在控制回路里实时调用大模型。这解决了记忆密集型任务的两难——全量历史导致误导性关联过拟合，运行时查询 VLM 则拖慢响应。机械臂测试中抓取收纳立方体成功率约 92%，比第二名方法高约 25 个百分点，且在具备长期记忆推理的模型中速度最快。</p>
+                <p class="article-content en" data-lang="en" style="display:none">MIT and CMU researchers introduced Workspace Models, shifting vision-language reasoning from deployment time into training so robots get lightweight long-term memory. During training, one VLM reviews video while another extracts spatial information; a set-reconstruction decoder loss distills what matters into compact workspace tokens. At deployment, a small policy plans actions in milliseconds from those tokens alone - no VLM in the control loop. This resolves the memory dilemma for long-horizon manipulation: conditioning on full history invites misleading correlations and overfitting, while querying VLMs at runtime adds errors, cost and latency. In arm trials, cube pick-and-place hit roughly 92% success, about 25 points above the runner-up, with the fastest inference among memory-capable baselines.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Robotics</span><span>#MIT</span><span>#长期记忆</span></div>
+                <a href="https://unite.ai/zh-CN/robotics" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+    </main>
+
+    
+        <!-- 历史存档 -->
+        <div class="archive-section">
+            <h3>📅 历史存档</h3>
+            <div class="archive-list">
+<a href="2026-12-01.html" class="archive-item">2026年12月1日</a>
+<a href="2026-11-30.html" class="archive-item">2026年11月30日</a>
+<a href="2026-11-29.html" class="archive-item">2026年11月29日</a>
+<a href="2026-11-27.html" class="archive-item">2026年11月27日</a>
+<a href="2026-11-26.html" class="archive-item">2026年11月26日</a>
+<a href="2026-11-25.html" class="archive-item">2026年11月25日</a>
+<a href="2026-11-24.html" class="archive-item">2026年11月24日</a>
+<a href="2026-11-23.html" class="archive-item">2026年11月23日</a>
+<a href="2026-11-20.html" class="archive-item">2026年11月20日</a>
+<a href="2026-11-19.html" class="archive-item">2026年11月19日</a>
+            </div>
+        </div>
+
+
+    <footer>
+        <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
+    </footer>
+
+    <script>
+        var LANG = 'zh';
+        var voices = [];
+        var isPlaying = false;
+        var currentUtterance = null;
+        var selectedVoice = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            var select = document.getElementById('voiceSelect');
+            select.innerHTML = '<option value="">默认语音</option>';
+            var zhGroup = document.createElement('optgroup');
+            zhGroup.label = '中文';
+            var enGroup = document.createElement('optgroup');
+            enGroup.label = 'English';
+            voices.forEach(function(v) {
+                var opt = document.createElement('option');
+                opt.value = v.name;
+                var label = v.name + (v.localService ? ' ★' : '');
+                opt.textContent = label;
+                if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
+                else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
+            });
+            if (zhGroup.children.length) select.appendChild(zhGroup);
+            if (enGroup.children.length) select.appendChild(enGroup);
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
+        }
+
+        document.getElementById('voiceSelect').addEventListener('change', function(e) {
+            selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
+        });
+
+        var LABELS = {
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
+        };
+
+        function setLang(lang) {
+            LANG = lang;
+            var ls = LABELS[lang];
+            document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+            document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+            document.getElementById('title-zh').textContent = ls.title;
+            document.getElementById('subtitle-zh').textContent = ls.subtitle;
+            document.getElementById('stats-zh').textContent = ls.stats;
+            document.getElementById('playAllLabel').textContent = isPlaying ? ls.stopAll : ls.playAll;
+            document.querySelectorAll('.action-btn').forEach(function(btn) {
+                var playing = btn.classList.contains('playing');
+                btn.querySelector('.btn-text').textContent = playing ? ls.stopBtn : ls.playBtn;
+            });
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            try { localStorage.setItem('ai-news-lang', lang); } catch(e) {}
+        }
+
+        function getTextForArticle(num, lang) {
+            var arts = document.querySelectorAll('.article');
+            if (!arts[num - 1]) return '';
+            var art = arts[num - 1];
+            var parts = [];
+            art.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) {
+                if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+            });
+            return parts.join('。');
+        }
+
+        function playArticle(num, btn) {
+            var text = getTextForArticle(num, LANG);
+            if (!text) return;
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
+                var ls = LABELS[LANG];
+                document.getElementById('playAllLabel').textContent = ls.playAll;
+                document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
+                return;
+            }
+            var ls = LABELS[LANG];
+            var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function playAll() {
+            var btn = document.getElementById('playAllBtn');
+            var label = document.getElementById('playAllLabel');
+            var ls = LABELS[LANG];
+            if (isPlaying) {
+                speechSynthesis.cancel();
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); label.textContent = ls.playAll;
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
+                return;
+            }
+            var texts = [];
+            document.querySelectorAll('.article').forEach(function(art) {
+                var parts = [];
+                art.querySelectorAll('[data-lang="' + LANG + '"]').forEach(function(el) {
+                    if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+                });
+                if (parts.length) texts.push(parts.join('。'));
+            });
+            var fullText = texts.join('。');
+            var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
+            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
+    </script>
+</body>
+</html>
