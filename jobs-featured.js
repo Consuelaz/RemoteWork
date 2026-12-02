@@ -29,6 +29,43 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261202-02',
+    'title': '【远程/上海】增长运营实习生｜Mirasim（KOL/DevRel 方向）',
+    'company': 'Mirasim',
+    'logo': '🚀',
+    'category': '运营',
+    'tags': ['增长运营', 'KOL投放', 'DevRel', '红人库', '社媒运营', 'SEO/GEO', '实习', '上海张江', '每周4天到岗', '内推岗'],
+    'salary': '实习岗（面议）',
+    'location': '上海张江 · 可远程（每周到岗至少 4 天）',
+    'date': '2026-12-02',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': 'Mirasim 招聘增长运营实习生（上海张江，可远程但每周到岗至少 4 天，实习期至少 3 个月）。负责 KOL/KOC 红人库搭建与维护（X、小红书、B 站、YouTube、GitHub 的开发者/AI编程/Vibe Coding 方向博主）、主动建联与 MCN 对接、合作 brief 推进与数据回收、官网 SEO/GEO、裂变增长实验与活动日历维护。要求熟悉开发者与 AI 编程社区生态、敢主动私信建联、细心擅长表格整理，中文写作好、英文能读写。加分：自己写过代码或 Vibe Coding 做过东西、有 KOL 投放/PR/DevRel 实习经历、自有社媒账号。',
+    'responsibilities': [
+      '在 X、小红书、B 站、YouTube、GitHub 上挖掘 DevRel / AI 编程 / Vibe Coding 方向博主与开源作者，持续扩充红人库',
+      '维护红人库（平台、粉丝量、内容方向、合作链接、报价、状态），保证团队随时可查可用',
+      '主动建联：私信、邮件、社群介绍 Mirasim 并邀请试用；对接 MCN 与投放机构',
+      '推进合作：发 brief、对齐内容与时间、催稿审核，发布后跟踪浏览/互动/点击/注册数据',
+      '每天整理官方 X 账号与合作博主发帖简报；投放与黑客松等活动期邀请红人参与',
+      '跟进官网 SEO/GEO：关键词、页面收录、AI 搜索品牌露出',
+      '支持邀请计划（裂变）等增长实验的设计、上线与看数；维护上海及周边创业活动日历'
+    ],
+    'requirements': [
+      '平时刷 X、小红书或 B 站，了解开发者和 AI 编程圈的意见领袖',
+      '不怕主动找陌生人聊，能写出让人愿意回复的第一条私信',
+      '细心，表格整理清楚，跟进事项不遗漏',
+      '中文写作好，英文能读写（需与海外博主沟通）'
+    ],
+    'contact': '',
+    'contact_type': '',
+  },
+  {
     'id': 'featured-20261202-01',
     'title': '【全职远程】【偏后端全栈】【HC 2】资深 Golang 开发工程师｜$15-25/时',
     'company': '美企技术团队',
