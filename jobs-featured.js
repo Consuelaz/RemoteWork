@@ -29,6 +29,44 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261202-01',
+    'title': '【全职远程】【偏后端全栈】【HC 2】资深 Golang 开发工程师｜$15-25/时',
+    'company': '美企技术团队',
+    'logo': '🇺🇸',
+    'category': '后端开发',
+    'tags': ['Golang', 'gRPC', '全栈', 'React', 'TypeScript', 'AWS', 'K8s', '时薪制', '美企文化', '远程', '全职', '内推岗'],
+    'salary': '$15-25/小时（全职 40h/周）',
+    'location': '全国远程',
+    'date': '2026-12-02',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': '美企技术团队招聘资深 Golang 开发工程师（全职远程，HC 2），经新加坡人力资源公司签约，时薪制约 $15-25/小时（依个人能力），每天 8 小时弹性工作、每周 40 小时。技术栈以 Go + gRPC 服务端为主，涉及 MySQL/PostgreSQL/Redis 数据库设计与 Docker/K8s/AWS 组件，同时需熟悉 React + TypeScript 前端栈。要求能与美区经理和开发人员以英文文字沟通、编写英文文档（英语口语交流为加分项）。非灰产、纯远程无通勤、WLB，美企开放包容的技术文化。',
+    'responsibilities': [
+      '使用 Go / gRPC 编写高效、健壮的服务端程序',
+      '进行数据库设计（MySQL / PostgreSQL / Redis）',
+      '参与基于 GitHub PR 工作流的团队协作开发',
+      '与美区经理、开发人员以英文文字沟通并编写英文文档',
+      '保证每天与团队沟通响应，高效完成迭代任务'
+    ],
+    'requirements': [
+      '精通 Go 语言，熟悉 gRPC，能编写高效健壮的服务端程序',
+      '具备数据库设计能力，熟悉 MySQL、PostgreSQL、Redis',
+      '扎实的数据结构基础，良好的编程、工程化能力与代码风格',
+      '熟悉 Docker、K8s、AWS S3、RDS 等组件',
+      '熟悉常用 Git 命令和基于 GitHub PR 的工作流程',
+      '熟悉 React 及 TypeScript 技术栈',
+      '良好的英文读写能力，能读懂英文需求并编写英文文档（口语交流加分）'
+    ],
+    'contact': '',
+    'contact_type': '',
+  },
+  {
     'id': 'featured-20261130-03',
     'title': '【企业直招】【全职远程】自媒体运营 / 私域流量运营｜12K-25K',
     'company': '私域流量运营团队',
