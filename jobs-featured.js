@@ -29,6 +29,46 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261202-03',
+    'title': '【远程/上海】产品运营｜HeyBondio（AI 情感陪伴硬件 · 北美市场）',
+    'company': 'HeyBondio',
+    'logo': '🤖',
+    'category': '运营',
+    'tags': ['产品运营', 'AI硬件', '北美市场', '社媒运营', 'AI native', '上海徐汇', '内推岗'],
+    'salary': '面议（有竞争力）',
+    'location': '上海徐汇模速空间 · 远程',
+    'date': '2026-12-02',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'contact_type': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': 'HeyBondio 是面向北美家庭的 AI 情感陪伴硬件公司，已完成千万级种子轮融资，海外社媒（Ins/TikTok/Facebook）上线数月总播放 3,485 万+、粉丝 1.1 万+，主力受众为美国 40-65 岁家庭用户。招聘产品运营：深度体验自家产品与竞品并输出优化建议、负责早期用户与候补名单的日常互动与响应、协助海外社媒内容的测试发布与数据复盘。最核心要求是 AI native——AI 工具是日常工作方式而非"用过"，能脱口而出日常用哪些工具、用来干什么、为什么选。团队全员重度使用 ChatGPT/Claude/Grok，扁平小团队决策快，有想法可直接落地试。加分：web3 背景、海外留学经历。',
+    'responsibilities': [
+      '深度体验自家产品与竞品，输出体验反馈和优化建议',
+      '负责早期用户与候补名单的日常互动与问题响应',
+      '协助海外社媒（Ins/TikTok/Facebook）内容的测试、发布与数据复盘',
+      '参与创业团队各类事务，有想法可以直接落地试'
+    ],
+    'requirements': [
+      'AI native（最核心）：AI 工具是日常工作方式，能脱口而出日常用哪些 AI 工具、用来干什么、为什么选这个',
+      '对产品体验敏感，能输出结构化的反馈与优化建议',
+      '有耐心与同理心，能妥善响应北美家庭用户（40-65 岁为主）的问题',
+      '加分：web3 背景、海外留学经历'
+    ],
+    'benefits': [
+      '全员 AI 工作流，扁平小团队，决策快',
+      '明确的培养路径：直接跟着核心业务干，成长速度自己决定',
+      '已获千万级种子轮融资，海外社媒总播放 3,485 万+'
+    ],
+    'company_info': 'HeyBondio——面向北美家庭的 AI 情感陪伴硬件公司，Base 上海徐汇模速空间，已完成千万级种子轮融资。',
+    'work_style': '远程（团队 Base 上海徐汇）',
+  },
+  {
     'id': 'featured-20261202-02',
     'title': '【远程/上海】增长运营实习生｜Mirasim（KOL/DevRel 方向）',
     'company': 'Mirasim',
