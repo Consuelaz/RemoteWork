@@ -2,6 +2,18 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
+## 最近一次执行: 2026-12-01 07:27
+
+**结果**: ✅ 成功（耗时约 3 分钟）
+- **代理**: 7892 无监听 → 已启动 scripts/proxy_bridge.py（桥正常），但 v2ray 出口 8001 无监听（v2ray 客户端未运行）→ V2EX 本次失败（0 条）。**恢复 V2EX 需先启动本机 v2ray 客户端**
+- Remote OK: 100 / Remotive: 15 / 远程岛: 150 / who-is-hiring: 436（含联系方式 436）
+- 智联招聘: 27 / 远程工作网: 800（40/40 页有效）/ Working Nomads: 36 / Himalayas: 100
+- **时效过滤(>89天)**: 丢弃 CN=381, Global=0
+- **汇总**: CN=1345, Global=2000（基线 CN=1326 → +19；Global 顶格不变）
+- **Git**: commit d92b7be push 成功（5a88b5c..d92b7be, 3 files, +24501/-24053），HEAD 与 origin/master 一致
+- **money.xlsx**: 正常（407KB），插入 0 条 V2EX + 1 条 who-is-hiring（去重后）
+- 精选/待审/jobs-mainlist/review.html 均未改动
+
 ## 最近一次执行: 2026-11-27 07:26
 
 **结果**: ✅ 成功（耗时 2m52s）
