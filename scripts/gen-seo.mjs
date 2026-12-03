@@ -60,6 +60,8 @@ function redact(text) {
   t = t.replace(/电鸭|V2EX|v2ex|Rebase|rebase|who-is-hiring|远程工作网|Boss直聘|BOSS直聘|智联招聘|RemoteOK|Remotive|Himalayas|WorkingNomads/g, '招聘平台');
   return t;
 }
+// 数据源里常见字面 "\\n"，转成真实换行（配合 CSS white-space:pre-line）
+const unescapeNL = (s) => String(s ?? '').replace(/\\n/g, '\n');
 
 // ── 类别 → 静态聚合页映射 ──
 // 目标：少量高价值聚合页，避免零碎页面与重复内容
@@ -231,6 +233,119 @@ footer a{color:var(--g)}
 </html>`;
 }
 
+// ── 独立岗位详情页（弹窗的 SEO 对应版）──
+function detailPageHTML(j) {
+  const id = String(j.id);
+  const canonical = `${SITE}/jobs/job/${id}.html`;
+  const title = redact(j.title || '远程岗位');
+  const company = redact(j.company || '招聘方');
+  const catSet = new Set(GROUPS.flatMap((g) => g.cats));
+  const catGroup = GROUPS.find((g) => g.cats.includes(j.category)) || GROUPS[0];
+  const desc = `${company} 招聘${title}，${j.location || '远程'}，${j.salary || '薪资面议'}。岗位描述与要求详情。`;
+  const posted = jobDate(j);
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      jobPosting(j, canonical),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '首页', item: SITE + '/' },
+          { '@type': 'ListItem', position: 2, name: '远程岗位', item: SITE + '/jobs/' },
+          { '@type': 'ListItem', position: 3, name: catGroup.title, item: `${SITE}/jobs/${catGroup.slug}.html` },
+          { '@type': 'ListItem', position: 4, name: title.slice(0, 60), item: canonical },
+        ],
+      },
+    ],
+  };
+
+  // 数据源里部分字段是「a\nb」形式的多行字符串，拆成独立条目
+  const flatLines = (arr) => (arr || [])
+    .flatMap((r) => String(r || '').split(/\\n|\n/))
+    .map((s) => s.trim())
+    .filter((s) => s.length > 1);
+  const responsibilities = flatLines(j.responsibilities);
+  const requirements = flatLines(j.requirements);
+  const benefits = flatLines(j.benefits);
+  const listHTML = (arr, h) => arr.length
+    ? `<section><h2>${h}</h2><ul>${arr.map((x) => `<li>${esc(redact(x))}</li>`).join('')}</ul></section>`
+    : '';
+  const companyInfo = j.company_info && String(j.company_info).length > 10
+    ? `<section><h2>关于招聘方</h2><p>${esc(redact(j.company_info))}</p></section>` : '';
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)} · ${esc(company)} | Junes远程</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:title" content="${esc(title)} | Junes远程">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${canonical}">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<style>
+:root{--g:#2C5530;--bg:#f7f8f7;--card:#fff;--tx:#1a1a1a;--mu:#666;--bd:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--tx);background:var(--bg);line-height:1.75}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{background:var(--g);color:#fff;padding:26px 0}
+header a{color:#fff;text-decoration:none;opacity:.9}
+header h1{font-size:1.4rem;margin:10px 0;line-height:1.5}
+.crumb{font-size:.85rem;opacity:.85}
+main{padding:26px 0 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:24px;margin-bottom:18px}
+.meta{display:flex;flex-wrap:wrap;gap:12px;color:var(--mu);font-size:.9rem;margin-bottom:14px}
+.meta .co{color:var(--g);font-weight:600}
+.meta .sal{color:#b45309}
+h2{font-size:1.1rem;color:var(--g);margin:22px 0 10px;padding-bottom:8px;border-bottom:2px solid #d9e8dc}
+h2:first-child{margin-top:0}
+p,li{font-size:.95rem;color:#333;margin-bottom:8px}
+p{white-space:pre-line}
+ul{padding-left:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:3px 12px;font-size:.82rem;color:var(--g)}
+.cta{display:inline-block;background:var(--g);color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:8px}
+footer{padding:24px 0;text-align:center;color:var(--mu);font-size:.85rem;border-top:1px solid var(--bd)}
+footer a{color:var(--g)}
+@media(max-width:600px){header h1{font-size:1.2rem}}
+</style>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="crumb"><a href="${SITE}/">首页</a> / <a href="${SITE}/jobs/">远程岗位</a> / <a href="${SITE}/jobs/${catGroup.slug}.html">${esc(catGroup.title)}</a></p>
+  <h1>${esc(title)}</h1>
+  <p>${esc(company)} · 发布于 ${posted}</p>
+</div></header>
+<main class="wrap">
+  <div class="card">
+    <div class="meta">
+      <span class="co">${esc(company)}</span>
+      <span>📍 ${esc(j.location || '远程')}</span>
+      ${j.salary ? `<span class="sal">${esc(redact(j.salary))}</span>` : ''}
+      <span>${esc(j.category || '远程岗位')}</span>
+    </div>
+    ${j.description && String(j.description).length > 10 ? `<section><h2>岗位描述</h2><p>${esc(unescapeNL(redact(j.description)))}</p></section>` : ''}
+    ${companyInfo}
+    ${listHTML(responsibilities, '岗位职责')}
+    ${listHTML(requirements, '任职要求')}
+    ${listHTML(benefits, '福利待遇')}
+    ${(j.tags || []).length ? `<div class="tags">${j.tags.filter((t) => !['V2EX', '远程', '社群内推'].includes(t)).slice(0, 12).map((t) => `<span class="tag">${esc(redact(t))}</span>`).join('')}</div>` : ''}
+    <a class="cta" href="${SITE}/#jobs">在 Junes远程 查看全部岗位 →</a>
+  </div>
+</main>
+<footer><div class="wrap">
+  <p><a href="${SITE}/jobs/">更多远程岗位</a> · <a href="${SITE}/companies.html">远程公司调研</a> · <a href="${SITE}/">返回首页</a></p>
+  <p>岗位信息每日更新，仅供参考。© ${TODAY.getUTCFullYear()} Junes远程</p>
+</div></footer>
+</body>
+</html>`;
+}
+
 // ── 主流程 ──
 function main() {
   let cn = loadArray('jobs-cn.js', 'JOBS_CN');
@@ -271,6 +386,36 @@ function main() {
   pageUrls.unshift({ url: canonical, lastmod: DATE_STR });
   console.log(`  ✅ jobs/index.html (${all.length} 岗)`);
 
+  // ── 独立岗位详情页：精选岗全部 + 近 30 天岗位 ──
+  const detailDir = path.join(jobsDir, 'job');
+  // 整目录删除重建：逐文件 unlink 在 2700+ 文件上极慢（实测 13 分钟 vs 2 秒）
+  if (fs.existsSync(detailDir)) fs.rmSync(detailDir, { recursive: true, force: true });
+  fs.mkdirSync(detailDir, { recursive: true });
+  const detailJobs = all.filter((j) => {
+    const id = String(j.id || '');
+    if (!/^[\w-]+$/.test(id)) return false;         // 文件名安全
+    if (String(id).startsWith('featured-')) return true; // 精选岗全量
+    const age = (TODAY - new Date(jobDate(j) + 'T00:00:00Z')) / 86400000;
+    return age <= 30;
+  });
+  // 按 id 去重（理论上已唯一，保险起见）
+  const seenIds = new Set();
+  let detailCount = 0;
+  for (const j of detailJobs) {
+    if (seenIds.has(j.id)) continue;
+    seenIds.add(j.id);
+    const html = detailPageHTML(j);
+    fs.writeFileSync(path.join(detailDir, `${j.id}.html`), html);
+    pageUrls.push({ url: `${SITE}/jobs/job/${j.id}.html`, lastmod: jobDate(j), freq: 'weekly', priority: '0.6' });
+    detailCount++;
+  }
+  console.log(`  ✅ jobs/job/ 独立详情页 ${detailCount} 个（精选全量 + 近30天）`);
+
+  // 独立页 id 清单（前端据此显示「独立页」入口，避免死链；规则单一真源）
+  const idListCode = `// 由 gen-seo.mjs 自动生成，勿手改\nwindow.JOB_DETAIL_IDS = new Set(${JSON.stringify([...seenIds])});\nwindow.jobDetailUrl = (id) => /^[\\w-]+$/.test(String(id)) ? 'jobs/job/' + id + '.html' : '';\n`;
+  fs.writeFileSync(path.join(jobsDir, 'job', 'ids.js'), idListCode);
+  console.log(`  ✅ jobs/job/ids.js 前端 id 清单 (${seenIds.size})`);
+
   // ── sitemap.xml ──
   const staticUrls = [
     ['/', 'daily'], ['/companies.html', 'weekly'], ['/ai-news/', 'daily'],
@@ -279,7 +424,7 @@ function main() {
   const allUrls = [...staticUrls, ...pageUrls];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls.map((u) => `  <url>\n    <loc>${esc(u.url)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq || 'daily'}</changefreq>\n    <priority>${u.url === SITE + '/' ? '1.0' : '0.7'}</priority>\n  </url>`).join('\n')}
+${allUrls.map((u) => `  <url>\n    <loc>${esc(u.url)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq || 'daily'}</changefreq>\n    <priority>${u.priority || (u.url === SITE + '/' ? '1.0' : '0.7')}</priority>\n  </url>`).join('\n')}
 </urlset>
 `;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);

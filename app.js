@@ -595,6 +595,14 @@ function openModal(id) {
     ? job.description 
     : '';
   
+  // 独立岗位页入口（SEO/GEO：每个岗位有可索引、可分享的独立 URL）
+  const hasDetailPage = !!(window.JOB_DETAIL_IDS && window.JOB_DETAIL_IDS.has(job.id));
+  const detailLinkHTML = hasDetailPage
+    ? `<div style="margin-bottom:14px;padding:10px 14px;background:#f0f7f1;border:1px solid #c5e0ca;border-radius:8px;font-size:13px;">
+        🔗 <a href="jobs/job/${encodeURIComponent(job.id)}.html" target="_blank" rel="noopener" style="color:#2C5530;font-weight:600;text-decoration:none;">查看独立岗位页 · 可收藏与分享 ↗</a>
+      </div>`
+    : '';
+
   const content = document.getElementById('modalContent');
   // 过滤掉不需要展示的标签
   const filteredTags = (job.tags || []).filter(t => !['V2EX', '远程', '社群内推'].includes(t));
@@ -604,6 +612,7 @@ function openModal(id) {
     !/https?:\/\/remote-china\.com/i.test(line)
   );
   content.innerHTML = `
+    ${detailLinkHTML}
     <div class="modal-logo">${job.logo}</div>
     <div class="modal-title">${modalTitle} ${featuredBadge} ${sourceLabel} ${referBadge}</div>
     <div class="modal-company">${modalCompany}</div>
