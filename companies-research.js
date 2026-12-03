@@ -27,6 +27,19 @@
 
 const COMPANIES_RESEARCH = [
   {
+    'id': 'research-levanta',
+    'name': 'Levanta',
+    'logo': '🛒',
+    'oneLiner': '亚马逊联盟营销 SaaS · 亚洲区 CSM 远程岗',
+    'date': '2026-12-03',
+    'summary': '西雅图远程优先 SaaS 公司，帮亚马逊卖家一键管理创作者带货（自动生成推广链接、设佣金、追踪转化），覆盖 Amazon/Shopify/Walmart，客户包括 HexClad、MANSCAPED 等，A 轮融资 2,000 万美元。创始团队此前公司 Grovia 已被收购，Glassdoor 评价全正面，「Life Comes First」写进价值观。当前 10 个在招岗里有明确标注 Asia (Remote) 的中文流利 CSM 岗——会中文的亚洲远程人才是它的刚需。调研拆解了公司底细、远程政策与投递通道。',
+    'tags': ['SaaS', 'Remote-First', '联盟营销', '亚洲远程岗'],
+    'articleUrl': 'https://mp.weixin.qq.com/s/CM77VA8MiIHfP0aEMUgubg',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  },
+  {
     'id': 'research-fuseenergy',
     'name': 'Fuse Energy',
     'logo': '⚡',
