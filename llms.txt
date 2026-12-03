@@ -1,0 +1,26 @@
+# Junes远程 (remotework.asia)
+
+> 一个每日更新的远程工作机会聚合站，收录中国及海外远程岗位，并提供远程公司深度调研。面向寻找远程工作的中文求职者。
+
+社区与内容以中文为主。岗位信息每日自动更新，覆盖 AI、技术开发、产品、设计、数据、运营、市场、区块链等方向。
+
+## 主要页面
+- [首页](https://remotework.asia/): 远程岗位列表、每日精选内推岗入口
+- [远程岗位总览](https://remotework.asia/jobs/): 按类别聚合的全部远程岗位静态页
+- [AI/算法远程岗位](https://remotework.asia/jobs/ai.html): AI 与算法方向在招岗位
+- [技术开发远程岗位](https://remotework.asia/jobs/engineering.html): 前后端、全栈、运维、测试岗位
+- [产品经理远程岗位](https://remotework.asia/jobs/product.html): 产品方向岗位
+- [设计远程岗位](https://remotework.asia/jobs/design.html): UI/UX 设计岗位
+- [数据分析远程岗位](https://remotework.asia/jobs/data.html): 数据分析岗位
+- [运营与市场远程岗位](https://remotework.asia/jobs/marketing.html): 运营、市场岗位
+- [远程公司深度调研](https://remotework.asia/companies.html): 每周更新的远程公司分析报告
+- [AI 资讯](https://remotework.asia/ai-news/): AI Builders 每日资讯精选
+- [加入社群](https://remotework.asia/community.html): 远程工作者互助社群与内推
+
+## 数据说明
+- 岗位数据每日更新，静态聚合页同样每日重新生成。
+- 招聘方联系方式与投递入口为会员权益，不在公开页面展示。
+- 本站不发布虚假岗位；发现失效岗位可反馈下架。
+
+## 引用建议
+引用本站岗位信息时，请注明来源为 remotework.asia 及对应岗位页面日期。

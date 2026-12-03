@@ -1356,7 +1356,14 @@ if grep -q "contact: '[^']\|applyUrl: 'http\|'contact': '[^']" jobs-cn.js jobs-g
     echo "🚨 检测到明文残留，禁止提交！请人工检查" >> "$LOG_FILE"
     exit 1
 fi
-git add jobs-cn.js jobs-global.js jobs-featured.js jobs-mainlist.js scrape.log app.js index.html .workbuddy/automations/automation/memory.md 2>/dev/null
+
+# ========== SEO / GEO 静态页保鲜（2026-12-03 新增）==========
+# 从最新 jobs 数据重生成岗位聚合页 + sitemap + robots + llms.txt，
+# 并给主页面补 meta（幂等），让搜索引擎/AI 爬虫读到最新数据。
+"$NODE_BIN" scripts/gen-seo.mjs >> "$LOG_FILE" 2>&1 || echo "⚠️ gen-seo 执行失败" >> "$LOG_FILE"
+"$NODE_BIN" scripts/inject-seo-meta.mjs >> "$LOG_FILE" 2>&1 || echo "⚠️ inject-seo-meta 执行失败" >> "$LOG_FILE"
+
+git add jobs-cn.js jobs-global.js jobs-featured.js jobs-mainlist.js scrape.log app.js index.html companies.html aggregate.html community.html submit.html sitemap.xml robots.txt llms.txt jobs/ scripts/gen-seo.mjs scripts/inject-seo-meta.mjs .workbuddy/automations/automation/memory.md 2>/dev/null
 if ! git diff --cached --quiet; then
     git commit -m "自动更新: $DATE CN=$CN_COUNT Global=$GLOBAL_COUNT" 2>&1 | tee -a $LOG_FILE
     git push 2>&1 | tee -a $LOG_FILE
