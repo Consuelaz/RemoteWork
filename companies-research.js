@@ -27,6 +27,19 @@
 
 const COMPANIES_RESEARCH = [
   {
+    'id': 'research-telnyx',
+    'name': 'Telnyx',
+    'logo': '📡',
+    'oneLiner': '持牌电信运营商 · 两个中国岗直招 AI 基建先遣队',
+    'date': '2026-12-04',
+    'summary': '经营 16 年的美国持牌电信运营商，自己持牌照、租机房、铺光纤、买 GPU，靠盈利活下来（16 年只融了两百多万美元）。内部部署 1,400 个 AI Agent 由 150 人工程团队监督，官网连 llms.txt、MCP 服务器、按调用计费的 x402 通道都给 Agent 备好了——它认真假设未来客户是 AI。当前两个中国岗直接挂在 Greenhouse：Founding Program Lead（搭中国招聘通道）和 Inference Infrastructure Architect（vLLM/SGLang 推理栈），JD 明说最适合的人很多在中国。调研拆解了岗位画像、薪酬口碑短板（薪酬福利 2.9/5）与时区协作的真实代价。',
+    'tags': ['电信基建', 'AI推理', '中国远程岗', 'Greenhouse直投'],
+    'articleUrl': 'https://mp.weixin.qq.com/s/YlGo634zbEqqK3U1BTlRTA',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  },
+  {
     'id': 'research-levanta',
     'name': 'Levanta',
     'logo': '🛒',
