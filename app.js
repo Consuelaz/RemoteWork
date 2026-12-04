@@ -58,6 +58,33 @@ function getFeaturedJobs() {
   return [...getFeaturedList()].sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
+// 岗位是否命中当前筛选条件（精选板块与普通列表共用同一口径）
+function matchesCurrentFilters(job) {
+  if (currentCategory !== '全部' && job.category !== currentCategory) return false;
+  if (currentSearch) {
+    const hay = [
+      job.title, job.company, job.category, job.description,
+      ...(job.tags || []),
+    ].filter(Boolean).join(' ').toLowerCase();
+    if (!hay.includes(currentSearch)) return false;
+  }
+  return true;
+}
+
+// 是否处于「有筛选条件」状态（精选板块据此自动展开并显示筛选提示）
+function hasActiveFilters() {
+  return currentCategory !== '全部' || !!currentSearch || (currentReferOnly && currentSource === 'cn');
+}
+
+// 精选板块专用的筛选结果：叠加分类/搜索；内推岗快捷筛选在国内模式下也生效
+function getFilteredFeaturedJobs() {
+  let jobs = getFeaturedJobs();
+  if (currentReferOnly && currentSource === 'cn') {
+    jobs = jobs.filter(j => j.canRefer);
+  }
+  return jobs.filter(matchesCurrentFilters);
+}
+
 // ── 岗位新鲜度窗口 ──
 // 超过 MAX_JOB_AGE_DAYS 天的岗位不再展示。数据清理脚本不是每次都跑，
 // 这里做一道兜底：只要列表里永不出现「3个月前」这种陈旧岗位。
@@ -235,16 +262,27 @@ function renderFeatured() {
   const list = document.getElementById('featuredList');
   if (!section || !list) return;
 
-  const jobs = getFeaturedJobs();
-  if (!jobs.length) { section.style.display = 'none'; return; }
+  const jobs = getFilteredFeaturedJobs();
+  const filtered = hasActiveFilters();
+  // 无筛选且无精选时隐藏板块；有筛选时即使 0 结果也保留，给出空状态提示
+  if (!jobs.length && !filtered) { section.style.display = 'none'; return; }
   section.style.display = 'block';
 
   const subtitle = document.getElementById('featuredSubtitle');
   if (subtitle) {
-    subtitle.textContent = '每天人工筛选，含内推岗与直申岗 · 点开岗位查看详情';
+    if (filtered) {
+      const parts = [];
+      if (currentCategory !== '全部') parts.push(`分类「${currentCategory}」`);
+      if (currentSearch) parts.push(`搜索「${currentSearch}」`);
+      if (currentReferOnly && currentSource === 'cn') parts.push('仅内推岗');
+      subtitle.textContent = `精选筛选结果 · ${parts.join(' + ')} · 共 ${jobs.length} 条`;
+    } else {
+      subtitle.textContent = '每天人工筛选，含内推岗与直申岗 · 点开岗位查看详情';
+    }
   }
 
-  const shown = featuredShowAll ? jobs : jobs.slice(0, FEATURED_PREVIEW);
+  // 有筛选时自动展开全部匹配项，避免「筛选了却只看到折叠的几条」
+  const shown = (featuredShowAll || filtered) ? jobs : jobs.slice(0, FEATURED_PREVIEW);
 
   list.innerHTML = shown.map(job => `
     <div class="featured-card" onclick="openModal('${job.id}')">
@@ -266,12 +304,13 @@ function renderFeatured() {
       ${job.description ? `<div class="featured-desc">${escapeHtml(String(job.description).replace(/\s+/g, ' ').trim().slice(0, 80))}</div>` : ''}
       ${job.category ? `<div class="featured-foot"><span class="featured-cat">${job.category}</span></div>` : ''}
     </div>
-  `).join('');
+  `).join('') || '<div class="featured-empty" style="padding:20px;text-align:center;color:var(--text-muted);font-size:14px;">精选板块中没有符合当前筛选条件的岗位，试试其他分类或关键词。</div>';
 
   const moreBtn = document.getElementById('featuredMore');
   const moreText = document.getElementById('featuredMoreText');
   const moreCount = document.getElementById('featuredMoreCount');
-  if (moreBtn && jobs.length > FEATURED_PREVIEW) {
+  // 有筛选时已全展开，「查看更多」按钮隐藏
+  if (moreBtn && !filtered && jobs.length > FEATURED_PREVIEW) {
     moreBtn.style.display = 'inline-flex';
     if (moreText) moreText.textContent = featuredShowAll ? '收起' : '查看全部精选';
     if (moreCount) moreCount.textContent = featuredShowAll ? '' : `（还有 ${jobs.length - FEATURED_PREVIEW} 条）`;
@@ -545,6 +584,9 @@ function applyFilters() {
     renderJobs(filtered);
     renderPagination();
   }
+
+  // 精选板块联动筛选（精选是独立数据源，不走 getCurrentJobs）
+  renderFeatured();
 }
 
 // ── 日期格式化 ──
