@@ -2592,3 +2592,69 @@ Himalayas: 100 jobs
 To github.com:Consuelaz/RemoteWork.git
    17c1d4c..ac837fe  master -> master
 ✅ Git 推送完成
+========================================
+开始抓取: 2026-12-04
+正在抓取 Remote OK...
+Remote OK 下载完成
+正在抓取 Remotive...
+Remotive 下载完成
+正在抓取远程岛...
+远程岛 下载完成
+正在抓取 who-is-hiring (Rebase)...
+who-is-hiring 下载完成
+正在预下载Remote OK岗位详情...
+正在抓取智联招聘...
+智联招聘 下载完成
+正在抓取 远程工作网...
+远程工作网 下载完成:       40/40 页有效
+正在抓取 Working Nomads...
+Working Nomads 下载完成
+正在抓取 Himalayas...
+Himalayas 下载完成
+Remote OK: 100 jobs
+Remotive: 15 jobs
+远程岛: 90 jobs
+who-is-hiring: 436 jobs (含联系方式的 436 条)
+智联招聘: 33 jobs (严格过滤后)
+远程工作网: 800 jobs (有效页 40, 去重后 800 条)
+Working Nomads: 39 jobs
+Himalayas: 100 jobs
+现有数据: CN=1364, Global=2000
+时效过滤(>89天): 丢弃 CN=376, Global=0
+合并去重后: CN=1422, Global=2000
+✅ 数据更新完成!
+✅ money.xlsx 已更新，插入 0 条V2EX数据 + 4 条who-is-hiring数据
+数据更新完成: 2026-12-04
+========================================
+✅ 权益数据已就绪（38 条），可以安全剥离
+✂️ jobs-featured.js: applyUrl 0, apply_url 39, contact 42, contact_type 21, recruitMethod 0 条
+   已写入，原文件备份为 jobs-featured.js.bak
+✂️ companies-research.js: applyUrl 5, apply_url 0, contact 0, contact_type 5, recruitMethod 5 条
+   已写入，原文件备份为 companies-research.js.bak
+✂️ jobs-cn.js: applyUrl 1407, apply_url 0, contact 15, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-cn.js.bak
+✂️ jobs-global.js: applyUrl 898, apply_url 0, contact 0, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-global.js.bak
+  ✅ jobs/ai.html (335 岗)
+  ✅ jobs/engineering.html (1778 岗)
+  ✅ jobs/product.html (90 岗)
+  ✅ jobs/design.html (98 岗)
+  ✅ jobs/data.html (107 岗)
+  ✅ jobs/marketing.html (1037 岗)
+  ✅ jobs/blockchain.html (21 岗)
+  ✅ jobs/index.html (3472 岗)
+  ✅ jobs/job/ 独立详情页 2758 个（精选全量 + 近30天）
+  ✅ jobs/job/ids.js 前端 id 清单 (2758)
+  ✅ sitemap.xml (2771 URL)
+  ✅ robots.txt (含 AI 爬虫白名单)
+  ✅ llms.txt
+
+🎉 SEO/GEO 生成完成：2771 个 URL，8 个岗位聚合页
+  ✅ index.html
+  ✅ companies.html
+  ✅ aggregate.html
+  ✅ community.html
+  ✅ member.html
+  ✅ submit.html
+
+完成：6 个页面已注入 SEO meta（幂等）
