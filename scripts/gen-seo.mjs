@@ -346,6 +346,119 @@ footer a{color:var(--g)}
 </html>`;
 }
 
+// ── 深度调研公司静态页（SEO/GEO：让摘要进入源码，公众号链接降级为延伸阅读）──
+function researchPageHTML(c) {
+  const id = String(c.id || '');
+  const slug = id.replace(/^research-/, '');
+  const canonical = `${SITE}/companies/research/${slug}.html`;
+  const name = redact(c.name || '远程公司');
+  const oneLiner = redact(c.oneLiner || '');
+  const summary = redact(c.summary || '');
+  const desc = `${name}：${oneLiner || '远程公司深度调研'}。${summary.slice(0, 120)}`;
+  const articleUrl = c.articleUrl || '';  // 公众号全文（唯一指向微信的外链）
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization', '@id': canonical + '#org',
+        name, url: articleUrl || canonical,
+      },
+      {
+        '@type': 'Article', '@id': canonical + '#article',
+        headline: `${name}：远程公司深度调研`,
+        description: summary.slice(0, 200),
+        datePublished: c.date || DATE_STR,
+        dateModified: c.date || DATE_STR,
+        inLanguage: 'zh-CN',
+        author: { '@id': SITE + '/#organization' },
+        publisher: { '@id': SITE + '/#organization' },
+        mainEntityOfPage: canonical,
+        url: canonical,
+        articleSection: oneLiner,
+        keywords: (c.tags || []).join(', '),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '首页', item: SITE + '/' },
+          { '@type': 'ListItem', position: 2, name: '远程公司深度调研', item: SITE + '/companies.html' },
+          { '@type': 'ListItem', position: 3, name: name, item: canonical },
+        ],
+      },
+    ],
+  };
+
+  // 注意：applyUrl / recruitMethod / contact 均为会员权益，strip 后为空，静态页绝不输出
+  const tagsHTML = (c.tags || []).length
+    ? `<div class="tags">${c.tags.map(t => `<span class="tag">${esc(redact(t))}</span>`).join('')}</div>` : '';
+  const articleHTML = articleUrl
+    ? `<p class="ext"><a href="${esc(articleUrl)}" target="_blank" rel="noopener">阅读公众号完整调研全文 ↗</a></p>` : '';
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(name)}：远程公司深度调研 · Junes远程</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:title" content="${esc(name)}：远程公司深度调研 | Junes远程">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${canonical}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<style>
+:root{--g:#2C5530;--bg:#f7f8f7;--card:#fff;--tx:#1a1a1a;--mu:#666;--bd:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--tx);background:var(--bg);line-height:1.75}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{background:var(--g);color:#fff;padding:28px 0}
+header a{color:#fff;text-decoration:none;opacity:.9}
+header h1{font-size:1.6rem;margin:10px 0}
+.crumb{font-size:.85rem;opacity:.85}
+.sub{opacity:.95;font-size:.95rem}
+main{padding:26px 0 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:24px;margin-bottom:18px}
+h2{font-size:1.15rem;color:var(--g);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #d9e8dc}
+p{font-size:.95rem;color:#333;margin-bottom:12px}
+.meta{color:var(--mu);font-size:.88rem;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tag{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:3px 12px;font-size:.82rem;color:var(--g)}
+.ext a{color:var(--g);font-weight:600;text-decoration:none}
+.note{background:#f0f7f1;border:1px solid #c5e0ca;border-radius:8px;padding:14px 18px;font-size:.9rem;color:#333}
+footer{padding:24px 0;text-align:center;color:var(--mu);font-size:.85rem;border-top:1px solid var(--bd)}
+footer a{color:var(--g)}
+@media(max-width:600px){header h1{font-size:1.3rem}}
+</style>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="crumb"><a href="${SITE}/">首页</a> / <a href="${SITE}/companies.html">远程公司深度调研</a></p>
+  <h1>${esc(c.logo || '🏢')} ${esc(name)}</h1>
+  <p class="sub">${esc(oneLiner)}</p>
+  <p class="crumb">调研发布于 ${esc(c.date || DATE_STR)} · Junes远程</p>
+</div></header>
+<main class="wrap">
+  <div class="card">
+    <h2>调研摘要</h2>
+    <p>${esc(summary)}</p>
+    ${tagsHTML}
+    ${articleHTML}
+  </div>
+  <div class="note">
+    <strong>关于招聘信息：</strong>官方投递入口、招聘流程与渠道偏好为会员权益，在 Junes远程 官网开通会员后可查看。本站不提供内推联系方式的公开展示。
+  </div>
+</main>
+<footer><div class="wrap">
+  <p><a href="${SITE}/companies.html">更多远程公司调研</a> · <a href="${SITE}/jobs/">远程岗位</a> · <a href="${SITE}/">返回首页</a></p>
+  <p>调研信息基于公开资料整理，仅供参考。© ${TODAY.getUTCFullYear()} Junes远程</p>
+</div></footer>
+</body>
+</html>`;
+}
+
 // ── 主流程 ──
 function main() {
   let cn = loadArray('jobs-cn.js', 'JOBS_CN');
@@ -415,6 +528,29 @@ function main() {
   const idListCode = `// 由 gen-seo.mjs 自动生成，勿手改\nwindow.JOB_DETAIL_IDS = new Set(${JSON.stringify([...seenIds])});\nwindow.jobDetailUrl = (id) => /^[\\w-]+$/.test(String(id)) ? 'jobs/job/' + id + '.html' : '';\n`;
   fs.writeFileSync(path.join(jobsDir, 'job', 'ids.js'), idListCode);
   console.log(`  ✅ jobs/job/ids.js 前端 id 清单 (${seenIds.size})`);
+
+  // ── 深度调研公司静态页 ──
+  const companies = loadArray('companies-research.js', 'COMPANIES_RESEARCH');
+  const researchDir = path.join(ROOT, 'companies', 'research');
+  if (fs.existsSync(researchDir)) fs.rmSync(researchDir, { recursive: true, force: true });
+  fs.mkdirSync(researchDir, { recursive: true });
+  let researchCount = 0;
+  for (const c of companies) {
+    const slug = String(c.id || '').replace(/^research-/, '');
+    if (!/^[\w-]+$/.test(slug)) continue;
+    fs.writeFileSync(path.join(researchDir, `${slug}.html`), researchPageHTML(c));
+    pageUrls.push({ url: `${SITE}/companies/research/${slug}.html`, lastmod: c.date || DATE_STR, freq: 'weekly', priority: '0.7' });
+    researchCount++;
+  }
+  console.log(`  ✅ companies/research/ 调研静态页 ${researchCount} 个`);
+
+  // 调研页 id 清单（前端据此显示「独立页」入口，防死链）
+  const researchIds = companies
+    .map((c) => String(c.id || '').replace(/^research-/, ''))
+    .filter((s) => /^[\w-]+$/.test(s));
+  fs.writeFileSync(path.join(researchDir, 'ids.js'),
+    `// 由 gen-seo.mjs 自动生成，勿手改\nwindow.RESEARCH_PAGE_IDS = new Set(${JSON.stringify(researchIds)});\n`);
+  console.log(`  ✅ companies/research/ids.js 调研 id 清单 (${researchIds.length})`);
 
   // ── sitemap.xml ──
   const staticUrls = [
@@ -496,6 +632,12 @@ Sitemap: ${SITE}/sitemap.xml
 - [远程公司深度调研](https://remotework.asia/companies.html): 每周更新的远程公司分析报告
 - [AI 资讯](https://remotework.asia/ai-news/): AI Builders 每日资讯精选
 - [加入社群](https://remotework.asia/community.html): 远程工作者互助社群与内推
+
+## 远程公司深度调研（每家独立页）
+${companies.map((c) => {
+  const slug = String(c.id || '').replace(/^research-/, '');
+  return `- [${redact(c.name || slug)}](https://remotework.asia/companies/research/${slug}.html): ${redact(c.oneLiner || '远程公司调研')}（${c.date || DATE_STR}）`;
+}).join('\n')}
 
 ## 数据说明
 - 岗位数据每日更新，静态聚合页同样每日重新生成。

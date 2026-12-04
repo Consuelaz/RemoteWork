@@ -17,6 +17,14 @@
 - [AI 资讯](https://remotework.asia/ai-news/): AI Builders 每日资讯精选
 - [加入社群](https://remotework.asia/community.html): 远程工作者互助社群与内推
 
+## 远程公司深度调研（每家独立页）
+- [Telnyx](https://remotework.asia/companies/research/telnyx.html): 持牌电信运营商 · 两个中国岗直招 AI 基建先遣队（2026-12-04）
+- [Levanta](https://remotework.asia/companies/research/levanta.html): 亚马逊联盟营销 SaaS · 亚洲区 CSM 远程岗（2026-12-03）
+- [Fuse Energy](https://remotework.asia/companies/research/fuseenergy.html): 英国能源独角兽 · 中国供应链远程岗（2026-12-01）
+- [Grok Global](https://remotework.asia/companies/research/grokglobal.html): 大学海外招生代雇 · 9 个中国远程岗（2026-12-01）
+- [ModeSens](https://remotework.asia/companies/research/modesens.html): 奢侈品比价平台 · 中国区全员居家办公（2026-12-01）
+- [金斯瑞 GenScript](https://remotework.asia/companies/research/genscript.html): 全球最大基因合成商 · 欧美销售岗可远程（2026-12-01）
+
 ## 数据说明
 - 岗位数据每日更新，静态聚合页同样每日重新生成。
 - 招聘方联系方式与投递入口为会员权益，不在公开页面展示。

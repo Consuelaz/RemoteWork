@@ -1363,7 +1363,7 @@ fi
 "$NODE_BIN" scripts/gen-seo.mjs >> "$LOG_FILE" 2>&1 || echo "⚠️ gen-seo 执行失败" >> "$LOG_FILE"
 "$NODE_BIN" scripts/inject-seo-meta.mjs >> "$LOG_FILE" 2>&1 || echo "⚠️ inject-seo-meta 执行失败" >> "$LOG_FILE"
 
-git add jobs-cn.js jobs-global.js jobs-featured.js jobs-mainlist.js scrape.log app.js index.html companies.html aggregate.html community.html submit.html sitemap.xml robots.txt llms.txt jobs/ scripts/gen-seo.mjs scripts/inject-seo-meta.mjs .workbuddy/automations/automation/memory.md 2>/dev/null
+git add jobs-cn.js jobs-global.js jobs-featured.js jobs-mainlist.js scrape.log app.js index.html companies.html aggregate.html community.html submit.html sitemap.xml robots.txt llms.txt jobs/ companies/ scripts/gen-seo.mjs scripts/inject-seo-meta.mjs .workbuddy/automations/automation/memory.md 2>/dev/null
 if ! git diff --cached --quiet; then
     git commit -m "自动更新: $DATE CN=$CN_COUNT Global=$GLOBAL_COUNT" 2>&1 | tee -a $LOG_FILE
     git push 2>&1 | tee -a $LOG_FILE
