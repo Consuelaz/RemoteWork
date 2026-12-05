@@ -972,3 +972,15 @@
 - **money.xlsx**: 更新成功（插入 2 条 V2EX + 1 条 who-is-hiring，先去重）
 - **Git**: commit 9ce6039, push 成功（eeb1431..9ce6039）
 - **异常**: 无
+
+## 上次执行: 2026-12-04 07:56
+
+**结果**: ✅ 成功
+- 代理桥 7892 未监听，自动重启，V2EX 验证 200
+- Remote OK: 100 / Remotive: 15 / 远程岛: 90 / who-is-hiring: 436 / 智联: 33 / 远程工作网: 800 / Working Nomads: 39 / Himalayas: 100
+- **汇总**: CN=1422（+58）, Global=2000；时效过滤丢弃 CN 376 条>89天
+- **money.xlsx**: 更新成功（0 V2EX + 4 who-is-hiring）
+- **strip**: featured 42 / cn 15 / global 0 条 contact 已剥离；泄露复核 0 明文
+- **gen-seo**: 8 聚合页 + 2758 独立详情页
+- **Git**: commit 8c1f521, push 成功（4e85d6e..8c1f521）
+- **耗时**: 约 1h50m（Remote OK 详情并发下载慢，属网络因素非卡死）
