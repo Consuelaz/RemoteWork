@@ -3,89 +3,114 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Builders · 2026-12-03</title>
-    <meta name="description" content="AI Builders 2026-12-03 每日资讯精选：9 篇来自 X/Twitter、YouTube 播客与技术博客的 AI 行业动态摘要，追踪 AI Builders 最新观点与产品进展。">
-    <meta property="og:title" content="AI Builders · 2026-12-03 | Junes远程">
-    <meta property="og:description" content="AI Builders 2026-12-03 每日资讯精选：9 篇来自 X/Twitter、YouTube 播客与技术博客的 AI 行业动态摘要，追踪 AI Builders 最新观点与产品进展。">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://remotework.asia/ai-news/2026-12-03.html">
-    <link rel="canonical" href="https://remotework.asia/ai-news/2026-12-03.html">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "AI Builders · 2026-12-03", "description": "AI Builders 2026-12-03 每日资讯精选：9 篇来自 X/Twitter、YouTube 播客与技术博客的 AI 行业动态摘要，追踪 AI Builders 最新观点与产品进展。", "url": "https://remotework.asia/ai-news/2026-12-03.html", "inLanguage": "zh-CN", "datePublished": "2026-12-03", "isPartOf": {"@type": "WebSite", "name": "Junes远程", "url": "https://remotework.asia/"}}, {"@type": "ItemList", "name": "AI Builders 2026-12-03", "numberOfItems": 9, "itemListElement": [{"@type": "ListItem", "position": 1, "name": ""}, {"@type": "ListItem", "position": 2, "name": ""}, {"@type": "ListItem", "position": 3, "name": ""}, {"@type": "ListItem", "position": 4, "name": ""}, {"@type": "ListItem", "position": 5, "name": ""}, {"@type": "ListItem", "position": 6, "name": ""}, {"@type": "ListItem", "position": 7, "name": ""}, {"@type": "ListItem", "position": 8, "name": ""}, {"@type": "ListItem", "position": 9, "name": ""}]}]}</script>
-
+    <title>AI Builders · 2026-12-05</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg: #fafaf9; --text: #1c1917; --text-secondary: #78716c;
-            --accent: #ea580c; --border: #e7e5e4; --tag-bg: #f5f5f4;
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; }
 
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
         .controls {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(250,250,249,0.95); backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
-            padding: 10px 40px; display: flex; justify-content: space-between;
-            align-items: center; gap: 16px;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
         }
         .lang-switch { display: flex; gap: 4px; }
         .lang-btn {
-            padding: 5px 14px; border: 1px solid var(--border); background: white;
-            cursor: pointer; font-size: 13px; border-radius: 16px;
-            transition: all 0.2s; font-family: inherit;
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
         }
         .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
         .audio-controls { display: flex; gap: 8px; align-items: center; }
         .audio-btn {
-            padding: 5px 14px; border: 1px solid var(--border); background: white;
-            cursor: pointer; font-size: 13px; border-radius: 16px;
-            display: flex; align-items: center; gap: 6px; font-family: inherit;
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
         }
         .audio-btn:hover { background: var(--tag-bg); }
         .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
         .audio-btn svg { width: 13px; height: 13px; }
         .voice-select {
-            padding: 5px 10px; border: 1px solid var(--border);
-            border-radius: 12px; font-size: 12px; background: white;
-            cursor: pointer; font-family: inherit;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
         }
-        .speed-control {
-            display: flex; align-items: center; gap: 6px;
-            font-size: 12px; color: var(--text-secondary);
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
         }
-        .speed-control label { white-space: nowrap; }
-        .speed-slider {
-            -webkit-appearance: none; appearance: none;
-            width: 72px; height: 4px;
-            border-radius: 2px; background: var(--border);
-            outline: none; cursor: pointer;
-        }
-        .speed-slider::-webkit-slider-thumb {
-            -webkit-appearance: none; appearance: none;
-            width: 14px; height: 14px;
-            border-radius: 50%; background: var(--accent);
-            cursor: pointer; border: 2px solid white;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-        }
-        .speed-slider::-moz-range-thumb {
-            width: 14px; height: 14px;
-            border-radius: 50%; background: var(--accent);
-            cursor: pointer; border: 2px solid white;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-        }
-        .speed-val { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
-        .hero { padding: 36px 40px 28px; max-width: 760px; margin: 0 auto; border-bottom: 1px solid var(--border); }
         .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
         .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
         .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
         .stats { font-size: 12px; color: var(--text-secondary); }
-        .articles { max-width: 760px; margin: 0 auto; padding: 0 40px 80px; }
-        .article { padding: 30px 0; border-bottom: 1px solid var(--border); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
         .article:last-child { border-bottom: none; }
-        .article-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
         .article-left { display: flex; align-items: center; gap: 12px; }
         .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
         .author-row { display: flex; align-items: center; gap: 10px; }
         .author-avatar {
             width: 34px; height: 34px; border-radius: 50%;
@@ -97,38 +122,54 @@
         .author-name { font-weight: 600; font-size: 13px; }
         .author-handle { color: var(--accent); font-size: 12px; }
         .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
         .article-actions { display: flex; gap: 6px; }
         .action-btn {
-            padding: 5px 12px; border: 1px solid var(--border); background: white;
-            cursor: pointer; font-size: 12px; border-radius: 12px;
-            display: flex; align-items: center; gap: 4px; font-family: inherit; transition: all 0.2s;
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
         }
         .action-btn:hover { background: var(--tag-bg); }
         .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
         .action-btn svg { width: 11px; height: 11px; }
+
         .article-title {
-            font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 600;
-            line-height: 1.4; margin-bottom: 10px; margin-left: 46px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
         }
         .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
         .article-body { margin-left: 46px; }
-        .article-content { font-size: 14px; line-height: 1.85; color: var(--text); margin-bottom: 8px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
         .article-content.en { color: var(--text-secondary); }
-        .article-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; margin-left: 46px; }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
         .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
         .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
         .article-link:hover { text-decoration: underline; }
-        .archive-section { max-width: 760px; margin: 0 auto; padding: 32px 40px; border-top: 1px solid var(--border); }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
         .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
         .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
         .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
         .archive-item:hover { background: var(--accent); color: white; }
-        .archive-item.today { background: var(--accent); color: white; }
+
         footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
         footer a { color: var(--text-secondary); text-decoration: none; }
         footer a:hover { color: var(--accent); }
-        .back-home { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; background: white; border-radius: 24px; color: #666; text-decoration: none; font-size: 13px; font-weight: 500; border: 1.5px solid #e5e5e5; box-shadow: 0 1px 3px rgba(0,0,0,0.06); transition: all .2s ease; }
-        .back-home:hover { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 3px 12px rgba(255,107,53,0.3); transform: translateY(-1px); }
+
         @media (max-width: 768px) {
             .controls { padding: 10px 20px; }
             .hero, .archive-section { padding: 28px 20px 20px; }
@@ -136,23 +177,20 @@
             .articles { padding: 0 20px 60px; }
             .article-title, .article-body, .article-footer { margin-left: 0; }
         }
-</style>
+    </style>
 </head>
 <body>
 
+    <!-- 控制栏 -->
     <div class="controls">
-        <a href="../index.html" class="back-home">首页</a>
         <div class="lang-switch">
             <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
             <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
         <div class="audio-controls">
-            <select class="voice-select" id="voiceSelect" title="选择语音"><option value="">智能选择</option></select>
-            <div class="speed-control">
-                <label>语速</label>
-                <input type="range" class="speed-slider" id="speedSlider" min="0.5" max="1.5" step="0.05" value="0.9">
-                <span class="speed-val" id="speedVal">0.9</span>
-            </div>
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
             <button class="audio-btn" id="playAllBtn" onclick="playAll()">
                 <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 <span id="playAllLabel">全文朗读</span>
@@ -160,13 +198,15 @@
         </div>
     </div>
 
+    <!-- 头部 -->
     <header class="hero">
-        <p class="date">Thursday, December 3, 2026</p>
+        <p class="date" id="date-en">Saturday, December 5, 2026</p>
         <h1 id="title-zh">AI Builders 每日精选</h1>
         <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
-        <p class="stats" id="stats-zh">📝 9 篇精选</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
     </header>
 
+    <!-- 文章列表 -->
     <main class="articles">
 
         <!-- 01 -->
@@ -175,11 +215,11 @@
                 <div class="article-left">
                     <span class="article-number">01</span>
                     <div class="author-row">
-                        <div class="author-avatar">GR</div>
+                        <div class="author-avatar">TD</div>
                         <div class="author-info">
-                            <span class="author-name">Guillermo Rauch</span>
-                            <span class="author-handle">@rauchg</span>
-                            <span class="author-bio">@vercel CEO</span>
+                            <span class="author-name">The Decoder</span>
+                            <span class="author-handle">@the_decoder</span>
+                            <span class="author-bio">AI 行业观察站</span>
                         </div>
                     </div>
                 </div>
@@ -190,15 +230,14 @@
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">Here's my update to the broader community about the ongoing incident investigation.</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">Here's my update to the broader community about the ongoing incident investigation.</h2>
+                        <h2 class="article-title en" data-lang="en">OpenAI falls nearly 20% short of its own revenue forecast ahead of a potential IPO</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">Here's my update to the broader community about the ongoing incident investigation. I want to give you the rundown of the situation directly.</p>
-                <p class="article-content en" data-lang="en" style="display:none">Here's my update to the broader community about the ongoing incident investigation. I want to give you the rundown of the situation directly.</p>
+                <p class="article-content" data-lang="zh">截至 11 月底，OpenAI 年化营收约 500 亿美元，与前两个月基本持平，比内部四季度目标低近 20%。《华尔街日报》把主因指向 GPT-6.2 的平淡发布：9 月的 GPT-6 反响不错，6.2 没能接住势头。更关键的是考核体系转向——Brockman 在 12 月 4 日员工备忘录中宣布放弃周活等代理指标，把「时间折现营收」立为北极星，要求每个项目先算清对营收的直接贡献，多数项目周期压到六个月。消息传出后周五全球 AI 概念股下跌。OpenAI 已承诺本十年末投入约 7500 亿美元算力，最新一轮融资从 300 亿/1.4 万亿估值下调至 200 亿/1.25 万亿，IPO 推迟到 2027 上半年。</p>
+                <p class="article-content en" data-lang="en" style="display:none">OpenAI's annualized revenue stood at about $50 billion at the end of November, roughly flat versus two months earlier and nearly 20 percent below its internal quarterly forecast, according to the Wall Street Journal. The miss is attributed mainly to a muted rollout of GPT-6.2 after a well-received GPT-6 in September. Bloomberg reports that Greg Brockman told staff on December 4 the company is dropping weekly-active-user style proxy metrics and making 'time-discounted revenue' its north star, with every project required to justify its direct revenue contribution and most scoped to about six months. Global AI stocks fell on Friday. OpenAI has committed roughly $750 billion for compute through 2030 while trimming its latest round to $20 billion at a $1.25 trillion valuation, and has pushed its IPO to the first half of 2027.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 5471</span><span>🔁 809</span></div>
-                <a href="https://x.com/rauchg/status/2045995362499076169" class="article-link" target="_blank">原文 →</a>
+                <div class="article-stats"><span>#OpenAI</span><span>#营收</span><span>#IPO</span></div>
+                <a href="https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/" class="article-link" target="_blank">原文 →</a>
             </div>
         </article>
 
@@ -208,11 +247,11 @@
                 <div class="article-left">
                     <span class="article-number">02</span>
                     <div class="author-row">
-                        <div class="author-avatar">PY</div>
+                        <div class="author-avatar">SA</div>
                         <div class="author-info">
-                            <span class="author-name">Peter Yang</span>
-                            <span class="author-handle">@petergyang</span>
-                            <span class="author-bio">Practical AI tutorials and interviews for busy people | Join</span>
+                            <span class="author-name">SemiAnalysis</span>
+                            <span class="author-handle">@SemiAnalysis_</span>
+                            <span class="author-bio">半导体与 AI 产业研究</span>
                         </div>
                     </div>
                 </div>
@@ -223,15 +262,14 @@
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">Went from having multiple terminals open to just two apps open :) https://t.</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">Went from having multiple terminals open to just two apps open :) https://t.</h2>
+                        <h2 class="article-title en" data-lang="en">SemiAnalysis: a $200 Claude Ultra or Google AI Ultra plan is worth over $10,000 of API tokens per month</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">Went from having multiple terminals open to just two apps open :) https://t.co/Wv8LXhRbnP</p>
-                <p class="article-content en" data-lang="en" style="display:none">Went from having multiple terminals open to just two apps open :) https://t.co/Wv8LXhRbnP</p>
+                <p class="article-content" data-lang="zh">SemiAnalysis 12 月 3 日的算法是把订阅额度按官方 API 标价折回现金：每周额度用满，按典型智能体编程的 token 结构计。200 美元的 Claude Ultra 跑 Opus 5.5，一个月折合 11,726 美元，是月费的 58.6 倍；Google AI Ultra（20x）跑 Gemini 4 Neon 折合 10,436 美元，52.2 倍；同价位 ChatGPT Pro 只有 17.7 到 22.4 倍。换成各家旗舰后倍数骤降：Claude 的 Fable 5.2 只剩 12.3 倍（且消耗速度是 Opus 5.5 的 3.6 倍、每周最多占一半额度），Gemini 4 Carbon 只剩 17.4 倍。结论是补贴集中在主力模型而非旗舰。Anthropic 是唯一让 20/100/200 美元三档保持同等补贴倍数的厂商。</p>
+                <p class="article-content en" data-lang="en" style="display:none">SemiAnalysis measured what subscription quotas are worth by converting them back to API list prices, assuming quotas are fully consumed weekly with a typical agentic-coding token mix. The $200 Claude Ultra running Opus 5.5 comes to $11,726 a month, or 58.6x the fee; Google AI Ultra (20x) on Gemini 4 Neon reaches $10,436, or 52.2x; the same-priced ChatGPT Pro lands at 17.7x to 22.4x. Switching to each lab's flagship model collapses the multiple: Claude's Fable 5.2 falls to 12.3x and burns quota 3.6x faster, while Gemini 4 Carbon falls to 17.4x. The subsidy sits in workhorse models, not flagships. Anthropic is the only vendor holding the same 57-59x ratio across its $20, $100 and $200 tiers.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 950</span><span>🔁 9</span></div>
-                <a href="https://x.com/petergyang/status/2045909612315172936" class="article-link" target="_blank">原文 →</a>
+                <div class="article-stats"><span>#订阅经济</span><span>#定价</span><span>#SemiAnalysis</span></div>
+                <a href="https://news.qq.com/rain/a/20261203A0CVCM00" class="article-link" target="_blank">原文 →</a>
             </div>
         </article>
 
@@ -241,11 +279,11 @@
                 <div class="article-left">
                     <span class="article-number">03</span>
                     <div class="author-row">
-                        <div class="author-avatar">PY</div>
+                        <div class="author-avatar">IT</div>
                         <div class="author-info">
-                            <span class="author-name">Peter Yang</span>
-                            <span class="author-handle">@petergyang</span>
-                            <span class="author-bio">Practical AI tutorials and interviews for busy people | Join</span>
+                            <span class="author-name">IT之家</span>
+                            <span class="author-handle"></span>
+                            <span class="author-bio">中文科技媒体</span>
                         </div>
                     </div>
                 </div>
@@ -256,19 +294,14 @@
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">I spent an hour plus this afternoon trying to get OpenClaw to work with GPT.</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">I spent an hour plus this afternoon trying to get OpenClaw to work with GPT.</h2>
+                        <h2 class="article-title en" data-lang="en">Google puts Gemini 4 Neon inside the Search box, letting AI Pro and Ultra users switch models in AI Mode</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">I spent an hour plus this afternoon trying to get OpenClaw to work with GPT. 
-
-I asked it to do a simple task to send me a weekly stats recap email that Opus had no trouble with.</p>
-                <p class="article-content en" data-lang="en" style="display:none">I spent an hour plus this afternoon trying to get OpenClaw to work with GPT. 
-
-I asked it to do a simple task to send me a weekly stats recap email that Opus had no trouble with.</p>
+                <p class="article-content" data-lang="zh">12 月 4 日，谷歌把 Gemini 4 Neon 接进搜索的 AI Mode，向全球 Google AI Pro 与 Ultra 订阅用户开放，用户可在模型菜单里手动切换。Neon 在 Gemini 4 家族中夹在 Hydrogen（日常快答）与 Carbon（最难长链路）之间，支持 100 万 token 上下文与低/中/高/超高四档思考级别，API 定价每百万输入 3 美元、输出 15 美元、缓存输入 0.15 美元。值得注意的不是多了一个模型选项，而是高阶推理被放进了用户每天都会打开的默认信息入口：检索与推理在同一页完成，过去在搜索和聊天窗口之间搬运上下文的动作被收回谷歌内部。竞争焦点也因此从跑分转向入口与默认工作流。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Google rolled Gemini 4 Neon into AI Mode inside Search on December 4, available worldwide to Google AI Pro and Ultra subscribers who can pick it from the model dropdown. Neon sits between Hydrogen for fast everyday answers and Carbon for the hardest long-horizon tasks, with a 1M-token context window, four thinking levels and API pricing of $3 per million input tokens, $15 output and $0.15 cached input. The significance is less about another model option than about placement: frontier reasoning now lives inside the default surface people already open every day, collapsing the manual copy-paste between search results and a separate chat app. The competitive axis shifts from benchmark scores to distribution and default workflows.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 70</span><span>🔁 4</span></div>
-                <a href="https://x.com/petergyang/status/2046036593199497615" class="article-link" target="_blank">原文 →</a>
+                <div class="article-stats"><span>#Google</span><span>#Gemini4Neon</span><span>#搜索入口</span></div>
+                <a href="https://m.ithome.com/html/1037259.htm" class="article-link" target="_blank">原文 →</a>
             </div>
         </article>
 
@@ -278,11 +311,11 @@ I asked it to do a simple task to send me a weekly stats recap email that Opus h
                 <div class="article-left">
                     <span class="article-number">04</span>
                     <div class="author-row">
-                        <div class="author-avatar">PY</div>
+                        <div class="author-avatar">AN</div>
                         <div class="author-info">
-                            <span class="author-name">Peter Yang</span>
-                            <span class="author-handle">@petergyang</span>
-                            <span class="author-bio">Practical AI tutorials and interviews for busy people | Join</span>
+                            <span class="author-name">Anthropic</span>
+                            <span class="author-handle">@AnthropicAI</span>
+                            <span class="author-bio">Claude 官方帮助中心</span>
                         </div>
                     </div>
                 </div>
@@ -293,19 +326,14 @@ I asked it to do a simple task to send me a weekly stats recap email that Opus h
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">I switched my openclaw to gpt finally and it’s…not going to well.</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">I switched my openclaw to gpt finally and it’s…not going to well.</h2>
+                        <h2 class="article-title en" data-lang="en">Claude Personal Finance reaches all US Pro, Max and Ultra users with read-only bank access via Plaid</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">I switched my openclaw to gpt finally and it’s…not going to well.
-
-Any tips to optimize it for this model? https://t.co/eKvtNUunc9</p>
-                <p class="article-content en" data-lang="en" style="display:none">I switched my openclaw to gpt finally and it’s…not going to well.
-
-Any tips to optimize it for this model? https://t.co/eKvtNUunc9</p>
+                <p class="article-content" data-lang="zh">11 月 5 日开始 beta 的个人理财功能，已在 12 月 3 日覆盖全部美国 Pro、Max、Ultra 订阅用户。用户通过 Plaid 授权，最多连接 16 家机构的银行、信用卡、贷款与投资账户，可读取 24 个月交易记录；Claude 不接触银行密码，权限严格只读——不能转账、付款、下单，也不提供投资建议。侧栏独立页面用自然语言回答「上个月钱花哪了」「我在付哪些订阅」，给出图表、日历与解释，并主动标出重复扣款和涨价账单。官方提示余额可能滞后一两天，重要数字仍需回银行核对。Anthropic 明确不把该页面对话用于训练，也不放广告或自家金融产品推荐。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Anthropic's Personal Finance feature, in beta since November 5, reached every US subscriber on Pro, Max and Ultra by December 3. Users authorize through Plaid and can link bank, credit card, loan and investment accounts from up to 16 institutions, with read access to 24 months of transactions. Claude never sees bank credentials, and access is strictly read-only: it cannot move money, pay bills, place trades or give investment advice. A dedicated sidebar page answers plain-language questions about spending and subscriptions with adjustable charts and calendars, and flags duplicate charges or rising bills. Anthropic warns balances can lag a day or two and says chats in this hub are not used for training. There are no ads or first-party financial products.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 59</span><span>🔁 0</span></div>
-                <a href="https://x.com/petergyang/status/2045980068921684151" class="article-link" target="_blank">原文 →</a>
+                <div class="article-stats"><span>#Claude</span><span>#个人理财</span><span>#Plaid</span></div>
+                <a href="https://support.claude.com/zh-CN/articles/18185620" class="article-link" target="_blank">原文 →</a>
             </div>
         </article>
 
@@ -315,11 +343,11 @@ Any tips to optimize it for this model? https://t.co/eKvtNUunc9</p>
                 <div class="article-left">
                     <span class="article-number">05</span>
                     <div class="author-row">
-                        <div class="author-avatar">AL</div>
+                        <div class="author-avatar">QW</div>
                         <div class="author-info">
-                            <span class="author-name">Aaron Levie</span>
-                            <span class="author-handle">@levie</span>
-                            <span class="author-bio">ceo @box - your business lives in content. unleash it with A</span>
+                            <span class="author-name">Qwen Team</span>
+                            <span class="author-handle">@Alibaba_Qwen</span>
+                            <span class="author-bio">阿里千问开源团队</span>
                         </div>
                     </div>
                 </div>
@@ -330,17 +358,14 @@ Any tips to optimize it for this model? https://t.co/eKvtNUunc9</p>
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">What gets missed with AI productivity gains is that by and large, most roles will continue to be as sophisticated as the tools allow.</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">What gets missed with AI productivity gains is that by and large, most roles will continue to be as sophisticated as the tools allow.</h2>
+                        <h2 class="article-title en" data-lang="en">Alibaba open-sources Qwen4-35B-A3B: 35B total, 3B active, native 1M context and multimodal input under Apache 2.0</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">What gets missed with AI productivity gains is that by and large, most roles will continue to be as sophisticated as the tools allow.</p>
-                <p class="article-content en" data-lang="en" style="display:none">What gets missed with AI productivity gains is that by and large, most roles will continue to be as sophisticated as the tools allow. 
-
-This is why also thinking through “today’s jobs will be replaced with AI” is a fallacy.</p>
+                <p class="article-content" data-lang="zh">阿里开源 Qwen4 系列首款中小尺寸模型 Qwen4-35B-A3B：MoE 架构，350 亿总参、每 token 仅激活 30 亿，另有 205 亿逐层 n-gram 嵌入参数，原生接收文本、图像与视频，输出文本，上下文 1,048,576 token，Apache 2.0 可商用。结构是 10 组四层循环——前三层用 Gated DeltaNet 更新固定大小记忆，第四层用 Qwen Sparse Attention，靠索引器按 512 个 token 块（最多 2048 token）回看。12 项核心基准里 10 项超过稠密模型 Qwen3.8-27B，软件工程 DeepSWE、仓库级代码 NL2Repo、医疗推理 HealthBench Professional 等超过千亿参数的 Qwen3.8-Flash。同步放出 FP8 与 GGUF，量化版单张消费级显卡可跑。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Alibaba released Qwen4-35B-A3B, the first mid-sized model in the Qwen4 line: a multimodal mixture-of-experts with 35B total and roughly 3B activated parameters, plus 20.5B in per-layer n-gram embeddings, natively accepting text, image and video with a 1,048,576-token context under Apache 2.0. The decoder repeats a four-layer pattern ten times: three Gated DeltaNet layers updating a fixed-size memory, then a Qwen Sparse Attention layer where a small indexer selects up to 512 groups for the query to read back. It beats the dense Qwen3.8-27B on 10 of 12 core benchmarks and tops the much larger Qwen3.8-Flash on DeepSWE, NL2Repo and HealthBench Professional. FP8 and GGUF builds ship on day one, with quantized versions running on a single consumer GPU.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 278</span><span>🔁 38</span></div>
-                <a href="https://x.com/levie/status/2046067263326028108" class="article-link" target="_blank">原文 →</a>
+                <div class="article-stats"><span>#Qwen4</span><span>#开源权重</span><span>#端侧部署</span></div>
+                <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" class="article-link" target="_blank">原文 →</a>
             </div>
         </article>
 
@@ -350,11 +375,11 @@ This is why also thinking through “today’s jobs will be replaced with AI” 
                 <div class="article-left">
                     <span class="article-number">06</span>
                     <div class="author-row">
-                        <div class="author-avatar">ZZ</div>
+                        <div class="author-avatar">ES</div>
                         <div class="author-info">
-                            <span class="author-name">Zara Zhang</span>
-                            <span class="author-handle">@zarazhangrui</span>
-                            <span class="author-bio">Builder. Dangerously skips permissions. Harvard’17. GitHub: </span>
+                            <span class="author-name">Eddie Siegel &amp; Hugh Wimberly</span>
+                            <span class="author-handle">@latentspacepod</span>
+                            <span class="author-bio">Ode CTO / 资深工程师 · Latent Space</span>
                         </div>
                     </div>
                 </div>
@@ -365,17 +390,14 @@ This is why also thinking through “today’s jobs will be replaced with AI” 
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">As AI gets more capable, product teams should spend more time on external communication (talking to users, customers, etc) than internal communication</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">As AI gets more capable, product teams should spend more time on external communication (talking to users, customers, etc) than internal communication</h2>
+                        <h2 class="article-title en" data-lang="en">Inside Ode with Anthropic's $1.5B AI Services Bet: why per-hour consulting dies when code gets cheap</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">As AI gets more capable, product teams should spend more time on external communication (talking to users, customers, etc) than internal communication</p>
-                <p class="article-content en" data-lang="en" style="display:none">As AI gets more capable, product teams should spend more time on external communication (talking to users, customers, etc) than internal communication
-
-1.</p>
+                <p class="article-content" data-lang="zh">Ode 是 Anthropic 联合 Blackstone、Hellman &amp; Friedman 出资 15 亿美元成立的 AI 服务合资公司，前身是隐秘运营两年半的 Fractional AI，8 月还收购了 Casper Studios。CTO Eddie Siegel 与第五号工程师 Hugh Wimberly 讲了这套模式的第一性原理：当 Claude Code 把项目工时砍半，按小时计费的咨询公司需要双倍业务量才能维持收入，计时收费结构性失效，按成果定价会成为新标准。团队约 100 名工程师，一半是前创始人、约八成有十年以上经验，几乎没人来自传统咨询；没有销售团队，超预期交付本身就是销售——工程师解决合同外的问题，客户在董事会上提一句，PE 投资人就会为整个投资组合复购。案例里一个 30 人服务商的交付物竟是 Word 文档，某客户每份文档处理成本从 1 美元降到 8 美分。他们刻意不建平台，因为抽出的框架半年就过时；目标是 4 个人几个月创造 10 亿美元级价值。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Ode is the $1.5 billion AI services joint venture backed by Anthropic, Blackstone and Hellman &amp; Friedman, built on Fractional AI, which had operated quietly for two and a half years before the July launch. CTO Eddie Siegel and engineer Hugh Wimberly explain the thesis: when Claude Code halves project hours, hourly-billed consultancies need twice the volume to hold revenue, so time-based pricing breaks and outcome-based pricing becomes the standard. Ode runs roughly 100 engineers, half former founders and about 80 percent with a decade of experience, almost none from consulting. There is no sales team; over-delivery is the sale, and engineers solving problems beyond scope lead PE investors to buy for an entire portfolio. One client cut per-document processing from $1 to about 8 cents. Ode deliberately builds no platform because extracted frameworks go stale in six months.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 146</span><span>🔁 12</span></div>
-                <a href="https://x.com/zarazhangrui/status/2045810170245386713" class="article-link" target="_blank">原文 →</a>
+                <div class="article-stats"><span>#LatentSpace</span><span>#AI服务</span><span>#按成果定价</span></div>
+                <a href="https://www.latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/" class="article-link" target="_blank">听原声 →</a>
             </div>
         </article>
 
@@ -385,11 +407,11 @@ This is why also thinking through “today’s jobs will be replaced with AI” 
                 <div class="article-left">
                     <span class="article-number">07</span>
                     <div class="author-row">
-                        <div class="author-avatar">GT</div>
+                        <div class="author-avatar">DP</div>
                         <div class="author-info">
-                            <span class="author-name">Garry Tan</span>
-                            <span class="author-handle">@garrytan</span>
-                            <span class="author-bio">President &amp; CEO @ycombinator —Founder @garryslist—Creator of</span>
+                            <span class="author-name">Dwarkesh Patel</span>
+                            <span class="author-handle">@dwarkesh_sp</span>
+                            <span class="author-bio">Dwarkesh Podcast 主理人</span>
                         </div>
                     </div>
                 </div>
@@ -400,17 +422,14 @@ This is why also thinking through “today’s jobs will be replaced with AI” 
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">When I run across needs inside my OpenClaw or in my regular usage, I just have Claude Code make it, and then I release it open source</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">When I run across needs inside my OpenClaw or in my regular usage, I just have Claude Code make it, and then I release it open source</h2>
+                        <h2 class="article-title en" data-lang="en">Anthropic and OpenAI should release their secret internal models: a 90-day public deployment rule for RSI</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">When I run across needs inside my OpenClaw or in my regular usage, I just have Claude Code make it, and then I release it open source</p>
-                <p class="article-content en" data-lang="en" style="display:none">When I run across needs inside my OpenClaw or in my regular usage, I just have Claude Code make it, and then I release it open source
-
-This is GStack v1.4 - with a new /make-pdf skill</p>
+                <p class="article-content" data-lang="zh">这期单人节目接在 Amodei《Pace the Frontier》之后，Dwarkesh 提出一条修正案：光给递归自我改进加等待期不够，被训练出来的模型必须先对外部署满 90 天，才允许拿来研发下一代。推理有三层——如果内部模型危险到不能给公众用，那拿它去做 RSI 只会更危险；现实世界是目前唯一有意义的对齐评测，公众无法对一个从没见过的模型产生警觉；实验室有结构性动机扩大内外差距，外部发布要过分类器、UI、安全部署、法务与通信，内部研发全都不用，而且越往后发布成本越高、收益越低。他引近期内部信：Anthropic 自家云用量已从年初不足 10% 涨到全球云用量的约三分之一，实验室更像是「顺手服务用户的 RSI 公司」。结论是实验室应像公用事业，保证所有人能拿到超智能，这才降低竞赛赌注。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Following Amodei's pacing essay, Dwarkesh Patel proposes an amendment: a waiting period on recursive self-improvement is not enough unless each newly trained model is publicly deployed for at least 90 days before it may build its successor. His argument runs three ways. If an internal model is too dangerous for the public, using it for RSI is strictly worse. The real world is the only alignment eval that matters, and the public cannot wake up to a model it never sees. And labs have structural incentives to widen the internal-external gap: external releases require classifiers, UI surfaces, secure deployment, legal and comms, while internal research requires none, so deployment costs rise as benefits fall. He cites an internal letter suggesting Anthropic's own cloud usage went from under 10 percent to roughly a third of global cloud usage.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 90</span><span>🔁 7</span></div>
-                <a href="https://x.com/garrytan/status/2046097059057651941" class="article-link" target="_blank">原文 →</a>
+                <div class="article-stats"><span>#Dwarkesh</span><span>#RSI</span><span>#部署即评测</span></div>
+                <a href="https://www.dwarkesh.com/no-internal-external-gap" class="article-link" target="_blank">原文 →</a>
             </div>
         </article>
 
@@ -420,11 +439,11 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
                 <div class="article-left">
                     <span class="article-number">08</span>
                     <div class="author-row">
-                        <div class="author-avatar">GT</div>
+                        <div class="author-avatar">MI</div>
                         <div class="author-info">
-                            <span class="author-name">Garry Tan</span>
-                            <span class="author-handle">@garrytan</span>
-                            <span class="author-bio">President &amp; CEO @ycombinator —Founder @garryslist—Creator of</span>
+                            <span class="author-name">Mistral AI</span>
+                            <span class="author-handle">@MistralAI</span>
+                            <span class="author-bio">法国 AI 公司 · Forged 模型系列</span>
                         </div>
                     </div>
                 </div>
@@ -435,56 +454,24 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
                     </button>
                 </div>
             </div>
-                        <h2 class="article-title" data-lang="zh">You've got to tell your OpenClaw to implement it to replace crons and subgents to the extent it can.</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">You've got to tell your OpenClaw to implement it to replace crons and subgents to the extent it can.</h2>
+                        <h2 class="article-title en" data-lang="en">Crashtral: Mistral's first physics foundation model brings scaling laws to full-vehicle crash simulation</h2>
             <div class="article-body">
-                <p class="article-content" data-lang="zh">You've got to tell your OpenClaw to implement it to replace crons and subgents to the extent it can. That's the best hack I am using myself for now,</p>
-                <p class="article-content en" data-lang="en" style="display:none">You've got to tell your OpenClaw to implement it to replace crons and subgents to the extent it can. That's the best hack I am using myself for now, but hopefully can get this fixed with better</p>
+                <p class="article-content" data-lang="zh">Mistral 发布首个物理基础模型 Mistral Crash Dynamics（Crashtral），在 4 万次整车有限元碰撞仿真、8 种车型上预训练，最大 15 亿参数版本可在数秒内以毫米级精度预测正面碰撞的结构形变。论文要验证两个假设：单一预训练模型能跨车型、跨网格保真度泛化；且这种泛化随数据与规模提升，趋势与 LLM 的 scaling law 相似——两条都成立。迁移到新车型所需仿真次数不到一半，迁移到比预训练语料更细的网格只需 1/18 的数据；单张 H200 可微调 3000 万节点网格，4 张可到 6000 万，显存随网格线性增长，这是能上量产车的前提。架构上把上千万网格节点压成几千个 token：分层 transformer 把单元分组为 patch 与 part，焊缝与接头单独设 token。权重 2027 年 1 月在 Hugging Face 开源，Stellantis 已用自有碰撞参考数据验证，TCS 在做工程流程可行性研究。传统一次全车 FEA 要占用数百到数千 CPU 核跑数小时到数天，而一个新车型量产前需要上万次虚拟碰撞。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Mistral released Crashtral, its first physics foundation model, pre-trained on 40,000 full-vehicle finite-element crash simulations across eight vehicles. The largest 1.5B-parameter version predicts frontal-impact deformation in seconds at millimeter-scale accuracy. The paper tests two hypotheses and supports both: a single pre-trained model generalizes across vehicles and simulation fidelities, and that generalization improves with data and scale along trends similar to LLM scaling laws. Adapting to a new vehicle takes less than half the simulations, and moving to a mesh finer than anything in pre-training took 18 times less data. A single H200 fine-tunes a 30-million-node mesh and four handle 60 million, with memory scaling linearly. A hierarchical transformer compresses millions of nodes into a few thousand tokens, with dedicated tokens for welds and joints. Weights arrive on Hugging Face in January 2027; Stellantis is validating against its own crash data.</p>
             </div>
             <div class="article-footer">
-                <div class="article-stats"><span>❤️ 17</span><span>🔁 0</span></div>
-                <a href="https://x.com/garrytan/status/2046062819322610009" class="article-link" target="_blank">原文 →</a>
-            </div>
-        </article>
-
-        <!-- 09 -->
-        <article class="article">
-            <div class="article-header">
-                <div class="article-left">
-                    <span class="article-number">09</span>
-                    <div class="author-row">
-                        <div class="author-avatar">PO</div>
-                        <div class="author-info">
-                            <span class="author-name">podcast</span>
-                            <span class="author-handle">podcast</span>
-                            <span class="author-bio">AI播客精华</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="article-actions">
-                    <button class="action-btn play-btn" onclick="playArticle(9, this)">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                        <span class="btn-text">朗读</span>
-                    </button>
-                </div>
-            </div>
-                        <h2 class="article-title" data-lang="zh">Ep 84: OpenAI’s Chief Scientist on Continual</h2>
-            <h2 class="article-title en" data-lang="en" style="display:none">Ep 84: OpenAI’s Chief Scientist on Continual Learning Hype, RL Beyond Code,</h2>
-            <div class="article-body">
-                <p class="article-content en"></p>
-            </div>
-            <div class="article-footer">
-                <div class="article-stats"><span>🎙️ 播客精华</span></div>
-                <a href="https://www.youtube.com/watch?v=vK1qEF3a3WM" class="article-link" target="_blank">收听完整 →</a>
+                <div class="article-stats"><span>#Mistral</span><span>#物理基础模型</span><span>#ScalingLaw</span></div>
+                <a href="https://mistral.ai/news/mistral-crash-dynamics" class="article-link" target="_blank">原文 →</a>
             </div>
         </article>
     </main>
 
     
+        <!-- 历史存档 -->
         <div class="archive-section">
             <h3>📅 历史存档</h3>
             <div class="archive-list">
-<a href="2026-12-03.html" class="archive-item today">2026年12月3日</a>
+<a href="2026-12-03.html" class="archive-item">2026年12月3日</a>
 <a href="2026-12-02.html" class="archive-item">2026年12月2日</a>
 <a href="2026-12-01.html" class="archive-item">2026年12月1日</a>
 <a href="2026-11-30.html" class="archive-item">2026年11月30日</a>
@@ -497,10 +484,10 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
             </div>
         </div>
 
+
     <footer>
         <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
     </footer>
-
 
     <script>
         var LANG = 'zh';
@@ -508,50 +495,11 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
         var isPlaying = false;
         var currentUtterance = null;
         var selectedVoice = null;
-        var speechRate = 0.9;  // 默认语速 0.9
-
-        // 高质量语音关键词（自然/人声优先）
-        var HQ_KEYWORDS = [
-            'google', 'microsoft', 'samantha', 'daniel', 'enhanced',
-            'natural', 'premium', 'hd', 'high quality', 'australian',
-            'british', 'zira', 'david', 'moira', 'karen', 'tessa',
-            'veena', 'victoria', 'susan', 'ralph', 'lisa', 'markus',
-            'francesca', 'anna', 'hans', 'renee', 'tian-tian'
-        ];
-
-        // 判断是否为高质量语音
-        function isHQVoice(v) {
-            if (v.localService) return true;
-            var n = v.name.toLowerCase();
-            for (var i = 0; i < HQ_KEYWORDS.length; i++) {
-                if (n.indexOf(HQ_KEYWORDS[i]) !== -1) return true;
-            }
-            return false;
-        }
-
-        // 获取符合当前语言的最高质量语音
-        function getBestVoice(lang) {
-            var langPrefix = lang === 'zh' ? 'zh' : 'en';
-            var langVoices = voices.filter(function(v) {
-                return v.lang.startsWith(langPrefix);
-            });
-            if (!langVoices.length) return null;
-            // 优先本地高质量，其次任何高质量
-            for (var i = 0; i < langVoices.length; i++) {
-                var v = langVoices[i];
-                if (v.localService) return v;
-            }
-            for (var i = 0; i < langVoices.length; i++) {
-                if (isHQVoice(langVoices[i])) return langVoices[i];
-            }
-            return langVoices[0];
-        }
 
         function loadVoices() {
             voices = speechSynthesis.getVoices();
-            if (!voices.length) return;
             var select = document.getElementById('voiceSelect');
-            select.innerHTML = '<option value="">智能选择</option>';
+            select.innerHTML = '<option value="">默认语音</option>';
             var zhGroup = document.createElement('optgroup');
             zhGroup.label = '中文';
             var enGroup = document.createElement('optgroup');
@@ -559,38 +507,42 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
             voices.forEach(function(v) {
                 var opt = document.createElement('option');
                 opt.value = v.name;
-                var flags = [];
-                if (v.localService) flags.push('★');
-                if (isHQVoice(v)) flags.push('✨');
-                var label = v.name + (flags.length ? ' ' + flags.join('') : '');
+                var label = v.name + (v.localService ? ' ★' : '');
                 opt.textContent = label;
                 if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
                 else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
             });
             if (zhGroup.children.length) select.appendChild(zhGroup);
             if (enGroup.children.length) select.appendChild(enGroup);
-            // 自动选中最佳语音
-            var best = getBestVoice(LANG);
-            if (best) {
-                select.value = best.name;
-                selectedVoice = best;
-            }
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
         }
 
         document.getElementById('voiceSelect').addEventListener('change', function(e) {
             selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
         });
 
-        // 语速滑动条
-        document.getElementById('speedSlider').addEventListener('input', function(e) {
-            speechRate = parseFloat(e.target.value);
-            document.getElementById('speedVal').textContent = speechRate.toFixed(1);
-            try { localStorage.setItem('ai-news-rate', speechRate); } catch(ex) {}
-        });
-
         var LABELS = {
-            'zh': { 'title': 'AI Builders 每日精选', 'subtitle': '每日精选 AI 领域最有价值的深度内容', 'stats': '📝 9 篇精选', 'playBtn': '朗读', 'stopBtn': '停止', 'playAll': '全文朗读', 'stopAll': '停止' },
-            'en': { 'title': 'AI Builders Daily Digest', 'subtitle': 'Daily curated deep content from AI builders', 'stats': '📝 9 篇精选_EN', 'playBtn': 'Read', 'stopBtn': 'Stop', 'playAll': 'Read All', 'stopAll': 'Stop' }
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
         };
 
         function setLang(lang) {
@@ -628,8 +580,11 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
             if (!text) return;
             if (isPlaying && currentUtterance) {
                 speechSynthesis.cancel();
-                isPlaying = false; currentUtterance = null;
-                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) { b.classList.remove('playing'); });
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
                 var ls = LABELS[LANG];
                 document.getElementById('playAllLabel').textContent = ls.playAll;
                 document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
@@ -638,11 +593,18 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
             var ls = LABELS[LANG];
             var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
             u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
-            u.rate = speechRate; u.pitch = 1.1;  // 语速0.9，音调1.1更自然
-            var voice = selectedVoice || getBestVoice(LANG);
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
             if (voice) u.voice = voice;
             u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
-            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
             speechSynthesis.cancel();
             speechSynthesis.speak(u);
         }
@@ -655,7 +617,9 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
                 speechSynthesis.cancel();
                 isPlaying = false; currentUtterance = null;
                 btn.classList.remove('playing'); label.textContent = ls.playAll;
-                document.querySelectorAll('.action-btn').forEach(function(b) { b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn; });
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
                 return;
             }
             var texts = [];
@@ -669,8 +633,12 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
             var fullText = texts.join('。');
             var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
             u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
-            u.rate = speechRate; u.pitch = 1.1;
-            var voice = selectedVoice || getBestVoice(LANG);
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
             if (voice) u.voice = voice;
             u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
             u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
@@ -680,17 +648,7 @@ This is GStack v1.4 - with a new /make-pdf skill</p>
 
         speechSynthesis.onvoiceschanged = loadVoices;
         loadVoices();
-        try {
-            var saved = localStorage.getItem('ai-news-lang');
-            if (saved) setLang(saved);
-            var savedRate = parseFloat(localStorage.getItem('ai-news-rate'));
-            if (savedRate && savedRate >= 0.5 && savedRate <= 1.5) {
-                speechRate = savedRate;
-                document.getElementById('speedSlider').value = speechRate;
-                document.getElementById('speedVal').textContent = speechRate.toFixed(1);
-            }
-        } catch(e) {}
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
     </script>
-
 </body>
 </html>
