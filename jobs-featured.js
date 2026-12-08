@@ -29,6 +29,51 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261208-05',
+    'title': '【远程】AIsa · 后端技术负责人（API Platform）35K-65K·13薪',
+    'company': 'AIsa',
+    'logo': '🤖',
+    'category': '后端开发',
+    'tags': ['后端技术负责人', 'API Platform', 'AI Agent', '分布式架构', 'Go/Java/Python', '远程', '内推岗'],
+    'salary': '35K-65K · 13薪',
+    'location': '远程',
+    'date': '2026-12-08',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'contact_type': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': 'AIsa 是 AI Native 全球化创业公司，为生产级 AI Agent 构建资源与支付网络，A 轮累计融资超 900 万美元（阿里战略投资、Tether、Draper 等），是 Visa VIC、Mastercard Agent Pay、Stripe MPP、x402 等 Agent 支付协议的早期参与者。招聘后端技术负责人（Head of Backend Engineering, API Platform）：负责核心 API 平台架构、研发交付与后端团队建设，涵盖 API 设计、数据标准化、智能路由、稳定性、计量计费与成本优化。要求 5 年以上后端经验、2 年以上团队管理或核心系统负责人经验，扎实分布式系统基础，熟悉 REST/Gateway/鉴权/限流与数据聚合，有生产级 API 平台实战；加分：AI Agent/MCP/LLM、API 货币化、Usage-based Billing、全球化 API 产品经验。',
+    'responsibilities': [
+      '负责核心 API 平台整体架构、研发交付、性能优化及后端团队管理，设计高并发高可用可扩展的 API 服务',
+      '建立统一 API Gateway、鉴权限流机制，推动 REST/MCP/SDK 多接入方式统一设计',
+      '设计统一数据模型与 Schema，异构数据标准化，多供应商路由/Fallback/故障切换',
+      '建立 Metrics/Logs/Tracing/SLO 可观测体系与 On-call/故障响应机制',
+      '设计按量计费基础设施（Usage Metering/Billing/Reconciliation），优化单次调用成本与毛利',
+      '负责后端团队招聘培养与工程流程建设，保持 Hands-on 参与核心模块'
+    ],
+    'requirements': [
+      '5 年以上后端研发经验，2 年以上技术团队管理或核心系统负责人经验',
+      '扎实计算机基础，熟悉分布式系统、网络协议、数据库及高并发架构',
+      '熟练掌握 Go/Java/Python/TypeScript 等至少一种主流后端栈',
+      '有独立设计开发并持续运营生产级 API 平台或大规模数据聚合服务的经验',
+      '熟悉 REST API、API Gateway、鉴权、限流、版本管理及 API 生命周期',
+      '熟悉 Redis/Kafka/RabbitMQ 及关系型/NoSQL 数据库，有第三方 API 集成与多供应商路由经验',
+      '加分：AI Agent/MCP/LLM 经验、API 货币化、Usage-based Billing、全球化 API 产品、英文读写流畅'
+    ],
+    'benefits': [
+      '35K-65K·13薪 + 长期股权激励',
+      '核心技术负责人角色，架构/选型/团队建设广泛自主权',
+      'AI Native 全球化团队，参与构建 Agent 时代核心基础设施'
+    ],
+    'company_info': 'AIsa——AI Native 技术驱动的全球化创业公司，为生产级 AI Agent 构建 Resource & Payment Network，入选 OpenAI Startup Program、ByteDance AI Accelerator（Founding Member）及 AWS Startup Program。',
+    'work_style': '远程',
+  },
+  {
     'id': 'featured-20261208-04',
     'title': '【远程】游戏产品团队 · 体验师（0-1 开发 + 海外项目）',
     'company': '游戏产品团队',
