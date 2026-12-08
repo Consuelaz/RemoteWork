@@ -722,18 +722,22 @@ function renderContactValue(contact, contactType) {
   const raw = String(contact || '').trim();
   if (!raw) return '';
   const type = String(contactType || '').toLowerCase();
-  // "Telegram: @xxx" / "email:xxx" 这类带前缀的，拆出前缀与值
-  const m = raw.match(/^(telegram|email|微信|wechat|wx)\s*[:：]\s*(.+)$/i);
-  const value = m ? m[2].trim() : raw;
-  const label = m ? m[1] : (type === 'telegram' ? 'Telegram' : type === 'email' ? '邮箱' : type === 'wechat' ? '微信' : '联系方式');
-  if (/^@?[\w]{5,}$/.test(value) && (type === 'telegram' || /telegram/i.test(label))) {
-    const tg = value.startsWith('@') ? value.slice(1) : value;
-    return `<a href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">${escapeHtml(label)}：${escapeHtml(value)} ↗</a>`;
-  }
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-    return `<a href="mailto:${encodeURIComponent(value)}">${escapeHtml(label)}：${escapeHtml(value)} ↗</a>`;
-  }
-  return `<span>${escapeHtml(label)}：${escapeHtml(value)}</span>`;
+  // 支持多个联系方式：用分号（中英文）分隔，逐个渲染
+  const parts = raw.split(/[;；]/).map(s => s.trim()).filter(Boolean);
+  return parts.map(part => {
+    // "Telegram: @xxx" / "email:xxx" 这类带前缀的，拆出前缀与值
+    const m = part.match(/^(telegram|email|邮箱|微信|wechat|wx)\s*[:：]\s*(.+)$/i);
+    const value = m ? m[2].trim() : part;
+    const label = m ? m[1] : (type === 'telegram' ? 'Telegram' : type === 'email' ? '邮箱' : type === 'wechat' ? '微信' : '联系方式');
+    if (/^@?[\w]{5,}$/.test(value) && (/telegram/i.test(label) || (!m && type === 'telegram'))) {
+      const tg = value.startsWith('@') ? value.slice(1) : value;
+      return `<a href="https://t.me/${encodeURIComponent(tg)}" target="_blank" rel="noopener">${escapeHtml(label)}：${escapeHtml(value)} ↗</a>`;
+    }
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      return `<a href="mailto:${encodeURIComponent(value).replace(/%40/g, '@')}">${escapeHtml(label)}：${escapeHtml(value)} ↗</a>`;
+    }
+    return `<span>${escapeHtml(label)}：${escapeHtml(value)}</span>`;
+  }).join('<br>');
 }
 
 const memberPageHTML = () =>

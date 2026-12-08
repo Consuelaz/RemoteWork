@@ -29,6 +29,44 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261208-01',
+    'title': '【远程】游戏产品团队 · UI设计师（长期稳定合作）',
+    'company': '游戏产品团队',
+    'logo': '🎮',
+    'category': 'UI/UX设计',
+    'tags': ['UI设计', '游戏UI', '手绘', 'Figma', 'Sketch', '长期远程', '内推岗'],
+    'salary': '面议（薪资按月发放）',
+    'location': '全职远程',
+    'date': '2026-12-08',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'contact_type': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': '专注游戏产品研发的团队，业务发展稳定，开放长期远程岗位，全职远程、薪资按月发放，注重效率不搞形式主义。招聘 UI 设计师：负责游戏大厅界面与高品质海报设计，把控整体美术风格与 UI 交互。要求偏电子游戏 UI 设计方向，具备 UX 与 App 经验，扎实美术功底与手绘能力（能独立精绘图标），熟练使用 Sketch、Figma、PS、AI、Axure 等工具。推荐合适候选人有酬谢。',
+    'responsibilities': [
+      '负责游戏大厅界面与高品质海报设计',
+      '把控产品整体美术风格与 UI 交互'
+    ],
+    'requirements': [
+      '偏电子游戏 UI 设计方向，具备 UX 与 App 经验',
+      '扎实美术功底与手绘能力，能独立精绘图标',
+      '熟练使用 Sketch、Figma、PS、AI、Axure 等设计工具',
+      '追求长期稳定合作'
+    ],
+    'benefits': [
+      '全职远程，薪资按月发放',
+      '注重效率，不搞形式主义',
+      '推荐合适候选人有酬谢'
+    ],
+    'company_info': '专注游戏产品研发的团队，业务发展稳定，现开放一批长期远程岗位。',
+    'work_style': '全职远程',
+  },
+  {
     'id': 'featured-20261202-05',
     'title': '【远程全职】客户经理／Account Manager｜CapGo.AI（海外 SEO/GEO）',
     'company': 'CapGo.AI',
