@@ -18,6 +18,7 @@
 - [加入社群](https://remotework.asia/community.html): 远程工作者互助社群与内推
 
 ## 远程公司深度调研（每家独立页）
+- [Ailytics](https://remotework.asia/companies/research/ailytics.html): 新加坡视觉 AI · 一半岗位远程，中国时区在圈内（2026-12-08）
 - [Telnyx](https://remotework.asia/companies/research/telnyx.html): 持牌电信运营商 · 两个中国岗直招 AI 基建先遣队（2026-12-04）
 - [Levanta](https://remotework.asia/companies/research/levanta.html): 亚马逊联盟营销 SaaS · 亚洲区 CSM 远程岗（2026-12-03）
 - [Fuse Energy](https://remotework.asia/companies/research/fuseenergy.html): 英国能源独角兽 · 中国供应链远程岗（2026-12-01）

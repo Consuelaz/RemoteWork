@@ -27,6 +27,19 @@
 
 const COMPANIES_RESEARCH = [
   {
+    'id': 'research-ailytics',
+    'name': 'Ailytics',
+    'logo': '🏗️',
+    'oneLiner': '新加坡视觉 AI · 一半岗位远程，中国时区在圈内',
+    'date': '2026-12-08',
+    'summary': '新加坡视觉 AI 公司，用既有 IP 摄像头做高危工地安全监控——单目摄像头重建 3D 空间、无需新硬件，2 周上线，现场检出精度 85-99%，已覆盖 15 国 400+ 部署、监控 5 亿+平米，客户含樟宜机场 T5、DHL、罗马达芬奇机场。2026 年 10 月 A 轮超额认购 740 万美元。最对中国读者友好的一点：21 个在招岗约一半标 APAC Remote，核心协作窗口是新加坡时区 ±2.5 小时——中国大陆刚好在招聘圈内。调研拆解了技术路线、远程岗位画像、薪酬口碑短板与投递入口。',
+    'tags': ['视觉AI', '新加坡', 'APAC远程', '对中国时区友好'],
+    'articleUrl': 'https://mp.weixin.qq.com/s/1sMEmfA5mV-o7y4QRHEUEw',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  },
+  {
     'id': 'research-telnyx',
     'name': 'Telnyx',
     'logo': '📡',
