@@ -1363,6 +1363,16 @@ fi
 "$NODE_BIN" scripts/gen-seo.mjs >> "$LOG_FILE" 2>&1 || echo "⚠️ gen-seo 执行失败" >> "$LOG_FILE"
 "$NODE_BIN" scripts/inject-seo-meta.mjs >> "$LOG_FILE" 2>&1 || echo "⚠️ inject-seo-meta 执行失败" >> "$LOG_FILE"
 
+# ========== 提交前关键页面非空校验（2026-12-08 首页白屏事故防御）==========
+# 机器休眠可能把 inject-seo-meta 的写入截断成 0 字节；若发现关键页面为空，
+# 从 HEAD 恢复，绝不允许把空文件提交上线。
+for f in index.html companies.html aggregate.html community.html submit.html member.html; do
+    if [ -f "$f" ] && [ ! -s "$f" ]; then
+        echo "🚨 $f 为 0 字节（疑似休眠截断），从 HEAD 恢复" >> "$LOG_FILE"
+        git checkout HEAD -- "$f" 2>> "$LOG_FILE" || echo "⚠️ $f 恢复失败" >> "$LOG_FILE"
+    fi
+done
+
 git add jobs-cn.js jobs-global.js jobs-featured.js jobs-mainlist.js scrape.log app.js index.html companies.html aggregate.html community.html submit.html sitemap.xml robots.txt llms.txt jobs/ companies/ scripts/gen-seo.mjs scripts/inject-seo-meta.mjs .workbuddy/automations/automation/memory.md 2>/dev/null
 if ! git diff --cached --quiet; then
     git commit -m "自动更新: $DATE CN=$CN_COUNT Global=$GLOBAL_COUNT" 2>&1 | tee -a $LOG_FILE

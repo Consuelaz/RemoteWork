@@ -102,7 +102,11 @@ for (const p of PAGES) {
     console.log(`  ⚠ ${p.file} 无 </head>，跳过`);
     continue;
   }
-  fs.writeFileSync(fp, html);
+  // 原子写入：先写临时文件再 rename，避免机器休眠/进程被杀时 writeFileSync 先截断后写入
+  // 导致目标文件被留成 0 字节（2026-12-08 首页白屏事故根因）
+  const tmp = fp + '.tmp';
+  fs.writeFileSync(tmp, html);
+  fs.renameSync(tmp, fp);
   changed++;
   console.log(`  ✅ ${p.file}`);
 }
