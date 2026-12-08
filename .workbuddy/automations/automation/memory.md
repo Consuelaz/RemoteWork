@@ -2,6 +2,22 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
+## 最近一次执行: 2026-12-07 09:49（启动于 12-06 20:24，机器整夜休眠）
+
+**结果**: ⚠️ 部分成功（Git 已推送；who-is-hiring 与远程工作网解析失败）
+- **代理**: 7892 已在监听（PID 32649），v2ex 验证 200，无需重建
+- Remote OK: 99 / Remotive: 14 / 远程岛: 150 / Working Nomads: 37 / Himalayas: 100
+- **智联招聘: 29（严格过滤后）；who-is-hiring: 0 ❌；远程工作网: 0 ❌（34/40 页有效）**
+- **失败根因**: 机器 21:25 合盖休眠 → 进程挂起 12 小时、下载被截断，两个 JSON 尾部损坏（rebase char 2664884 / 远程工作网 Unterminated string）。事后重测 rebase 接口 200 + 4.19MB 可解析，证明是截断而非源故障
+- **数据未丢失**: 远程工作网存量 996 条提交前后一致、who-is-hiring 57 条保留；CN 1444 → 1441（仅丢 3 条过期，国内零新增）
+- **汇总**: CN=1441, Global=2000（0 重复 id / 0 重复 URL；desc>500 共 43 条，历史常态）
+- **strip**: featured apply_url 39 / contact 42；research 6/6；cn contact 14；global applyUrl 891；泄露复核 0 明文（jobs-cn 38 处邮箱/微信命中全在 description 正文）
+- **gen-seo**: 2705 独立详情页 + 2724 URL + 8 聚合页
+- **Git**: 6187f67（数据，1110 files，+38022/-41410）+ 47ba517（scrape.log 尾部 439 行），HEAD 与 origin/master 一致
+- **money.xlsx**: 414KB 正常，0 新增（两源失败），未提交
+- 精选 / 待审 / jobs-mainlist / review.html 均未改动
+- **待办**: 若当日有重要国内岗位更新，可次日 7:30 自动运行自然补齐；无需手动干预
+
 ## 最近一次执行: 2026-12-02 07:56
 
 **结果**: ✅ 成功（耗时 3m04s）
