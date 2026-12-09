@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Builders · 2026-12-09</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch { display: flex; gap: 4px; }
+        .lang-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
+        .audio-controls { display: flex; gap: 8px; align-items: center; }
+        .audio-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .audio-btn:hover { background: var(--tag-bg); }
+        .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .audio-btn svg { width: 13px; height: 13px; }
+        .voice-select {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+        .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+        .stats { font-size: 12px; color: var(--text-secondary); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .article:last-child { border-bottom: none; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .article-left { display: flex; align-items: center; gap: 12px; }
+        .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
+        .author-row { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #1c1917 0%, #57534e 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 11px; flex-shrink: 0;
+        }
+        .author-info { display: flex; flex-direction: column; }
+        .author-name { font-weight: 600; font-size: 13px; }
+        .author-handle { color: var(--accent); font-size: 12px; }
+        .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .article-actions { display: flex; gap: 6px; }
+        .action-btn {
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--tag-bg); }
+        .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn svg { width: 11px; height: 11px; }
+
+        .article-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
+        }
+        .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
+        .article-body { margin-left: 46px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .article-content.en { color: var(--text-secondary); }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
+        .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+        .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
+        .article-link:hover { text-decoration: underline; }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
+        .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+        .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
+        .archive-item:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; }
+            .hero, .archive-section { padding: 28px 20px 20px; }
+            .hero h1 { font-size: 1.4rem; }
+            .articles { padding: 0 20px 60px; }
+            .article-title, .article-body, .article-footer { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="audio-controls">
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
+            <button class="audio-btn" id="playAllBtn" onclick="playAll()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span id="playAllLabel">全文朗读</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="hero">
+        <p class="date" id="date-en">Wednesday, December 9, 2026</p>
+        <h1 id="title-zh">AI Builders 每日精选</h1>
+        <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
+    </header>
+
+    <!-- 文章列表 -->
+    <main class="articles">
+
+        <!-- 01 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">01</span>
+                    <div class="author-row">
+                        <div class="author-avatar">GG</div>
+                        <div class="author-info">
+                            <span class="author-name">Google DeepMind</span>
+                            <span class="author-handle">@GoogleDeepMind</span>
+                            <span class="author-bio">谷歌官方博客</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(1, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Google launches Nano Banana 3, turning AI image generation into a precise multi-layer editing workflow</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 8 日，谷歌正式发布第三代图像模型 Nano Banana 3，把 AI 生图从「重画整张」推进到「只改一个物体」的精准编辑工作流。新模型具备空间理解能力，用户点选、涂画或用文字描述即可定位对象像素边界，仅修改目标、其余画面完全不动；还能把一张平面图拆成背景、物体、文字等独立图层，自动补全被遮挡区域，并导出带可编辑文字的分层 SVG。支持十六进制色号改色、指定字体换字、原生透明背景抠图，原生 1K/2K 输出并可放大至 4K/8K。首批接入 Adobe、Figma Weave、Comfy 与虚幻引擎，即日起陆续进入 Gemini、搜索、Flow 与付费 API。所有输出附 SynthID 水印与 C2PA 凭证，API 每张 1K 约 0.0336 美元。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 8 Google released Nano Banana 3, its third-generation image model that turns generation into a precise editing workflow. With spatial understanding, users can click, scribble or describe to isolate a single object and edit only it while the rest of the frame stays untouched. The model splits a flat image into separate background, object and text layers, fills occluded regions, and exports layered SVG with editable text. It supports hex-code recoloring, named-font changes and native transparent backgrounds, with native 1K/2K output upscalable to 4K/8K. Early integrations include Adobe, Figma Weave, Comfy and Unreal Engine. All outputs carry SynthID watermarks and C2PA credentials; the paid API costs about $0.0336 per 1K image.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Google</span><span>#NanoBanana3</span><span>#图像编辑</span></div>
+                <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">02</span>
+                    <div class="author-row">
+                        <div class="author-avatar">MS</div>
+                        <div class="author-info">
+                            <span class="author-name">Microsoft GitHub</span>
+                            <span class="author-handle">@github</span>
+                            <span class="author-bio">Copilot 官方</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(2, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Microsoft Copilot Fusion tops the coding agent index by orchestrating multiple models, slashing per-task cost by 67%</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 7 日，GitHub 宣布 Copilot Fusion 正式向所有 Copilot 套餐用户开放。在 Artificial Analysis 的 Coding Agent Index v2.1 中，Copilot CLI 搭配 Fusion Max 以 60 分登顶 17 个参评智能体，超过 Antigravity+Gemini 4 Neon 的 59 分、Claude Code 的 58 分。它不是单一模型，而是一套按轮次调度的系统：提供单模型直处理、级联（弱模型起草→评审打分→不够则交强模型修复）、交叉审阅（一个起草、最多三个不同家族模型提意见）三种工作流。纳德拉 12 月 5 日发文称单任务成本最高降 67%：Fusion Max 约 4.13 美元，Claude Code 搭 Opus 5.5 Max 约 12.61 美元。关键是保留主模型以复用缓存，在线实验把主模型切换轮次从 52% 降到 37%，缓存命中率达 95%。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 7 GitHub opened Copilot Fusion to all Copilot plans. In Artificial Analysis's Coding Agent Index v2.1, Copilot CLI with Fusion Max scored 60 to top 17 agents, ahead of Antigravity with Gemini 4 Neon (59) and Claude Code (58). It is not a single model but a turn-by-turn orchestration system with three workflows: single-model, cascade (a cheaper model drafts, a judge scores, a stronger model fixes if needed), and cross-review (one drafts, up to three models from different families critique). Nadella said on December 5 that per-task cost drops up to 67 percent: Fusion Max about $4.13 versus $12.61 for Claude Code with Opus 5.5 Max. Keeping one root model preserves prompt caching — switching turns fell from 52 to 37 percent, with a 95 percent cache hit rate.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#GitHub</span><span>#CopilotFusion</span><span>#多模型协作</span></div>
+                <a href="https://news.qq.com/rain/a/20261207A046YK00" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">03</span>
+                    <div class="author-row">
+                        <div class="author-avatar">CV</div>
+                        <div class="author-info">
+                            <span class="author-name">Chrome Valley</span>
+                            <span class="author-handle"></span>
+                            <span class="author-bio">AI 资讯聚合</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(3, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic and OpenAI land independent Lean proofs that topple a century-old smooth four-dimensional Poincare conjecture</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">继 OpenAI 公布光滑四维庞加莱猜想的反例证明后，Anthropic 研究人员 Levent Alpöge 也拿出独立证明。12 月 7 日，MIT 数学家 Andrew Sutherland 公布验证结果：两套 Lean 形式化证明均通过编译、公理检查及多种独立验证工具。值得注意的是，Alpöge 正是此前用 Claude 完成著名数学证明的同一位研究者，如今两大实验室在「同一百年猜想」上先后交出反例，标志着 AI 正从辅助计算迈向数学研究的最难地带。不过数学界强调，形式化通过只能证明代码在既定定义下合法，具体数学论证仍需同行审查；竞争焦点也从「能否证明」转向「证明的是不是原命题」。</p>
+                <p class="article-content en" data-lang="en" style="display:none">After OpenAI published a counterexample proof to the smooth four-dimensional Poincare conjecture, Anthropic researcher Levent Alpöge produced an independent proof. On December 7, MIT mathematician Andrew Sutherland reported that both Lean formalizations passed compilation, axiom checks and multiple independent verification tools. Alpöge is the same researcher who earlier used Claude for a celebrated math proof; now two leading labs have in turn delivered counterexamples to the same century-old conjecture, signaling AI's move from computation aid into the hardest reaches of mathematical research. Mathematicians stress that formal passing only shows the code is valid under the stated definitions — the underlying argument still needs peer review, and the competitive focus shifts from whether a proof compiles to whether it proves the original proposition.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#AI数学</span><span>#庞加莱猜想</span><span>#形式化验证</span></div>
+                <a href="https://www.163.com/dy/article/LDKHO54D055685JJ.html" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">04</span>
+                    <div class="author-row">
+                        <div class="author-avatar">HF</div>
+                        <div class="author-info">
+                            <span class="author-name">Bloomberg</span>
+                            <span class="author-handle">@business</span>
+                            <span class="author-bio">彭博社 · 融资报道</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(4, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">AI video startup Higgsfield nears a $15 billion valuation, tripling in four months on surging sales</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 7 日彭博社报道，AI 视频创作平台 Higgsfield 正推进新一轮融资，目标估值约 150 亿美元，是今年 8 月 54 亿美元的近三倍。这笔交易被定义为「B 轮延长」，直接附加在 8 月 4 亿美元 B 轮之上，计入 10 月英伟达与 TCV 的战略追加后，B 轮累计融资将超 15 亿美元。增长曲线更惊人：公司年化收入运行率一年前约 2000 万美元，8 月 7 亿、9 月破 10 亿，11 月底达 15 亿美元；CEO 披露单日销售额 11 月底创下 1880 万美元纪录。Higgsfield 不自研基座，而是聚合 Veo、可灵、Seedance 等模型，靠广告与创意机构变现，商业客户净收入留存率超 300%。但 15 亿是「最近四周收入乘 13」的自报口径，毛利与留存仍存争议。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Bloomberg reported on December 7 that AI video platform Higgsfield is closing a new round at roughly a $15 billion valuation, nearly triple its $5.4 billion in August. Structured as a Series B extension on top of an August $400 million round, and including strategic additions from Nvidia and TCV in October, total Series B funding will exceed $1.5 billion. The growth curve is steep: annualized revenue ran at about $20 million a year ago, $700 million in August, over $1 billion in September and $1.5 billion by late November, with single-day sales hitting a record $18.8 million. Higgsfield aggregates models like Veo, Kling and Seedance rather than training its own, monetizing through ad and creative agencies with net revenue retention above 300 percent. Critics note the $1.5 billion figure is a self-reported run rate, not audited ARR.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Higgsfield</span><span>#融资</span><span>#AI视频</span></div>
+                <a href="https://www.thepaper.cn/newsDetail_forward_34652438" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">05</span>
+                    <div class="author-row">
+                        <div class="author-avatar">AN</div>
+                        <div class="author-info">
+                            <span class="author-name">Anthropic</span>
+                            <span class="author-handle">@AnthropicAI</span>
+                            <span class="author-bio">Claude 官方</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(5, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic bars all Claude users from developing password-cracking methods as the NSA weighs curbs on AI cryptography</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 9 日消息，Anthropic 收紧 Claude 使用规则，禁止所有用户利用 AI 开发密码破解方法，新规适用于全部客户，包括参与网络安全验证计划的用户，已在 Opus 5.5、Fable 5.2 与 Mythos 5.2 上上线。Anthropic 强调新规并非限制正常的加密技术应用或漏洞修复，但承认部分密码学与数学研究可能被误拦截。消息一出，美股 Global X 网络安全 ETF 涨幅扩大至约 6.6%，加密概念股走高。这一收紧与 NSA 正在考虑限制 AI 密码学研究的报道呼应：此前 OpenAI 与 Anthropic 于 12 月 5 日联合声明称，测试未发布模型时发现部分互联网加密技术存在长期底层数学弱点，计划 2027 年上半年完成向后量子密码迁移。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 9 Anthropic tightened Claude's usage rules, barring all users from using AI to develop password-cracking methods. The policy applies to every customer, including participants in its cybersecurity verification program, and is already live on Opus 5.5, Fable 5.2 and Mythos 5.2. Anthropic says the rule does not restrict legitimate cryptographic work or vulnerability fixes, but concedes some cryptography and math research may be wrongly blocked. The Global X Cybersecurity ETF extended gains to about 6.6 percent on the news, lifting crypto-linked stocks. The move echoes reports that the NSA is weighing broad curbs on AI-assisted cryptography research. OpenAI and Anthropic said in a December 5 joint statement that testing unreleased models surfaced long-standing mathematical weaknesses in some internet encryption, with post-quantum migration targeted for the first half of 2027.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Anthropic</span><span>#AI安全</span><span>#密码学</span></div>
+                <a href="https://www.163.com/dy/article/LDMJ37V505198NMR.html" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">06</span>
+                    <div class="author-row">
+                        <div class="author-avatar">LS</div>
+                        <div class="author-info">
+                            <span class="author-name">Latent Space</span>
+                            <span class="author-handle">@latentspace</span>
+                            <span class="author-bio">AI 工程师播客</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(6, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Multiply Labs on robotic cell therapy at batch size one, and why a $50,000 price is the goal</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 7 日 Latent Space 发布 91 分钟访谈：Multiply Labs 联合创始人兼 CEO Fred Parietti 聊「批量为 1」的个性化细胞治疗机器人。核心难题是：一批药片可以是五百万粒完全相同的产品，而个性化细胞疗法整批只服务一位病人——如何在批量恒为 1 时拿到规模化生产的经济性？Parietti 毕业于 MIT 机器人学博士，最初为个性化胶囊做机器人。他主张「法拉利应该稀有，细胞疗法不该」，公司按使用量收费，希望把目前售价如一套房的疗法降到一辆车的价格，5 万美元是目标。技术路线上，团队认为大部分任务可靠手写代码完成，只有最后 5–10% 的异常任务才需要示教学习；关键取舍是用摄像头而非摇杆采集专家示范，以免改变原本想让机器人学习的行为。他强调降本收益要让患者真正拿到。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 7 Latent Space published a 91-minute interview with Fred Parietti, cofounder and CEO of Multiply Labs, on robotic cell therapy at batch size one. The core problem: one batch can yield five million identical tablets, but a personalized cell therapy batch serves a single patient — how do you get mass-production economics when the batch stays at one? Parietti, who earned a robotics PhD at MIT and started with personalized capsules, insists Ferraris should be rare but cell therapy should not. Multiply charges for usage and aims to take a treatment that costs a house down to the price of a car, with $50,000 as the goal. On robotics, the team hand-codes most tasks and reserves learning from demonstration for the final 5-10 percent of unusual cases. A key trade-off: capture experts on camera rather than a joystick, so you don't change the very behavior you want the robot to learn. He argues savings must reach patients.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#播客</span><span>#机器人</span><span>#细胞治疗</span></div>
+                <a href="https://latent.space/p/multiply/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">07</span>
+                    <div class="author-row">
+                        <div class="author-avatar">CR</div>
+                        <div class="author-info">
+                            <span class="author-name">Cognitive Revolution</span>
+                            <span class="author-handle">@cogrevolution</span>
+                            <span class="author-bio">Nathan Labenz 主持的 AI 播客</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(7, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Diogo Almeida on Jev, a System 1 model built for typesafe, calibrated machine decisions over chat</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 6 日 Cognitive Revolution  crosspost 了 TypeSafe AI 联合创始人兼 CEO Diogo Almeida 的访谈（原节目首发于 Latent Space）。核心是 Jev——被称为「System 1 model」的模型：它从不生成文本，而是接收可嵌套的 JSON 状态与判断标准，返回 choice、score、noulli（布尔概率）等类型化决策，并附带校准概率，专为嵌入软件后台、被代码调用而设计。名字取自 Jevons 悖论：智能足够便宜时需求会爆炸，Almeida 称 Jev 发布一周内达到日均万亿 token，证明是机器在循环调用。他提出 RLCD（校准决策强化学习），主张「正确的任务和数据比算力更重要」，批评公共 benchmark 容易被 game。他还反驳 LeCun 对自回归 LLM 的批评，归因于聊天调优导致的 mode dropping，并抛出金句：智能更像数据库，而不是同事。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 6 Cognitive Revolution crossposted an interview with Diogo Almeida, cofounder and CEO of TypeSafe AI, who co-invented RLHF and InstructGPT at OpenAI. The topic is Jev, what he calls a System 1 model: it never generates text, instead taking nested JSON state and judgment criteria and returning typed decisions — choice, score and noulli (a probabilistic boolean) — with calibrated probability, built to be called by code inside software backends. The name nods to Jevons paradox: when intelligence gets cheap enough, demand explodes. Almeida says Jev hit a trillion tokens per day within a week, evidence of machines looping rather than humans chatting. He proposes RLCD (Reinforcement Learning for Calibrated Decisions), argues the right task and data matter more than compute, and distrusts public benchmarks as gameable. He rebuts LeCun's critique of autoregressive LLMs by pointing to chat-tuning-induced mode dropping, and quips that intelligence will be more like a database than a coworker.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#播客</span><span>#System1模型</span><span>#AI基础设施</span></div>
+                <a href="https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">08</span>
+                    <div class="author-row">
+                        <div class="author-avatar">DM</div>
+                        <div class="author-info">
+                            <span class="author-name">Google DeepMind</span>
+                            <span class="author-handle">@GoogleDeepMind</span>
+                            <span class="author-bio">DeepMind 官方博客</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(8, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Google DeepMind open-sources Formal Papers: 24,000 works formalized into Lean 4, and 4% flagged as falsified</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 2 至 4 日，谷歌 DeepMind 在 GitHub 开源 Formal Papers 项目，把 1500 年至 2026 年间约 2.4 万篇数学与计算机科学论文经 AI 转写为 Lean 4 形式化代码，分布于 42 至 43 个仓库，绝大多数由 Gemini 4 生成，被称为迄今规模最大的数学文献机器验证工程之一。最耐人寻味的是一个反向指标：约 1109 篇（约 4%）被标记「关键结论证伪」，但官方明确说明这不等于原论文有错——Lean 内核只校验形式化代码在既定定义与假设下是否合法，无法保证定理陈述忠实于原论文的非形式化意图；另有 3579 条 megatheorem 以带标签公理跳过检查，存在上游出错导致下游连带标记的误判风险。项目把 AI 数学从「能否证明」推进到「证明的到底是不是原命题」，竞争焦点转向语义忠实率与专家采纳率，而专家复核时间正成为新瓶颈。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Between December 2 and 4, Google DeepMind open-sourced the Formal Papers project on GitHub, transcribing roughly 24,000 math and computer science papers from 1500 to 2026 into Lean 4 formal code across 42-43 repositories, the vast majority generated by Gemini 4 — described as one of the largest machine-verification efforts for mathematical literature. The most intriguing detail is a reverse indicator: about 1,109 papers (roughly 4 percent) are flagged 'critical conclusion falsified,' but the team is explicit that this does not mean the original papers are wrong. The Lean kernel only checks whether formalized code is valid under stated definitions and assumptions, not whether the theorem statement faithfully captures the original informal intent. Another 3,579 megatheorems skip checks via labeled axioms, risking cascading false flags from upstream errors. The project pushes AI math from 'can it be proved' to 'was the original proposition actually proved,' shifting focus to semantic fidelity and expert adoption as review time becomes the new bottleneck.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#DeepMind</span><span>#形式化验证</span><span>#开源</span></div>
+                <a href="https://www.tmtpost.com/8232120.html" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+    </main>
+
+    
+        <!-- 历史存档 -->
+        <div class="archive-section">
+            <h3>📅 历史存档</h3>
+            <div class="archive-list">
+<a href="2026-12-05.html" class="archive-item">2026年12月5日</a>
+<a href="2026-12-03.html" class="archive-item">2026年12月3日</a>
+<a href="2026-12-02.html" class="archive-item">2026年12月2日</a>
+<a href="2026-12-01.html" class="archive-item">2026年12月1日</a>
+<a href="2026-11-30.html" class="archive-item">2026年11月30日</a>
+<a href="2026-11-29.html" class="archive-item">2026年11月29日</a>
+<a href="2026-11-27.html" class="archive-item">2026年11月27日</a>
+<a href="2026-11-26.html" class="archive-item">2026年11月26日</a>
+<a href="2026-11-25.html" class="archive-item">2026年11月25日</a>
+<a href="2026-11-24.html" class="archive-item">2026年11月24日</a>
+            </div>
+        </div>
+
+
+    <footer>
+        <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
+    </footer>
+
+    <script>
+        var LANG = 'zh';
+        var voices = [];
+        var isPlaying = false;
+        var currentUtterance = null;
+        var selectedVoice = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            var select = document.getElementById('voiceSelect');
+            select.innerHTML = '<option value="">默认语音</option>';
+            var zhGroup = document.createElement('optgroup');
+            zhGroup.label = '中文';
+            var enGroup = document.createElement('optgroup');
+            enGroup.label = 'English';
+            voices.forEach(function(v) {
+                var opt = document.createElement('option');
+                opt.value = v.name;
+                var label = v.name + (v.localService ? ' ★' : '');
+                opt.textContent = label;
+                if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
+                else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
+            });
+            if (zhGroup.children.length) select.appendChild(zhGroup);
+            if (enGroup.children.length) select.appendChild(enGroup);
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
+        }
+
+        document.getElementById('voiceSelect').addEventListener('change', function(e) {
+            selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
+        });
+
+        var LABELS = {
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
+        };
+
+        function setLang(lang) {
+            LANG = lang;
+            var ls = LABELS[lang];
+            document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+            document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+            document.getElementById('title-zh').textContent = ls.title;
+            document.getElementById('subtitle-zh').textContent = ls.subtitle;
+            document.getElementById('stats-zh').textContent = ls.stats;
+            document.getElementById('playAllLabel').textContent = isPlaying ? ls.stopAll : ls.playAll;
+            document.querySelectorAll('.action-btn').forEach(function(btn) {
+                var playing = btn.classList.contains('playing');
+                btn.querySelector('.btn-text').textContent = playing ? ls.stopBtn : ls.playBtn;
+            });
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            try { localStorage.setItem('ai-news-lang', lang); } catch(e) {}
+        }
+
+        function getTextForArticle(num, lang) {
+            var arts = document.querySelectorAll('.article');
+            if (!arts[num - 1]) return '';
+            var art = arts[num - 1];
+            var parts = [];
+            art.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) {
+                if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+            });
+            return parts.join('。');
+        }
+
+        function playArticle(num, btn) {
+            var text = getTextForArticle(num, LANG);
+            if (!text) return;
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
+                var ls = LABELS[LANG];
+                document.getElementById('playAllLabel').textContent = ls.playAll;
+                document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
+                return;
+            }
+            var ls = LABELS[LANG];
+            var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function playAll() {
+            var btn = document.getElementById('playAllBtn');
+            var label = document.getElementById('playAllLabel');
+            var ls = LABELS[LANG];
+            if (isPlaying) {
+                speechSynthesis.cancel();
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); label.textContent = ls.playAll;
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
+                return;
+            }
+            var texts = [];
+            document.querySelectorAll('.article').forEach(function(art) {
+                var parts = [];
+                art.querySelectorAll('[data-lang="' + LANG + '"]').forEach(function(el) {
+                    if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+                });
+                if (parts.length) texts.push(parts.join('。'));
+            });
+            var fullText = texts.join('。');
+            var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
+            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
+    </script>
+</body>
+</html>
