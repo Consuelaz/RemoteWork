@@ -2,7 +2,24 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
-## 最近一次执行: 2026-12-07 09:49（启动于 12-06 20:24，机器整夜休眠）
+## 最近一次执行: 2026-12-08 20:59（首轮 13:06 因机器休眠失败，20:59 清理临时文件后重跑成功）
+
+**结果**: ✅ 重跑成功（Git 已推送，HEAD=3e4646c 与 origin 一致）
+- **首轮失败**：13:06 启动，机器休眠导致远程工作网仅 2/40 页、Working Nomads/Himalayas 下载失败，脚本停在"数据更新完成"，**未写入未提交**（数据文件时间戳停在 12:12，无新 commit；但数据未被污染，仍为 CN=1441/Global=2000）
+- **重跑成功**：20:59 启动，先 `rm` 掉休眠产生的半截 /tmp 临时文件（rebase_jobs.json / v2ex.html / remoteok.json / yuanchengdao_*）再跑；远程工作网 40/40 页有效，其余源全部正常
+- 各源：Remote OK 100 / Remotive 15 / 远程岛 150 / who-is-hiring 437（含联系方式 437）/ 智联 28（严格过滤后）/ 远程工作网 800（40/40）/ Working Nomads 37 / Himalayas 100
+- V2EX: 0（抓取代码 2026-12-02 已移除，money 插入 0 条属正常）
+- **时效过滤(>89天)**: 丢弃 CN=374, Global=0
+- **汇总**: CN 1441→**1487**（+46）, Global=**2000**（顶格不变）
+- **脱敏**: featured apply_url 45 / contact 48；research 7/7；cn applyUrl 1473 / contact 14；global applyUrl 904；复核 contact 0 明文、applyUrl 0 明文，仅 description 正文含 t.me/微信号（历史常态，非 gated 字段）
+- **gen-seo**: 2755 独立详情页 + 8 聚合页（2775 URL）
+- **Git**: 0074b48（数据 CN=1487 Global=2000）+ 3e4646c（scrape.log 尾巴 720 行），HEAD 与 origin/master 一致
+- **money.xlsx**: 406KB，插入 0 V2EX + 3 who-is-hiring，未提交
+- 精选 56 条 / review.html / jobs-featured-pending.js / jobs-mainlist.js 未改动（featured 仅 strip 清空 gated 字段，条目内容未变）
+- **教训**: 机器休眠会中断抓取（日志出现连续两段"开始抓取"是重跑特征）；重跑前必须清理 /tmp 半截临时文件；判断"是否真正写入"最可靠的是数据文件 mtime 与 git status
+- **⚠️ 附带事故（已修）**: 本轮第一次抓取被休眠杀死时，`inject-seo-meta.mjs` 的 `writeFileSync` 把 `index.html` 截成 0 字节；20:59 重跑因读不到 `</head>` 跳过注入，但 git add 仍把空文件随 0074b48 提交上线 → 首页白屏。21:15 已恢复（05d6bc3）+ 加固（d8ae511：原子写入 + 提交前非空校验）。**今后抓取后务必确认 index.html 非 0 字节**
+
+## 上次执行: 2026-12-07 09:49（启动于 12-06 20:24，机器整夜休眠）
 
 **结果**: ⚠️ 部分成功（Git 已推送；who-is-hiring 与远程工作网解析失败）
 - **代理**: 7892 已在监听（PID 32649），v2ex 验证 200，无需重建
