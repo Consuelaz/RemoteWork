@@ -27,6 +27,19 @@
 
 const COMPANIES_RESEARCH = [
   {
+    'id': 'research-syneoshealth',
+    'name': 'Syneos Health',
+    'logo': '🧪',
+    'oneLiner': '全球 CRO 巨头 · 中国岗标 CHN-Remote，本地实体直签',
+    'date': '2026-12-10',
+    'summary': '2017 年由 INC Research 与 inVentiv Health 合并而成的全球临床研究外包（CRO）巨头，26,000+ 员工、覆盖 110+ 国家、2022 年营收 53.9 亿美元，2023 年被 Elliott 等财团以 71 亿美元私有化。2006 年进入中国，上海总部、1,000+ 员工覆盖 50+ 城市，2026 年完成收购百试达。对中国求职者最实在的一点：官方岗位直接标注 CHN-Remote（远程）与 CHN-Client（驻客户），CRA 等岗本地实体直签（非 EOR），有五险一金+补充公积金+多项津贴。调研拆解了岗位画像、薪资口径、Glassdoor 口碑（3.7 分、薪酬 3.4 最低）与双系统投递入口。',
+    'tags': ['CRO临床研究', '医药外企', 'CHN-Remote', '本地实体直签'],
+    'articleUrl': 'https://mp.weixin.qq.com/s/yUDBmquM86MRDaiuCBK7rg',
+    'applyUrl': '',
+    'recruitMethod': '',
+    'contact_type': '',
+  },
+  {
     'id': 'research-ailytics',
     'name': 'Ailytics',
     'logo': '🏗️',
