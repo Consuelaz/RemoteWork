@@ -2,7 +2,20 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
-## 最近一次执行: 2026-12-08 20:59（首轮 13:06 因机器休眠失败，20:59 清理临时文件后重跑成功）
+## 最近一次执行: 2026-12-11 09:02
+
+**结果**: ✅ 成功（耗时 3m37s，Git 已推送，HEAD=ede458e 与 origin 一致）
+- **代理**: 7892 有监听（PID 5984）但 8001 出口未启动，v2ex 验证返回 000；V2EX 抓取代码已移除，不影响其余源，按预案继续
+- 各源：Remote OK 100 / Remotive 15 / 远程岛 150 / who-is-hiring 439（含联系方式 439）/ 智联 34（严格过滤后）/ 远程工作网 800（40/40 有效）/ Working Nomads 41 / Himalayas 100
+- **时效过滤(>89天)**: 丢弃 CN=369, Global=0
+- **汇总**: CN 1511→**1556**（+45）, Global=**2000**（顶格不变）；独立详情页 2733 个，sitemap 2754 URL，8 聚合页，6 页面注入 SEO meta
+- **脱敏**: featured apply_url 45 / contact 48；research 8/8；cn applyUrl 1542 / contact 14；global applyUrl 819；权益数据 47 条就绪
+- **Git**: 6b40bfa（数据 CN=1556 Global=2000）；之后 ede458e 为 AI 资讯自动化并发推送，两者均在 origin/master
+- **money.xlsx**: 插入 0 V2EX + 8 who-is-hiring，未提交
+- **页面校验**: index.html 14199 字节（未发生 12-08 清空事故）；工作区既有脏改动（memory/*.md 等）未被精确 git add 带入
+- 精选/待审/review.html 未改动
+
+## 上一次执行: 2026-12-08 20:59（首轮 13:06 因机器休眠失败，20:59 清理临时文件后重跑成功）
 
 **结果**: ✅ 重跑成功（Git 已推送，HEAD=3e4646c 与 origin 一致）
 - **首轮失败**：13:06 启动，机器休眠导致远程工作网仅 2/40 页、Working Nomads/Himalayas 下载失败，脚本停在"数据更新完成"，**未写入未提交**（数据文件时间戳停在 12:12，无新 commit；但数据未被污染，仍为 CN=1441/Global=2000）
