@@ -29,6 +29,46 @@
 
 const JOBS_FEATURED = [
   {
+    'id': 'featured-20261211-01',
+    'title': '【远程·兼职】GTE Localize · 中译英游戏本地化译者',
+    'company': 'GTE Localize',
+    'logo': '🌐',
+    'category': '其他职位',
+    'tags': ['游戏本地化', '中译英', 'ZH>EN', '自由职业', 'CAT工具', '兼职远程', '内推岗'],
+    'salary': '面议（项目制计酬）',
+    'location': '完全远程（工作时间灵活）',
+    'date': '2026-12-11',
+    'isNew': true,
+    'isFeatured': true,
+    'canRefer': true,
+    'contactUnlocked': true,
+    'contact': '',
+    'contact_type': '',
+    'apply_url': '',
+    'source': '',
+    'sourceUrl': '',
+    'description': 'GTE Localize 面向全球招募简体中文→英语（ZH>EN）自由职业游戏本地化译者，扩充译者资源库，建立长期项目合作。语言方向：简中→英语，欢迎简中母语译者。要求至少 3 年游戏本地化翻译经验，熟悉 RPG/MOBA/Survival/Strategy 等游戏类型，语言功底扎实、注重细节、能保证术语与风格一致；熟悉 Trados/memoQ/Xbench 等 CAT 与质检工具者优先，热爱游戏、熟悉游戏文化者优先。合作形式：自由职业、项目制，完全远程、时间灵活；招募需完成一份免费翻译测试评估能力与适配度。',
+    'responsibilities': [
+      '将游戏内容从简体中文翻译为英语（ZH>EN），保证术语与语言风格一致',
+      '参与 RPG、MOBA、Survival、Strategy 等类型游戏的本地化项目',
+      '完成招募流程中的免费翻译测试'
+    ],
+    'requirements': [
+      '至少 3 年游戏本地化翻译经验',
+      '熟悉 RPG、MOBA、Survival、Strategy 等游戏类型',
+      '语言功底扎实、注重细节，能保证术语与风格一致性',
+      '熟悉 Trados、memoQ、Xbench 等 CAT 工具及质检工具者优先',
+      '热爱电子游戏、熟悉游戏文化者优先；欢迎简中母语译者'
+    ],
+    'benefits': [
+      '自由职业、项目制合作',
+      '完全远程办公，工作时间灵活',
+      '长期项目合作关系，持续扩充译者资源库'
+    ],
+    'company_info': 'GTE Localize 是全球语言服务提供商，专注游戏本地化等领域，持续扩充自由职业译者资源库。',
+    'work_style': '完全远程 · 兼职项目制',
+  },
+  {
     'id': 'featured-20261208-06',
     'title': '【远程·夜班】美区中英客服（居家办公）8-10K',
     'company': '美区客服团队',
