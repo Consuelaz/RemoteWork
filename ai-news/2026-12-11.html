@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Builders · 2026-12-11</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch { display: flex; gap: 4px; }
+        .lang-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
+        .audio-controls { display: flex; gap: 8px; align-items: center; }
+        .audio-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .audio-btn:hover { background: var(--tag-bg); }
+        .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .audio-btn svg { width: 13px; height: 13px; }
+        .voice-select {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+        .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+        .stats { font-size: 12px; color: var(--text-secondary); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .article:last-child { border-bottom: none; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .article-left { display: flex; align-items: center; gap: 12px; }
+        .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
+        .author-row { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #1c1917 0%, #57534e 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 11px; flex-shrink: 0;
+        }
+        .author-info { display: flex; flex-direction: column; }
+        .author-name { font-weight: 600; font-size: 13px; }
+        .author-handle { color: var(--accent); font-size: 12px; }
+        .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .article-actions { display: flex; gap: 6px; }
+        .action-btn {
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--tag-bg); }
+        .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn svg { width: 11px; height: 11px; }
+
+        .article-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
+        }
+        .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
+        .article-body { margin-left: 46px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .article-content.en { color: var(--text-secondary); }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
+        .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+        .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
+        .article-link:hover { text-decoration: underline; }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
+        .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+        .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
+        .archive-item:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; }
+            .hero, .archive-section { padding: 28px 20px 20px; }
+            .hero h1 { font-size: 1.4rem; }
+            .articles { padding: 0 20px 60px; }
+            .article-title, .article-body, .article-footer { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="audio-controls">
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
+            <button class="audio-btn" id="playAllBtn" onclick="playAll()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span id="playAllLabel">全文朗读</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="hero">
+        <p class="date" id="date-en">Friday, December 11, 2026</p>
+        <h1 id="title-zh">AI Builders 每日精选</h1>
+        <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
+    </header>
+
+    <!-- 文章列表 -->
+    <main class="articles">
+
+        <!-- 01 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">01</span>
+                    <div class="author-row">
+                        <div class="author-avatar">HT</div>
+                        <div class="author-info">
+                            <span class="author-name">Hock Tan</span>
+                            <span class="author-handle">@Broadcom</span>
+                            <span class="author-bio">博通总裁兼 CEO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(1, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Broadcom Q4 AI chip revenue jumps 245% to $22.3B as full-year sales cross $100B for the first time</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 9 日盘后，博通公布 2026 财年第四季度财报，AI 半导体业务收入达 223 亿美元，同比暴涨 245%，占公司总营收约 63%。当季总营收 354.4 亿美元、同比增 97%，净利润几乎翻倍至 157 亿美元。全年营收首次突破 1000 亿美元大关，达 1065 亿美元、同比增长 67%。CEO 陈福阳表示，全球五家前沿大模型厂商均已是博通客户，定制 XPU 量产客户将在 2027 财年增至 4 家，并把 2027 财年 AI 收入指引上调至 1250 亿美元。在华尔街担忧 AI 资本开支见顶之际，博通以超预期业绩和指引作出回应，同时上调季度股息 11% 并授权 200 亿美元回购。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 9 Broadcom reported fiscal Q4 2026 results, with AI semiconductor revenue reaching $22.3 billion, up 245% year over year and about 63% of total revenue. Quarterly revenue hit $35.44 billion (+97%), while net income nearly doubled to $15.7 billion. Full-year revenue crossed $100 billion for the first time at $106.5 billion (+67%). CEO Hock Tan said all five leading frontier model labs are now customers, with XPU volume customers rising to four in fiscal 2027, and raised the full-year AI revenue outlook to $125 billion. The results and guidance push back against fears of an AI capex peak; Broadcom also lifted its dividend 11% and authorized a $20 billion buyback.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Broadcom</span><span>#AI芯片</span><span>#Q4财报</span></div>
+                <a href="https://news.qq.com/rain/a/20261210A04WJ600" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">02</span>
+                    <div class="author-row">
+                        <div class="author-avatar">GG</div>
+                        <div class="author-info">
+                            <span class="author-name">Google</span>
+                            <span class="author-handle">@GoogleDeepMind</span>
+                            <span class="author-bio">Google 官方</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(2, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Google launches Gemini 'minis': customizable AI co-worker agents that can call Claude and OpenAI models</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 9 日，谷歌宣布把 Gemini 智能体扩展到企业工作场景，推出可由团队定制和共享的「Minis」AI 同事。这类子智能体拥有独立的工作空间身份和邮箱，获授权后可跨 Microsoft 365 与 Slack 处理重复任务。团队版 Minis 目前处于预览阶段，企业管理员可选择 Anthropic 的 Claude 等第三方模型，OpenAI 模型预计下周以预览形式接入。谷歌称 Minis 定位是帮助团队把零散任务交给可复用的「数字同事」，从而把精力集中在更高价值的工作上。此举标志着企业 AI 从单一助手转向多模型、可编排的代理协同。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 9 Google expanded Gemini agents into the enterprise workplace with 'minis', customizable and shareable AI co-workers. Each mini gets its own workspace identity and email, and once authorized can work across Microsoft 365 and Slack on repetitive tasks. The team edition is in preview, and admins can pick third-party models including Anthropic's Claude, with OpenAI models arriving in preview next week. Google frames minis as reusable 'digital colleagues' that absorb scattered tasks so teams can focus on higher-value work. The move marks a shift in enterprise AI from a single assistant toward multi-model, orchestrated agent collaboration.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Google</span><span>#GeminiMinis</span><span>#企业Agent</span></div>
+                <a href="https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">03</span>
+                    <div class="author-row">
+                        <div class="author-avatar">MA</div>
+                        <div class="author-info">
+                            <span class="author-name">Meta AI</span>
+                            <span class="author-handle">@AIatMeta</span>
+                            <span class="author-bio">Meta 官方</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(3, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Meta ships Muse Ember 1.1, its smallest model, halving per-task cost and cutting token prices 30%</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 8 日，Meta 发布其最小、最省钱的模型 Muse Ember 1.1，基于 Ember 1.0 构建，采用更高效架构，单次任务成本约为上一版的一半。API 价格较 1.0 下调 30%，输入 0.07 美元/百万 token、输出 0.35 美元/百万 token，并取消长上下文溢价。官方把它定位为「大模型规划、小模型执行」中的执行者：由更强的 Muse Wonder 负责整体规划，再把具体执行交给 Ember 1.1，可在单次会话完成数百个编码子任务。在多项智能体、编程与电脑操作测试中，Ember 1.1 声称超过 Claude Haiku 5.5 和 GPT-6 Luna。12 月 15 日前在 Muse Code 与 Meta Model API 上免费。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 8 Meta released Muse Ember 1.1, its smallest and cheapest model, built on Ember 1.0 with a more efficient architecture that roughly halves per-task cost. API prices fell 30% versus 1.0 to $0.07 per million input and $0.35 per million output tokens, with long-context premiums removed. Meta positions it as the executor in a 'big model plans, small model executes' setup: the stronger Muse Wonder handles planning while Ember 1.1 carries out execution, completing hundreds of coding subtasks in a single session. It claims to beat Claude Haiku 5.5 and GPT-6 Luna across several agentic, coding and computer-use tests. It is free on Muse Code and the Meta Model API until December 15.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Meta</span><span>#MuseEmber</span><span>#小模型</span></div>
+                <a href="https://news.iresearch.cn/content/202612/576320.shtml" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">04</span>
+                    <div class="author-row">
+                        <div class="author-avatar">WB</div>
+                        <div class="author-info">
+                            <span class="author-name">Will Bryk</span>
+                            <span class="author-handle">@ExaAILabs</span>
+                            <span class="author-bio">Exa 联合创始人兼 CEO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(4, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Exa raises $500M at a $7B valuation, tripling in seven months as agents fuel search demand</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 10 日，面向 AI 智能体提供搜索服务的 Exa 宣布完成 5 亿美元 D 轮融资，估值达 70 亿美元，由 Menlo Ventures 领投，TCV、Tiger Global 等跟投。距上一轮 2.5 亿美元 C 轮仅过去 7 个月，当时估值 22 亿美元——半年多估值翻了三倍。Exa 过去三年营收每年增长逾 10 倍，近期 ARR 突破 1 亿美元，拥有超 100 万开发者和 8000 家企业客户，服务 Factory、Cursor、Cognition、Lovable 等。资金将用于「超越网页」，向航班、金融文档、卫星图像等实时专有数据扩张，把自己从搜索 API 变成 Agent 时代的数据收费站。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 10 Exa, which provides search for AI agents, raised a $500 million Series D at a $7 billion valuation led by Menlo Ventures, with TCV, Tiger Global and others participating. It comes just seven months after a $250 million Series C at a $2.2 billion valuation, tripling the value in under a year. Exa's revenue has grown more than 10x annually for three years, with ARR now above $100 million, over one million developers and 8,000 enterprise customers including Factory, Cursor, Cognition and Lovable. The funding will push 'beyond the web' into flights, financial documents and satellite imagery, turning Exa from a search API into the data tollbooth of the agent era.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Exa</span><span>#融资</span><span>#Agent搜索</span></div>
+                <a href="https://36kr.com/p/4105809823827461" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">05</span>
+                    <div class="author-row">
+                        <div class="author-avatar">OR</div>
+                        <div class="author-info">
+                            <span class="author-name">OpenRouter Data</span>
+                            <span class="author-handle">@OpenRouterAI</span>
+                            <span class="author-bio">模型路由平台数据</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(5, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Chinese open models take 34% of coding spend on OpenRouter as developers shift away from closed APIs</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">据《华尔街日报》援引模型平台 OpenRouter 的数据，在截至 11 月 9 日当周的四周滚动统计中，月之暗面、智谱和 DeepSeek 三家中国厂商合计约占该平台编程模型支出的 34%。随着开发者更多使用中国开放权重模型，OpenAI 和 Anthropic 面临需求分流压力。需要说明的是，这一数字只反映 OpenRouter 平台的编程模型支出，并不等同于全球市场份额，也不能直接推导为相关公司的整体收入下滑——同期平台上的闭源模型支出总体仍在增长。Anthropic 回应称，其低价小模型表现仍能优于部分同类开放模型。开放模型正凭借成本与部署灵活性，持续扩大开发者的选择空间。</p>
+                <p class="article-content en" data-lang="en" style="display:none">According to the Wall Street Journal, citing model-routing platform OpenRouter, Chinese labs Moonshot, Zhipu and DeepSeek together accounted for about 34% of coding-model spend on the platform in the four weeks to November 9. As developers increasingly use Chinese open-weight models, OpenAI and Anthropic face demand diversion. The figure reflects only OpenRouter coding-model spend, not global market share, and cannot be read as an overall revenue decline for those firms - closed-model spend on the platform still grew over the period. Anthropic said its cheaper small models can still outperform some comparable open models. Open models keep widening developer choice through cost and deployment flexibility.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#OpenRouter</span><span>#开放模型</span><span>#编程支出</span></div>
+                <a href="https://finance.eastmoney.com/a/202612103951868037.html" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">06</span>
+                    <div class="author-row">
+                        <div class="author-avatar">JC</div>
+                        <div class="author-info">
+                            <span class="author-name">Jan Curn</span>
+                            <span class="author-handle">@jancurn</span>
+                            <span class="author-bio">Apify 联合创始人兼 CEO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(6, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">The State of Agentic Commerce: how Apify paid developers $2M in a month as agents pick up the tab</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Latent Space 与 Apify 联合创始人兼 CEO Jan Curn 对谈，探讨「智能体商业」的真实进展。2026 年 10 月，Apify 单月向开发者支付了超过 200 万美元，是一年前的 4 倍——这些开发者出售各种网页抓取器（Actor），当 AI 智能体需要实时数据时就会调用并付费。核心难题是「未知成本」的定价：如果一个抓取器的目的就是查明有多少场活动，智能体该先付多少钱？双方讨论了 x402 与机器支付协议（Machine Payments Protocol）、智能体为何需要「钱包」而不只是 API key，以及 Apify 因三位数发票编号而被卡在每天 1000 张发票上限的趣事。结论是：当 Agent 替用户买单，按结果计费的双边市场正在成型，而「为智能体设计」意味着要从 MCP 和纯文本接口出发重新思考产品。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Latent Space sat down with Apify cofounder and CEO Jan Curn to discuss the real state of agentic commerce. In October 2026 alone Apify paid developers over $2 million, four times a year earlier - these developers sell web scrapers (Actors) that AI agents call and pay for when they need live data. The core problem is pricing an 'unknown cost': if the whole point of a scraper is to find out how many events there are, how much should an agent pay upfront? They discuss x402 and the Machine Payments Protocol, why an agent needs a wallet even when it has an API key, and how Apify got capped at 1,000 invoices a day by a three-digit invoice number. The takeaway: as agents pick up the tab, outcome-based two-sided marketplaces are forming, and designing for agents means rethinking products from MCP and plain-text interfaces.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#LatentSpace</span><span>#AgenticCommerce</span><span>#Apify</span></div>
+                <a href="https://latent.space/p/apify/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">07</span>
+                    <div class="author-row">
+                        <div class="author-avatar">SW</div>
+                        <div class="author-info">
+                            <span class="author-name">swyx &amp; alphaXiv</span>
+                            <span class="author-handle">@swyx</span>
+                            <span class="author-bio">Latent Space 主理人</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(7, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">NeurIPS 2026 Preview: alphaXiv's Top 100 Papers and the race to automate GPU kernels</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Latent Space 与 alphaXiv 合作盘点 2026 年最重要的 100 篇论文，并为 NeurIPS 2026 做前瞻。节目指出，仅 10 月 arXiv 就有约 4 万篇论文，单靠评审榜单已无法消化，凸显出论文筛选的瓶颈。技术方向上，递归语言模型（RLM）通过上下文管理和嵌套智能体，提供了一条低算力扩展路径，但规模收益仍待验证；另一个焦点是「Hawkeye」等系统对 GPU kernel 工程的自动化竞赛，以及用扩散（DFlash/DSpark）加速自回归解码。节目还讨论了「Transformer 该循环多少次」、DeepSeek-V4.1-Flash 是否配得上 V5 之名、AI 可解释性中的「死鲑鱼问题」，以及 Fast-WAM 如何从视频学习、却在折毛巾时跳过生成视频。团队还上线了可交互索引 lspapers.netlify.app，方便听众自建阅读清单。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Latent Space teamed up with alphaXiv to round up the 100 most important papers of 2026 and preview NeurIPS 2026. With roughly 40,000 papers on arXiv in October alone, review leaderboards alone can no longer keep up, highlighting a screening bottleneck. On the technical side, Recursive Language Models (RLM) offer a low-compute scaling path through context management and nested agents, though scale benefits remain unproven; another focus is the race to automate GPU kernel engineering (e.g. Hawkeye) and using diffusion (DFlash/DSpark) to speed up autoregressive decoding. They also discuss how many times to loop a transformer, whether DeepSeek-V4.1-Flash deserves the V5 name, the 'dead salmon problem' in interpretability, and how Fast-WAM learns from video yet skips generating it when folding a towel. An interactive index at lspapers.netlify.app lets listeners build their own reading list.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#LatentSpace</span><span>#NeurIPS2026</span><span>#论文盘点</span></div>
+                <a href="https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">08</span>
+                    <div class="author-row">
+                        <div class="author-avatar">MS</div>
+                        <div class="author-info">
+                            <span class="author-name">Microsoft Security</span>
+                            <span class="author-handle">@MsftSecIntel</span>
+                            <span class="author-bio">微软安全响应中心</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(8, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">How OpenAI's Daybreak and Codex helped uncover NemesIIS, a decade-old Windows flaw rated 9.8</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">微软 12 月安全更新修复了一个潜伏十余年、评分高达 9.8（满分 10）的极危漏洞 NemesIIS。攻击者无需登录，一条特制请求就能远程控制开着默认网页服务的 Windows 服务器。该漏洞藏在微软沿用十余年的网页服务底层，不涉及内存错误，因此传统扫描工具很难发现。安全研究员借助 OpenAI 的 Daybreak 模型与 Codex 将其挖出：Codex 协助厘清 Exchange 是风险最高的面，而 SharePoint 需有账号才能触发；团队还提前把临时拦截规则交给云安全厂商，上报 6 天后微软即发布补丁。这一案例展示了大模型在真实漏洞挖掘与威胁建模中的实用价值——AI 不只是写代码，更开始参与守护代码。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Microsoft's December security update fixed NemesIIS, a decade-old critical flaw rated 9.8 out of 10. Attackers needed no login - a single crafted request could take remote control of Windows servers running the default web service. The bug hid in the plumbing of a web service Microsoft had used for over a decade and involved no memory errors, making it hard for traditional scanners to find. Researchers uncovered it using OpenAI's Daybreak model and Codex: Codex helped map Exchange as the highest-risk surface while SharePoint required an account to trigger, and the team handed temporary blocking rules to cloud security vendors before Microsoft shipped a patch six days after the report. The case shows large models' practical value in real vulnerability hunting and threat modeling - AI is not just writing code, it is starting to guard it.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#微软</span><span>#OpenAI</span><span>#安全漏洞</span></div>
+                <a href="https://www.sohu.com/a/1112613719_455313" class="article-link" target="_blank">原文 →</a>
+            </div>
+        </article>
+    </main>
+
+    
+        <!-- 历史存档 -->
+        <div class="archive-section">
+            <h3>📅 历史存档</h3>
+            <div class="archive-list">
+<a href="2026-12-09.html" class="archive-item">2026年12月9日</a>
+<a href="2026-12-05.html" class="archive-item">2026年12月5日</a>
+<a href="2026-12-03.html" class="archive-item">2026年12月3日</a>
+<a href="2026-12-02.html" class="archive-item">2026年12月2日</a>
+<a href="2026-12-01.html" class="archive-item">2026年12月1日</a>
+<a href="2026-11-30.html" class="archive-item">2026年11月30日</a>
+<a href="2026-11-29.html" class="archive-item">2026年11月29日</a>
+<a href="2026-11-27.html" class="archive-item">2026年11月27日</a>
+<a href="2026-11-26.html" class="archive-item">2026年11月26日</a>
+<a href="2026-11-25.html" class="archive-item">2026年11月25日</a>
+            </div>
+        </div>
+
+
+    <footer>
+        <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
+    </footer>
+
+    <script>
+        var LANG = 'zh';
+        var voices = [];
+        var isPlaying = false;
+        var currentUtterance = null;
+        var selectedVoice = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            var select = document.getElementById('voiceSelect');
+            select.innerHTML = '<option value="">默认语音</option>';
+            var zhGroup = document.createElement('optgroup');
+            zhGroup.label = '中文';
+            var enGroup = document.createElement('optgroup');
+            enGroup.label = 'English';
+            voices.forEach(function(v) {
+                var opt = document.createElement('option');
+                opt.value = v.name;
+                var label = v.name + (v.localService ? ' ★' : '');
+                opt.textContent = label;
+                if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
+                else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
+            });
+            if (zhGroup.children.length) select.appendChild(zhGroup);
+            if (enGroup.children.length) select.appendChild(enGroup);
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
+        }
+
+        document.getElementById('voiceSelect').addEventListener('change', function(e) {
+            selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
+        });
+
+        var LABELS = {
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
+        };
+
+        function setLang(lang) {
+            LANG = lang;
+            var ls = LABELS[lang];
+            document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+            document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+            document.getElementById('title-zh').textContent = ls.title;
+            document.getElementById('subtitle-zh').textContent = ls.subtitle;
+            document.getElementById('stats-zh').textContent = ls.stats;
+            document.getElementById('playAllLabel').textContent = isPlaying ? ls.stopAll : ls.playAll;
+            document.querySelectorAll('.action-btn').forEach(function(btn) {
+                var playing = btn.classList.contains('playing');
+                btn.querySelector('.btn-text').textContent = playing ? ls.stopBtn : ls.playBtn;
+            });
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            try { localStorage.setItem('ai-news-lang', lang); } catch(e) {}
+        }
+
+        function getTextForArticle(num, lang) {
+            var arts = document.querySelectorAll('.article');
+            if (!arts[num - 1]) return '';
+            var art = arts[num - 1];
+            var parts = [];
+            art.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) {
+                if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+            });
+            return parts.join('。');
+        }
+
+        function playArticle(num, btn) {
+            var text = getTextForArticle(num, LANG);
+            if (!text) return;
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
+                var ls = LABELS[LANG];
+                document.getElementById('playAllLabel').textContent = ls.playAll;
+                document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
+                return;
+            }
+            var ls = LABELS[LANG];
+            var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function playAll() {
+            var btn = document.getElementById('playAllBtn');
+            var label = document.getElementById('playAllLabel');
+            var ls = LABELS[LANG];
+            if (isPlaying) {
+                speechSynthesis.cancel();
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); label.textContent = ls.playAll;
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
+                return;
+            }
+            var texts = [];
+            document.querySelectorAll('.article').forEach(function(art) {
+                var parts = [];
+                art.querySelectorAll('[data-lang="' + LANG + '"]').forEach(function(el) {
+                    if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+                });
+                if (parts.length) texts.push(parts.join('。'));
+            });
+            var fullText = texts.join('。');
+            var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
+            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
+    </script>
+</body>
+</html>
