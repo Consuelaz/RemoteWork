@@ -2,7 +2,21 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
-## 最近一次执行: 2026-12-11 09:02
+## 最近一次执行: 2026-12-12 17:11
+
+**结果**: ✅ 成功（Git 已推送，HEAD=ff7fc98 与 origin 一致）
+- **代理**: 7892 已有监听（PID 5984），v2ex 出口验证 200（V2EX 抓取代码已移除，不影响其余源）
+- 各源：Remote OK 100 / Remotive 13 / 远程岛 150 / who-is-hiring 439（含联系方式 439）/ 智联 27（严格过滤后）/ 远程工作网 780（有效页 39，去重后 780）/ Working Nomads 39 / Himalayas 100
+- **时效过滤(>89天)**: 丢弃 CN=369, Global=0
+- **汇总**: CN 1567→**1589**（+22）, Global=**2000**（顶格不变）
+- **脱敏**: featured apply_url 46 / contact 49；research 8/8；cn applyUrl 1575 / contact 14；global applyUrl 812；明文复核 contact/applyUrl 均 0
+- **SEO**: 2751 独立详情页，sitemap 2772 URL，8 聚合页，6 页面注入 SEO meta
+- **Git**: ff7fc98（843 files changed, +46719/-43521，含 12-11 之后的 rename  churn）；HEAD=origin
+- **money.xlsx**: 422KB，插入 0 V2EX + 0 who-is-hiring（无新增），未提交
+- **页面校验**: index.html 14199 字节（未发生 12-08 清空事故）
+- 精选4文件 md5 与基线一致未改动；工作区数据文件干净，仅两个历史截图未跟踪
+
+## 上一次执行: 2026-12-11 09:02
 
 **结果**: ✅ 成功（耗时 3m37s，Git 已推送，HEAD=ede458e 与 origin 一致）
 - **代理**: 7892 有监听（PID 5984）但 8001 出口未启动，v2ex 验证返回 000；V2EX 抓取代码已移除，不影响其余源，按预案继续
