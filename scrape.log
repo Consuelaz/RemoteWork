@@ -6420,3 +6420,113 @@ Himalayas: 100 jobs
   ✅ submit.html
 
 完成：6 个页面已注入 SEO meta（幂等）
+[master ee50207] 自动更新: 2026-12-11 CN=1567 Global=2000
+ 77 files changed, 3801 insertions(+), 1910 deletions(-)
+ create mode 100644 jobs/job/cn-zhaopin-0ab6efe5ea.html
+ rename jobs/job/{cn-zhaopin-e9f20715a0.html => cn-zhaopin-38ca80c74f.html} (86%)
+ create mode 100644 jobs/job/cn-zhaopin-417788f1e5.html
+ rename jobs/job/{cn-zhaopin-cf5ba75786.html => cn-zhaopin-432edc3954.html} (53%)
+ create mode 100644 jobs/job/cn-zhaopin-433ffb3bae.html
+ rename jobs/job/{cn-zhaopin-36d2485a45.html => cn-zhaopin-468b256558.html} (91%)
+ rename jobs/job/{cn-zhaopin-10b5db2b73.html => cn-zhaopin-489c0fb456.html} (89%)
+ rename jobs/job/{cn-zhaopin-a50ec210bc.html => cn-zhaopin-4e5b1cef0b.html} (91%)
+ create mode 100644 jobs/job/cn-zhaopin-6adc666787.html
+ create mode 100644 jobs/job/cn-zhaopin-7533864fd3.html
+ create mode 100644 jobs/job/cn-zhaopin-83396954ea.html
+ create mode 100644 jobs/job/cn-zhaopin-9464cadd69.html
+ create mode 100644 jobs/job/cn-zhaopin-b05478d46c.html
+ create mode 100644 jobs/job/cn-zhaopin-c6ccabd278.html
+ create mode 100644 jobs/job/cn-zhaopin-efb7782905.html
+ rename jobs/job/{cn-zhaopin-12fd8096fc.html => cn-zhaopin-f511f548cc.html} (92%)
+ create mode 100644 jobs/job/cn-zhaopin-f9a4a2e0fa.html
+ create mode 100644 jobs/job/global-himalayas-0a6f932b9d.html
+ create mode 100644 jobs/job/global-himalayas-3c703a9bfa.html
+ create mode 100644 jobs/job/global-himalayas-440d3b9074.html
+ create mode 100644 jobs/job/global-himalayas-7bf4a05cad.html
+ create mode 100644 jobs/job/global-himalayas-7e8f9e3cec.html
+ create mode 100644 jobs/job/global-himalayas-9fad547e8d.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43632.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43633.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43634.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43636.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43637.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43638.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43639.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43640.html
+ delete mode 100644 jobs/job/global-yuanchengdao-43641.html
+ create mode 100644 jobs/job/global-yuanchengdao-45152.html
+ create mode 100644 jobs/job/global-yuanchengdao-45153.html
+ create mode 100644 jobs/job/global-yuanchengdao-45154.html
+ rewrite jobs/job/ids.js (97%)
+To github.com:Consuelaz/RemoteWork.git
+   ede458e..ee50207  master -> master
+✅ Git 推送完成
+========================================
+开始抓取: 2026-12-12
+正在抓取 Remote OK...
+Remote OK 下载完成
+正在抓取 Remotive...
+Remotive 下载完成
+正在抓取远程岛...
+远程岛 下载完成
+正在抓取 who-is-hiring (Rebase)...
+who-is-hiring 下载完成
+正在预下载Remote OK岗位详情...
+正在抓取智联招聘...
+智联招聘 下载完成
+正在抓取 远程工作网...
+远程工作网 下载完成:       39/40 页有效
+正在抓取 Working Nomads...
+Working Nomads 下载完成
+正在抓取 Himalayas...
+Himalayas 下载完成
+Remote OK: 100 jobs
+Remotive: 13 jobs
+远程岛: 150 jobs
+who-is-hiring: 439 jobs (含联系方式的 439 条)
+智联招聘: 27 jobs (严格过滤后)
+远程工作网: 780 jobs (有效页 39, 去重后 780 条)
+Working Nomads: 39 jobs
+Himalayas: 100 jobs
+现有数据: CN=1567, Global=2000
+时效过滤(>89天): 丢弃 CN=369, Global=0
+合并去重后: CN=1589, Global=2000
+✅ 数据更新完成!
+ℹ️ money.xlsx 无新增岗位
+✅ money.xlsx 已更新，插入 0 条V2EX数据 + 0 条who-is-hiring数据
+数据更新完成: 2026-12-12
+========================================
+✅ 权益数据已就绪（48 条），可以安全剥离
+✂️ jobs-featured.js: applyUrl 0, apply_url 46, contact 49, contact_type 28, recruitMethod 0 条
+   已写入，原文件备份为 jobs-featured.js.bak
+✂️ companies-research.js: applyUrl 8, apply_url 0, contact 0, contact_type 8, recruitMethod 8 条
+   已写入，原文件备份为 companies-research.js.bak
+✂️ jobs-cn.js: applyUrl 1575, apply_url 0, contact 14, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-cn.js.bak
+✂️ jobs-global.js: applyUrl 812, apply_url 0, contact 0, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-global.js.bak
+  ✅ jobs/ai.html (329 岗)
+  ✅ jobs/engineering.html (1782 岗)
+  ✅ jobs/product.html (101 岗)
+  ✅ jobs/design.html (113 岗)
+  ✅ jobs/data.html (140 岗)
+  ✅ jobs/marketing.html (1149 岗)
+  ✅ jobs/blockchain.html (26 岗)
+  ✅ jobs/index.html (3646 岗)
+  ✅ jobs/job/ 独立详情页 2751 个（精选全量 + 近30天）
+  ✅ jobs/job/ids.js 前端 id 清单 (2751)
+  ✅ companies/research/ 调研静态页 8 个
+  ✅ companies/research/ids.js 调研 id 清单 (8)
+  ✅ sitemap.xml (2772 URL)
+  ✅ robots.txt (含 AI 爬虫白名单)
+  ✅ llms.txt
+
+🎉 SEO/GEO 生成完成：2772 个 URL，8 个岗位聚合页
+  ✅ index.html
+  ✅ companies.html
+  ✅ aggregate.html
+  ✅ community.html
+  ✅ member.html
+  ✅ submit.html
+
+完成：6 个页面已注入 SEO meta（幂等）
