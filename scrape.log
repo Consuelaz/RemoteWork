@@ -8447,3 +8447,80 @@ Himalayas: 100 jobs
 To github.com:Consuelaz/RemoteWork.git
    820d0a9..a847916  master -> master
 ✅ Git 推送完成
+========================================
+开始抓取: 2026-12-16
+正在抓取 Remote OK...
+Remote OK 下载完成
+正在抓取 Remotive...
+Remotive 下载完成
+正在抓取远程岛...
+远程岛 下载完成
+正在抓取 who-is-hiring (Rebase)...
+who-is-hiring 下载完成
+正在预下载Remote OK岗位详情...
+正在抓取智联招聘...
+智联招聘 下载完成
+正在抓取 远程工作网...
+远程工作网 下载完成:       40/40 页有效
+正在抓取 Working Nomads...
+Working Nomads 下载完成
+正在抓取 Himalayas...
+Himalayas 下载完成
+Remote OK: 100 jobs
+Remotive: 11 jobs
+解析 /tmp/yuanchengdao_3.json 失败: 'utf-8' codec can't decode bytes in position 74231-74232: unexpected end of data
+远程岛: 120 jobs
+who-is-hiring: 439 jobs (含联系方式的 439 条)
+智联招聘: 30 jobs (严格过滤后)
+远程工作网: 800 jobs (有效页 40, 去重后 800 条)
+Working Nomads: 40 jobs
+Himalayas: 100 jobs
+现有数据: CN=1633, Global=2000
+时效过滤(>89天): 丢弃 CN=367, Global=0
+合并去重后: CN=1633, Global=2000
+✅ 数据更新完成!
+✅ money.xlsx 已更新，插入 0 条V2EX数据 + 2 条who-is-hiring数据
+数据更新完成: 2026-12-16
+========================================
+✅ 权益数据已就绪（48 条），可以安全剥离
+✂️ jobs-featured.js: applyUrl 0, apply_url 46, contact 49, contact_type 28, recruitMethod 0 条
+   已写入，原文件备份为 jobs-featured.js.bak
+✂️ companies-research.js: applyUrl 8, apply_url 0, contact 0, contact_type 8, recruitMethod 8 条
+   已写入，原文件备份为 companies-research.js.bak
+✂️ jobs-cn.js: applyUrl 1622, apply_url 0, contact 11, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-cn.js.bak
+✂️ jobs-global.js: applyUrl 895, apply_url 0, contact 0, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-global.js.bak
+  ✅ jobs/ai.html (330 岗)
+  ✅ jobs/engineering.html (1815 岗)
+  ✅ jobs/product.html (92 岗)
+  ✅ jobs/design.html (112 岗)
+  ✅ jobs/data.html (134 岗)
+  ✅ jobs/marketing.html (1175 岗)
+  ✅ jobs/blockchain.html (26 岗)
+  ✅ jobs/index.html (3690 岗)
+/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:222
+            throw new Error(detail);
+                  ^
+
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":2769,"threshold":50,"scope":"turn","targets":["/Users/qisoong/WorkBuddy/20260317141747/jobs/job"],"targetCount":1}
+    at checkBulkDeleteGuard (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:222:19)
+    at tryTrash (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:546:5)
+    at tryRm (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:722:5)
+    at Object.wrappedRmSync [as rmSync] (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:728:15)
+    at main (file:///Users/qisoong/WorkBuddy/20260317141747/scripts/gen-seo.mjs:505:36)
+    at file:///Users/qisoong/WorkBuddy/20260317141747/scripts/gen-seo.mjs:656:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.2
+⚠️ gen-seo 执行失败
+  ✅ index.html
+  ✅ companies.html
+  ✅ aggregate.html
+  ✅ community.html
+  ✅ member.html
+  ✅ submit.html
+
+完成：6 个页面已注入 SEO meta（幂等）

@@ -2,7 +2,21 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
-## 最近一次执行: 2026-12-14 08:36
+## 最近一次执行: 2026-12-15 09:05
+
+**结果**: ✅ 成功（耗时 2m58s，Git 已推送，HEAD=f06eec1 与 origin 一致）
+- **代理**: 7892 已有监听（PID 5984），v2ex 出口验证 200（V2EX 抓取代码已移除，不影响其余源）
+- 各源：Remote OK 100 / Remotive 12 / 远程岛 150 / who-is-hiring 438（含联系方式 438）/ 智联 28（严格过滤后）/ 远程工作网 800（40/40 页有效）/ Working Nomads 38 / Himalayas 100
+- **时效过滤(>89天)**: 丢弃 CN=367, Global=0
+- **汇总**: CN 1631→**1633**（+2）, Global=**2000**（顶格不变）
+- **脱敏复核**: featured/cn/global 的 contact/applyUrl 明文全部 0；精选4文件 md5 与基线完全一致未改动
+- **SEO**: 8 聚合页（jobs/index 3690 岗）+ 2768 独立详情页，6 页面注入 SEO meta
+- **Git**: a847916（数据，716 files changed）+ f06eec1（scrape.log 尾巴 377 行），HEAD=origin/master
+- **money.xlsx**: ~422KB，插入 0 V2EX + 1 who-is-hiring（去重后），未提交
+- **页面校验**: index.html 14199 字节（未发生清空事故）；工作区数据文件全部干净
+- **备注**: commit 基线从 eb663fa 跳到 820d0a9 起因于期间 ai-news 并发推送，属正常
+
+## 上一次执行: 2026-12-14 08:36
 
 **结果**: ✅ 成功（耗时 2m42s，Git 已推送，HEAD=eb663fa 与 origin 一致）
 - **代理**: 7892 已有监听（PID 5984），v2ex 出口验证 200（V2EX 抓取代码已移除，不影响其余源）
