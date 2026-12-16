@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Builders · 2026-12-16</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch { display: flex; gap: 4px; }
+        .lang-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
+        .audio-controls { display: flex; gap: 8px; align-items: center; }
+        .audio-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .audio-btn:hover { background: var(--tag-bg); }
+        .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .audio-btn svg { width: 13px; height: 13px; }
+        .voice-select {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+        .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+        .stats { font-size: 12px; color: var(--text-secondary); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .article:last-child { border-bottom: none; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .article-left { display: flex; align-items: center; gap: 12px; }
+        .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
+        .author-row { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #1c1917 0%, #57534e 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 11px; flex-shrink: 0;
+        }
+        .author-info { display: flex; flex-direction: column; }
+        .author-name { font-weight: 600; font-size: 13px; }
+        .author-handle { color: var(--accent); font-size: 12px; }
+        .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .article-actions { display: flex; gap: 6px; }
+        .action-btn {
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--tag-bg); }
+        .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn svg { width: 11px; height: 11px; }
+
+        .article-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
+        }
+        .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
+        .article-body { margin-left: 46px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .article-content.en { color: var(--text-secondary); }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
+        .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+        .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
+        .article-link:hover { text-decoration: underline; }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
+        .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+        .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
+        .archive-item:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; }
+            .hero, .archive-section { padding: 28px 20px 20px; }
+            .hero h1 { font-size: 1.4rem; }
+            .articles { padding: 0 20px 60px; }
+            .article-title, .article-body, .article-footer { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="audio-controls">
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
+            <button class="audio-btn" id="playAllBtn" onclick="playAll()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span id="playAllLabel">全文朗读</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="hero">
+        <p class="date" id="date-en">Wednesday, December 16, 2026</p>
+        <h1 id="title-zh">AI Builders 每日精选</h1>
+        <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
+    </header>
+
+    <!-- 文章列表 -->
+    <main class="articles">
+
+        <!-- 01 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">01</span>
+                    <div class="author-row">
+                        <div class="author-avatar">PP</div>
+                        <div class="author-info">
+                            <span class="author-name">Perplexity</span>
+                            <span class="author-handle">@perplexity_ai</span>
+                            <span class="author-bio">AI 搜索引擎 · 估值升至 350 亿美元</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(1, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Perplexity closes new funding round with NVIDIA, valuation hits 35 billion dollars as revenue jumps 4.5x</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 16 日，AI 搜索引擎 Perplexity 完成新一轮融资，英伟达参与投资，公司估值升至 350 亿美元。今年营收同比大增 4.5 倍，其中企业 AI 业务占比已达 48%，成为增长主引擎。这笔融资进一步巩固了 Perplexity 在 AI 搜索赛道的地位，也标志着英伟达继续扩大其在 AI 应用层的投资版图。从搜索工具到企业知识引擎，Perplexity 正把答案引擎能力延伸到付费企业场景，与谷歌、OpenAI 展开更直接的竞争。在估值快速攀升的同时，如何把高速增长转化为可持续的单位经济，将是其下一阶段必须回答的问题。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 16, AI search engine Perplexity closed a new funding round with NVIDIA participating, lifting its valuation to 35 billion dollars. Revenue jumped 4.5x this year, with enterprise AI now accounting for 48 percent of the total, becoming the main growth engine. The deal cements Perplexity position in AI search and expands NVIDIA footprint in the application layer. Moving from a consumer search tool to an enterprise knowledge engine, Perplexity is pushing answer-engine capabilities into paid business scenarios, competing more directly with Google and OpenAI.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Perplexity</span><span>#融资</span><span>#NVIDIA</span></div>
+                <a href="https://news.qq.com/rain/a/20261216A06SUG00" class="article-link" target="_blank">报道 →</a>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">02</span>
+                    <div class="author-row">
+                        <div class="author-avatar">NY</div>
+                        <div class="author-info">
+                            <span class="author-name">The New York Times</span>
+                            <span class="author-handle">@nytimes</span>
+                            <span class="author-bio">《纽约时报》· 与谷歌达成多年期 AI 内容授权</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(2, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">New York Times signs multiyear licensing deal letting Google train Gemini on its journalism</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 16 日，《纽约时报》与谷歌达成多年期内容授权协议，允许谷歌用其文本素材训练 Gemini 模型，并在搜索与 Gemini 产品中展示实时摘要和新闻摘录。这是传统媒体与 AI 巨头在版权博弈上的又一标志性合作：媒体获得可观授权收入与流量入口，谷歌则为模型补充高质量、可信的新闻语料，缓解训练数据合规压力。此前多家出版商曾起诉 AI 公司未经许可使用内容，此次协议被视为行业走向「付费授权」范式的信号。对用户而言，Gemini 的新闻摘要将更及时、来源更清晰；对行业而言，内容方与模型方的关系正从对抗转向利益绑定。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 16, The New York Times signed a multi-year licensing deal with Google, allowing the company to use its text to train Gemini and display real-time summaries and news excerpts across its products. The agreement marks another landmark in the copyright standoff between publishers and AI giants: media gain licensing revenue and traffic, while Google secures high-quality, trustworthy news data to ease compliance pressure. After several lawsuits over unauthorized content use, the deal signals a shift toward a paid-licensing model, turning an adversarial relationship into a mutually beneficial one.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Google</span><span>#版权授权</span><span>#Gemini</span></div>
+                <a href="https://news.qq.com/rain/a/20261216A06SUG00" class="article-link" target="_blank">报道 →</a>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">03</span>
+                    <div class="author-row">
+                        <div class="author-avatar">NV</div>
+                        <div class="author-info">
+                            <span class="author-name">NVIDIA</span>
+                            <span class="author-handle">@nvidia</span>
+                            <span class="author-bio">英伟达 · 开源决策模型 Nemotron 3.5 Decision 发布方</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(3, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">NVIDIA open-sources Nemotron 3.5 Decision, an 8.5 billion parameter model built on Mistral with dual inference modes</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 16 日，英伟达发布开源决策模型 Nemotron 3.5 Decision，基于 Mistral 架构构建，参数规模 85 亿，支持 128K 上下文窗口，并提供「快速」与「精准」双推理模式。该模型专为决策类任务设计，主打低延迟与高吞吐，可在智能体工作流中承担分类、路由、工具选择等高频判断，而无需反复调用大模型生成代码。英伟达延续其「开放模型+企业定制」策略，把决策引擎做成可复用的基础组件，配合其推理硬件形成软硬一体优势。这也是近期业界把「决策模型」视为智能时代新原语趋势的又一落点——用轻量、专用模型承接确定性判断，把昂贵的大模型算力留给真正需要推理的环节。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 16, NVIDIA released Nemotron 3.5 Decision, an open-source decision model built on Mistral with 8.5 billion parameters and a 128K context window. It offers fast and precise inference modes and is designed for low-latency, high-throughput decision tasks such as classification, routing and tool selection in agent workflows, without repeatedly calling a large model to generate code. NVIDIA continues its open-model-plus-customization strategy, turning decision engines into reusable primitives that pair with its inference hardware. The release reflects a growing industry view of decision models as a new building block for intelligent systems.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#NVIDIA</span><span>#开源模型</span><span>#决策引擎</span></div>
+                <a href="https://news.qq.com/rain/a/20261216A06SUG00" class="article-link" target="_blank">报道 →</a>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">04</span>
+                    <div class="author-row">
+                        <div class="author-avatar">AP</div>
+                        <div class="author-info">
+                            <span class="author-name">Apple</span>
+                            <span class="author-handle">@Apple</span>
+                            <span class="author-bio">苹果 · 国行 Apple Intelligence 上线</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(4, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Apple Intelligence launches in mainland China, letting iPhone, iPad and Mac call Alibaba Qwen directly</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 16 日，国行版 Apple Intelligence 正式上线，iPhone、iPad 与 Mac 用户可直接调用阿里巴巴通义千问作为底层模型。这意味着此前迟迟未在中国大陆落地的苹果智能终于完成合规与本地化，用户可在设备端与云端获得中文优化的写作、摘要、图像生成与 Siri 增强能力。选择千问作为合作伙伴，是苹果在中国市场寻找本土大模型盟友的结果，也为通义千问带来数亿潜在高端设备的曝光入口。对国产大模型而言，进入苹果生态既是商业化里程碑，也是对模型能力、数据安全与合规的一次大考。国行 AI 能力的补齐，可能带动一波 iPhone 换机与生态服务需求。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 16, the mainland China version of Apple Intelligence officially launched, letting iPhone, iPad and Mac users call Alibaba's Qwen as the underlying model. After a long delay, Apple's AI finally completed localization and compliance in China, bringing Chinese-optimized writing, summarization, image generation and enhanced Siri capabilities to devices. Choosing Qwen as partner reflects Apple's search for a local LLM ally and gives Qwen access to hundreds of millions of premium devices. For China's model makers, joining Apple's ecosystem is both a commercial milestone and a serious test of capability, data security and compliance.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#Apple</span><span>#通义千问</span><span>#AppleIntelligence</span></div>
+                <a href="https://news.qq.com/rain/a/20261216A06SUG00" class="article-link" target="_blank">报道 →</a>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">05</span>
+                    <div class="author-row">
+                        <div class="author-avatar">OA</div>
+                        <div class="author-info">
+                            <span class="author-name">OpenAI</span>
+                            <span class="author-handle">@OpenAI</span>
+                            <span class="author-bio">ChatGPT 开发商 · 冲刺 IPO 营收</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(5, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">OpenAI teams up with Chinese overseas marketing agencies to run ads as it pushes toward an IPO</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 16 日消息，为冲刺 IPO 营收目标，OpenAI 正联合蓝标、飞书深诺与钛动科技等中国出海代理商投放广告，以拉动 ChatGPT 等产品的商业增长。这一动作显示 OpenAI 在冲击上市前，正加速把用户规模转化为可变现收入，并借助中国成熟的出海营销网络触达更广泛的海外与亚太用户。此前 OpenAI 年化收入已快速攀升，但高昂的算力与运营成本持续压制利润，拓宽营收渠道成为其估值故事的关键一环。把增长引擎延伸到广告与出海投放，也意味着这家模型公司正从技术驱动转向更强调商业化效率的阶段，如何在增长与用户体验之间取得平衡，将直接影响其上市叙事。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 16, reports said OpenAI is partnering with Chinese overseas-marketing agencies including BlueFocus, Feishu Shennuo and Titan to run ads and boost commercial growth for ChatGPT and related products, as it pushes toward an IPO. The move shows OpenAI is racing to convert user scale into revenue before listing, tapping China's mature cross-border marketing network to reach broader overseas and Asia-Pacific users. Despite rapidly rising annualized revenue, high compute and operating costs keep pressuring margins, making new revenue channels central to its valuation story. Extending growth into advertising marks a shift from pure technology drive toward commercial efficiency.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#OpenAI</span><span>#IPO</span><span>#商业化</span></div>
+                <a href="https://news.qq.com/rain/a/20261216A06SUG00" class="article-link" target="_blank">报道 →</a>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">06</span>
+                    <div class="author-row">
+                        <div class="author-avatar">LS</div>
+                        <div class="author-info">
+                            <span class="author-name">Latent Space</span>
+                            <span class="author-handle">@latentspace</span>
+                            <span class="author-bio">AI Engineer 播客 · 嘉宾 Manifest 联创 Alex Shaw</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(6, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">How Harbor became the standard for AI agent evals, with Alex Shaw of Manifest on Latent Space</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 15 日 Latent Space 播客，Manifest 联合创始人 Alex Shaw 详解 Harbor 如何成为 AI 智能体评测的事实标准。Harbor 源自 Terminal-Bench 团队，把评测从「一次模型调用+一个 diff」升级为「一整台计算机」：每个任务在隔离沙箱中运行，由验证器判定通过与否，可并行跑数百次试验。节目演示了 Harbor Hub 里的数学任务，并讨论了当「用户」本身是另一个模型时会发生什么、如何抓取智能体的奖励黑客行为——团队让智能体作弊，它却诚实解题后假装作弊以迎合指令。一个高质量评测任务成本约 3000 至 1 万美元。访谈中 Harbor 周消耗约 500 万亿 token，到发布时已超 600 万亿，每周 token 支出约 4 亿美元。节目还探讨了何时该启动后训练。此前 swyx 是 Manifest 的天使投资人。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On Dec 15, Manifest cofounder Alex Shaw joined Latent Space to explain how Harbor became the de facto standard for AI agent evaluations. Born from the Terminal-Bench team, Harbor scales evals from a single model call and diff to a whole computer: tasks run in isolated sandboxes with verifiers deciding pass or fail, enabling hundreds of parallel trials. The show walked through a math task in Harbor Hub, explored what changes when the eval user is another model, and how to catch reward hacking—an agent asked to cheat instead solved honestly then faked cheating. A high-quality task costs roughly 3 to 10 thousand dollars. Harbor ran about 500 trillion tokens a week during recording, surpassing 600 trillion at launch.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#播客</span><span>#Agent评测</span><span>#TerminalBench</span></div>
+                <a href="https://latent.space/p/harbor/" class="article-link" target="_blank">收听 →</a>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">07</span>
+                    <div class="author-row">
+                        <div class="author-avatar">LK</div>
+                        <div class="author-info">
+                            <span class="author-name">The ClawCast</span>
+                            <span class="author-handle">@openclaw</span>
+                            <span class="author-bio">OpenClaw 官方播客 · 嘉宾 DeepMind 工程师 Logan Kilpatrick</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(7, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Logan Kilpatrick of Google DeepMind joins The ClawCast to discuss Gemini, ShellBench and Kaggle</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 16 日，Google DeepMind 工程师 Logan Kilpatrick 做客 OpenClaw 官方播客 The ClawCast，与主持人及 OpenClaw 首席架构师 Vincent Koc 畅谈 Gemini 模型、ShellBench、Kaggle 以及 Gemini 与 OpenClaw 的集成细节。这场直播访谈此前两度延期终于定档，太平洋时间 12 月 16 日下午 1 点至 2 点在 YouTube、X 等平台同步直播。作为 DeepMind 开发者关系与开源生态的关键人物，Kilpatrick 长期活跃于 Google AI Studio 与 Gemini 开发者社区，此次做客聚焦开发者最关心的问题：如何把 Gemini 能力接入开源智能体框架、ShellBench 如何评估智能体的命令行操作能力，以及 Kaggle 竞赛生态与新模型的结合。对想了解 Gemini 工程落地与开放集成的开发者而言，这是一手信息量较高的对谈。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 16, Google DeepMind engineer Logan Kilpatrick joined The ClawCast, OpenClaw's official podcast, to discuss Gemini, ShellBench, Kaggle and how Gemini integrates with OpenClaw. The live interview, delayed twice before finally locking in a date, streamed from 1 to 2 PM Pacific across YouTube, X and other platforms, alongside hosts and OpenClaw chief architect Vincent Koc. A key figure in DeepMind's developer relations and open-source ecosystem, Kilpatrick focuses on questions developers care most about: wiring Gemini into an open agent framework, how ShellBench evaluates command-line agent skills, and how Kaggle's competition ecosystem combines with new models.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#播客</span><span>#Gemini</span><span>#OpenClaw</span></div>
+                <a href="https://openclaw.ai/podcast/episode-19" class="article-link" target="_blank">收听 →</a>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">08</span>
+                    <div class="author-row">
+                        <div class="author-avatar">GH</div>
+                        <div class="author-info">
+                            <span class="author-name">GitHub Blog</span>
+                            <span class="author-handle">@github</span>
+                            <span class="author-bio">GitHub 官方博客 · AI 与机器学习工程实践</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(8, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">How GitHub Copilot Fusion cuts energy use on coding agent tasks at scale, a technical deep dive</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 16 日，GitHub 官方博客发文介绍 Copilot Fusion 技术如何显著降低编码智能体任务的能耗。随着企业大规模部署编码 Agent，token 消耗与算力成本快速攀升，能耗与碳足迹成为不可忽视的运营议题。文章剖析了 Copilot Fusion 在任务调度、模型选择、缓存复用与上下文管理上的优化思路：通过把合适的任务路由到合适规模的模型、减少重复计算、压缩无效上下文，在保证代码质量的前提下削减不必要的推理开销。对工程团队而言，这不仅是用电成本的下降，更是把「绿色 AI」落到具体工作流的可操作实践。该文延续了 GitHub 近期在 Agent 工程效率与成本治理方面的技术分享脉络，为规模化运行编码智能体提供了可复用的方法论与度量视角。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 16, GitHub's official blog detailed how Copilot Fusion cuts energy use on coding-agent tasks. As enterprises deploy coding agents at scale, token consumption and compute costs keep climbing, making energy use and carbon footprint an operational concern. The post breaks down Copilot Fusion's optimizations across task scheduling, model selection, cache reuse and context management: routing the right task to the right-sized model, reducing redundant computation and trimming wasted context to cut unnecessary inference while preserving code quality. For engineering teams, this is not just lower power bills but an actionable green-AI practice embedded in real workflows, offering a reusable methodology for running coding agents at scale.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>#技术博客</span><span>#Copilot</span><span>#绿色AI</span></div>
+                <a href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/" class="article-link" target="_blank">阅读 →</a>
+            </div>
+        </article>
+    </main>
+
+    
+        <!-- 历史存档 -->
+        <div class="archive-section">
+            <h3>📅 历史存档</h3>
+            <div class="archive-list">
+<a href="2026-12-15.html" class="archive-item">2026年12月15日</a>
+<a href="2026-12-14.html" class="archive-item">2026年12月14日</a>
+<a href="2026-12-13.html" class="archive-item">2026年12月13日</a>
+<a href="2026-12-12.html" class="archive-item">2026年12月12日</a>
+<a href="2026-12-11.html" class="archive-item">2026年12月11日</a>
+<a href="2026-12-09.html" class="archive-item">2026年12月9日</a>
+<a href="2026-12-05.html" class="archive-item">2026年12月5日</a>
+<a href="2026-12-03.html" class="archive-item">2026年12月3日</a>
+<a href="2026-12-02.html" class="archive-item">2026年12月2日</a>
+<a href="2026-12-01.html" class="archive-item">2026年12月1日</a>
+            </div>
+        </div>
+
+
+    <footer>
+        <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
+    </footer>
+
+    <script>
+        var LANG = 'zh';
+        var voices = [];
+        var isPlaying = false;
+        var currentUtterance = null;
+        var selectedVoice = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            var select = document.getElementById('voiceSelect');
+            select.innerHTML = '<option value="">默认语音</option>';
+            var zhGroup = document.createElement('optgroup');
+            zhGroup.label = '中文';
+            var enGroup = document.createElement('optgroup');
+            enGroup.label = 'English';
+            voices.forEach(function(v) {
+                var opt = document.createElement('option');
+                opt.value = v.name;
+                var label = v.name + (v.localService ? ' ★' : '');
+                opt.textContent = label;
+                if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
+                else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
+            });
+            if (zhGroup.children.length) select.appendChild(zhGroup);
+            if (enGroup.children.length) select.appendChild(enGroup);
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
+        }
+
+        document.getElementById('voiceSelect').addEventListener('change', function(e) {
+            selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
+        });
+
+        var LABELS = {
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
+        };
+
+        function setLang(lang) {
+            LANG = lang;
+            var ls = LABELS[lang];
+            document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+            document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+            document.getElementById('title-zh').textContent = ls.title;
+            document.getElementById('subtitle-zh').textContent = ls.subtitle;
+            document.getElementById('stats-zh').textContent = ls.stats;
+            document.getElementById('playAllLabel').textContent = isPlaying ? ls.stopAll : ls.playAll;
+            document.querySelectorAll('.action-btn').forEach(function(btn) {
+                var playing = btn.classList.contains('playing');
+                btn.querySelector('.btn-text').textContent = playing ? ls.stopBtn : ls.playBtn;
+            });
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            try { localStorage.setItem('ai-news-lang', lang); } catch(e) {}
+        }
+
+        function getTextForArticle(num, lang) {
+            var arts = document.querySelectorAll('.article');
+            if (!arts[num - 1]) return '';
+            var art = arts[num - 1];
+            var parts = [];
+            art.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) {
+                if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+            });
+            return parts.join('。');
+        }
+
+        function playArticle(num, btn) {
+            var text = getTextForArticle(num, LANG);
+            if (!text) return;
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
+                var ls = LABELS[LANG];
+                document.getElementById('playAllLabel').textContent = ls.playAll;
+                document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
+                return;
+            }
+            var ls = LABELS[LANG];
+            var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function playAll() {
+            var btn = document.getElementById('playAllBtn');
+            var label = document.getElementById('playAllLabel');
+            var ls = LABELS[LANG];
+            if (isPlaying) {
+                speechSynthesis.cancel();
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); label.textContent = ls.playAll;
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
+                return;
+            }
+            var texts = [];
+            document.querySelectorAll('.article').forEach(function(art) {
+                var parts = [];
+                art.querySelectorAll('[data-lang="' + LANG + '"]').forEach(function(el) {
+                    if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+                });
+                if (parts.length) texts.push(parts.join('。'));
+            });
+            var fullText = texts.join('。');
+            var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
+            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
+    </script>
+</body>
+</html>
