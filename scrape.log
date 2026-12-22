@@ -11083,3 +11083,114 @@ Himalayas: 100 jobs
   ✅ submit.html
 
 完成：6 个页面已注入 SEO meta（幂等）
+[master b466c53] 自动更新: 2026-12-21 CN=1635 Global=2000
+ 540 files changed, 11568 insertions(+), 9757 deletions(-)
+ create mode 100644 jobs/job/cn-ycgz-07fa83a4b1.html
+ create mode 100644 jobs/job/cn-ycgz-0e5b906964.html
+ create mode 100644 jobs/job/cn-ycgz-1d4d6127ab.html
+ create mode 100644 jobs/job/cn-ycgz-2281399309.html
+ create mode 100644 jobs/job/cn-ycgz-26834321d9.html
+ create mode 100644 jobs/job/cn-ycgz-5c8f011cc5.html
+ create mode 100644 jobs/job/cn-ycgz-858c4fcf9f.html
+ rename jobs/job/{global-himalayas-b74850e02b.html => cn-ycgz-aa98a6c48f.html} (55%)
+ create mode 100644 jobs/job/cn-ycgz-c755885e72.html
+ create mode 100644 jobs/job/cn-ycgz-c855ebddbe.html
+ create mode 100644 jobs/job/cn-ycgz-d8786986c1.html
+ create mode 100644 jobs/job/cn-ycgz-df24eb6c30.html
+ create mode 100644 jobs/job/cn-ycgz-e405fb5172.html
+ create mode 100644 jobs/job/cn-ycgz-f8fba047f5.html
+ create mode 100644 jobs/job/cn-ycgz-fea944f5bb.html
+ rename jobs/job/{global-himalayas-439dd17152.html => global-himalayas-36c736452e.html} (67%)
+ rename jobs/job/{global-himalayas-52c858fdc2.html => global-himalayas-3c3d6dc5be.html} (89%)
+ create mode 100644 jobs/job/global-himalayas-3f3bb0b0e8.html
+ rename jobs/job/{global-himalayas-a50f9f21de.html => global-himalayas-7724886e68.html} (57%)
+ create mode 100644 jobs/job/global-himalayas-839002d676.html
+ rename jobs/job/{global-himalayas-908bff697f.html => global-himalayas-9c32b98f2c.html} (59%)
+ create mode 100644 jobs/job/global-himalayas-a630422688.html
+ create mode 100644 jobs/job/global-himalayas-c85e2f9940.html
+ rename jobs/job/{global-himalayas-2ffb20b403.html => global-himalayas-e2141b055f.html} (57%)
+ create mode 100644 jobs/job/global-himalayas-efca620a9b.html
+ rename jobs/job/{global-himalayas-3758bbaf82.html => global-remoteok-remote-advanced-support-lead-cloudbeds-1139244.html} (58%)
+ rename jobs/job/{global-himalayas-dfcbaad21e.html => global-remoteok-remote-pre-sales-legal-engineer-gllf-thomson-reuters-1139284.html} (65%)
+ rename jobs/job/{global-himalayas-befc5d0a0c.html => global-remoteok-remote-senior-engineering-manager-nectar-1139217.html} (58%)
+ rename jobs/job/{global-himalayas-f61cd14d47.html => global-remoteok-remote-senior-recruiter-directive-1139270.html} (60%)
+ rewrite jobs/job/ids.js (96%)
+To github.com:Consuelaz/RemoteWork.git
+   ff2925d..b466c53  master -> master
+✅ Git 推送完成
+========================================
+开始抓取: 2026-12-23
+正在抓取 Remote OK...
+Remote OK 下载完成
+正在抓取 Remotive...
+Remotive 下载完成
+正在抓取远程岛...
+远程岛 下载完成
+正在抓取 who-is-hiring (Rebase)...
+who-is-hiring 下载完成
+正在预下载Remote OK岗位详情...
+正在抓取智联招聘...
+智联招聘 下载完成
+正在抓取 远程工作网...
+远程工作网 下载完成:       40/40 页有效
+正在抓取 Working Nomads...
+Working Nomads 下载完成
+正在抓取 Himalayas...
+Himalayas 下载完成
+Remote OK: 100 jobs
+Remotive: 13 jobs
+远程岛: 150 jobs
+who-is-hiring: 440 jobs (含联系方式的 440 条)
+智联招聘: 26 jobs (严格过滤后)
+远程工作网: 800 jobs (有效页 40, 去重后 800 条)
+Working Nomads: 39 jobs
+Himalayas: 100 jobs
+现有数据: CN=1635, Global=2000
+时效过滤(>89天): 丢弃 CN=370, Global=0
+合并去重后: CN=1630, Global=2000
+✅ 数据更新完成!
+✅ money.xlsx 已更新，插入 0 条V2EX数据 + 2 条who-is-hiring数据
+数据更新完成: 2026-12-23
+========================================
+✅ 权益数据已就绪（48 条），可以安全剥离
+✂️ jobs-featured.js: applyUrl 0, apply_url 46, contact 49, contact_type 28, recruitMethod 0 条
+   已写入，原文件备份为 jobs-featured.js.bak
+✂️ companies-research.js: applyUrl 8, apply_url 0, contact 0, contact_type 8, recruitMethod 8 条
+   已写入，原文件备份为 companies-research.js.bak
+✂️ jobs-cn.js: applyUrl 1624, apply_url 0, contact 6, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-cn.js.bak
+✂️ jobs-global.js: applyUrl 915, apply_url 0, contact 0, contact_type 0, recruitMethod 0 条
+   已写入，原文件备份为 jobs-global.js.bak
+  ✅ jobs/ai.html (320 岗)
+  ✅ jobs/engineering.html (1825 岗)
+  ✅ jobs/product.html (105 岗)
+  ✅ jobs/design.html (117 岗)
+  ✅ jobs/data.html (118 岗)
+  ✅ jobs/marketing.html (1175 岗)
+  ✅ jobs/blockchain.html (21 岗)
+  ✅ jobs/index.html (3687 岗)
+/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:222
+            throw new Error(detail);
+                  ^
+
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":2738,"threshold":50,"scope":"turn","targets":["/Users/qisoong/WorkBuddy/20260317141747/jobs/job"],"targetCount":1}
+    at checkBulkDeleteGuard (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:222:19)
+    at tryTrash (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:546:5)
+    at tryRm (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:722:5)
+    at Object.wrappedRmSync [as rmSync] (/Applications/WorkBuddy 3.app/Contents/Resources/app.asar.unpacked/cli/vendor/shim/genie-safe-delete.cjs:728:15)
+    at main (file:///Users/qisoong/WorkBuddy/20260317141747/scripts/gen-seo.mjs:505:36)
+    at file:///Users/qisoong/WorkBuddy/20260317141747/scripts/gen-seo.mjs:656:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.2
+⚠️ gen-seo 执行失败
+  ✅ index.html
+  ✅ companies.html
+  ✅ aggregate.html
+  ✅ community.html
+  ✅ member.html
+  ✅ submit.html
+
+完成：6 个页面已注入 SEO meta（幂等）
