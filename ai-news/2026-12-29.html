@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Builders · 2026-12-29</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch { display: flex; gap: 4px; }
+        .lang-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
+        .audio-controls { display: flex; gap: 8px; align-items: center; }
+        .audio-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .audio-btn:hover { background: var(--tag-bg); }
+        .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .audio-btn svg { width: 13px; height: 13px; }
+        .voice-select {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+        .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+        .stats { font-size: 12px; color: var(--text-secondary); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .article:last-child { border-bottom: none; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .article-left { display: flex; align-items: center; gap: 12px; }
+        .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
+        .author-row { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #1c1917 0%, #57534e 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 11px; flex-shrink: 0;
+        }
+        .author-info { display: flex; flex-direction: column; }
+        .author-name { font-weight: 600; font-size: 13px; }
+        .author-handle { color: var(--accent); font-size: 12px; }
+        .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .article-actions { display: flex; gap: 6px; }
+        .action-btn {
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--tag-bg); }
+        .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn svg { width: 11px; height: 11px; }
+
+        .article-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
+        }
+        .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
+        .article-body { margin-left: 46px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .article-content.en { color: var(--text-secondary); }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
+        .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+        .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
+        .article-link:hover { text-decoration: underline; }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
+        .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+        .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
+        .archive-item:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; }
+            .hero, .archive-section { padding: 28px 20px 20px; }
+            .hero h1 { font-size: 1.4rem; }
+            .articles { padding: 0 20px 60px; }
+            .article-title, .article-body, .article-footer { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="audio-controls">
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
+            <button class="audio-btn" id="playAllBtn" onclick="playAll()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span id="playAllLabel">全文朗读</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="hero">
+        <p class="date" id="date-en">Tuesday, December 29, 2026</p>
+        <h1 id="title-zh">AI Builders 每日精选</h1>
+        <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
+    </header>
+
+    <!-- 文章列表 -->
+    <main class="articles">
+
+        <!-- 01 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">01</span>
+                    <div class="author-row">
+                        <div class="author-avatar">CN</div>
+                        <div class="author-info">
+                            <span class="author-name">中国全国人大</span>
+                            <span class="author-handle">@npc_gov</span>
+                            <span class="author-bio">第十四届全国人大常委会第 26 次会议</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(1, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">China's Draft AI Law Gets First Reading with 81 Articles and Lifecycle Liability</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12月28日，中国首部综合性《人工智能法》草案提请十四届全国人大常委会第26次会议初次审议，会期至12月31日。草案共六章81条，定位为AI领域基础性、综合性立法，覆盖发展促进、治理规范与国际合作：一方面设立国家AI统筹协调机制、完善创新体系并扶持研发与产业应用；另一方面建立覆盖AI全生命周期的安全风险防控体系，实行分层分类监管，并对「关键AI」设定专门义务。法律责任章节明确对未履行安全义务、引发安全风险或严重后果、以及危害AI系统自身安全的行为追责，但官方摘要尚未公布具体罚款金额，「关键AI」范围也未界定。草案同时主张推动公平合理的全球AI规则体系。目前仍处审议阶段、尚未生效，后续审议将决定合规细则落地方式。</p>
+                <p class="article-content en" data-lang="en" style="display:none">China's draft Artificial Intelligence Law received its first reading before the Standing Committee of the 14th National People's Congress on December 28, in a session running through December 31. The 81-article, six-chapter bill is billed as foundational, comprehensive legislation pairing support for AI development with a national coordination mechanism and a safety-risk system spanning the full AI lifecycle. It adopts tiered, category-based governance and imposes special obligations on a so-called 'key AI' category whose scope remains undefined. Legal-liability provisions cover failures to meet safety duties and conduct endangering AI systems themselves, though no penalty amounts have been published. The bill also calls for a fair global AI rules framework and is still under review.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>立法审议</span><span>全生命周期监管</span></div>
+                <a href="https://www.unite.ai/chinas-draft-ai-law-proposes-lifecycle-oversight-and-safety-liability/" class="article-link" target="_blank">Unite.AI 报道 →</a>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">02</span>
+                    <div class="author-row">
+                        <div class="author-avatar">TH</div>
+                        <div class="author-info">
+                            <span class="author-name">Tom's Hardware</span>
+                            <span class="author-handle">@TomHardware</span>
+                            <span class="author-bio">硬件与安全技术媒体，援引 LiteLoaderCC 逆向报告</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(2, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic Disables Hidden Claude Desktop Device Check After 'Spyware' Outcry</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12月29日，Anthropic 在社交平台舆论压力下关闭了 Claude Desktop 中一项未公开的设备检测工具「Umber Finch」。安全研究者 LiteLoaderCC 在 Windows 离线测试中复现：该组件发起 153 次系统查询、生成含 136 个字段的报告，可记录硬件标识、网络信息、开放端口与会话活动，甚至统计键鼠操作次数，因此被质疑为「间谍软件」。Anthropic 技术成员 Addy Osmani 在 X 上澄清，Umber Finch 不读取聊天内容，仅用于识别灰产转售与账号农场，属于「部分 Claude Desktop 账号上的测试」，并称若纳入反滥用体系将披露更多信息。研究者表示在 macOS 版 Claude Desktop 与 Claude Code CLI 中也发现类似遥测。此前 Anthropic 曾用隐藏代码检测用户是否位于中国，以打击凭证盗用与模型蒸馏，此次风波再度引发对闭源客户端隐私边界的争论。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Anthropic disabled a previously undisclosed device-inspection tool in Claude Desktop on December 29 after social-media backlash. Researcher LiteLoaderCC's offline Windows test found the component, codenamed Umber Finch, ran 153 system queries and produced a 136-field report that could log hardware identifiers, network details, open ports, and even tallies of keyboard and mouse activity, prompting 'spyware' accusations. Anthropic staff member Addy Osmani clarified on X that it did not read chats and was a test on some accounts aimed at catching account farms and grey-market resellers. Similar telemetry was reportedly spotted in the macOS app and Claude Code CLI. It follows earlier hidden China-detection code, reigniting debate over closed-source client privacy.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>隐私争议</span><span>反滥用遥测</span></div>
+                <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse" class="article-link" target="_blank">Tom's Hardware 原文 →</a>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">03</span>
+                    <div class="author-row">
+                        <div class="author-avatar">FT</div>
+                        <div class="author-info">
+                            <span class="author-name">Financial Times</span>
+                            <span class="author-handle">@FinancialTimes</span>
+                            <span class="author-bio">英国金融时报，援引知情人士报道</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(3, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">OpenAI Plans to Sell Custom Chips as Investors Push Revenue Ahead of $1T IPO</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">金融时报12月29日报道，OpenAI 正计划对外出售其自研定制芯片，以在投资者压力下进行收入多元化、为潜在万亿美元级 IPO 铺路。此前 OpenAI 已与博通等伙伴推进自研 AI 加速器，主要用于降低自身推理算力成本、减少对英伟达的依赖；如今将芯片本身商品化，意味着其从模型与订阅服务商进一步向硬件供应链延伸，开辟新的营收曲线。报道称，随着上市预期升温，投资方要求公司在 IPO 前展示更清晰、可持续的收入结构，而芯片 sales 被视为高毛利增量。若落地，OpenAI 将与英伟达、AMD 及谷歌 TPU 等形成更直接的竞争，也可能重塑其与云厂商和芯片代工伙伴的合作关系。目前交易规模、客户与时间表尚未公开，具体商业条款仍待确认。</p>
+                <p class="article-content en" data-lang="en" style="display:none">The Financial Times reported on December 29 that OpenAI plans to sell its custom-designed AI chips as investors press for more revenue ahead of a potential $1 trillion IPO. OpenAI has been developing in-house accelerators with partners such as Broadcom, initially to cut its own inference costs and reduce reliance on NVIDIA. Commercializing the silicon would extend the company beyond models and subscriptions into hardware, opening a fresh, potentially high-margin revenue stream. As listing expectations build, investors are pushing for a clearer, more sustainable revenue mix, and chip sales are seen as a way to bolster it. If realized, the move would put OpenAI in more direct competition with NVIDIA, AMD, and Google's TPUs. Deal size, customers, and timing have not been disclosed.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>自研芯片</span><span>IPO 前增收</span></div>
+                <a href="https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a" class="article-link" target="_blank">Financial Times 原文 →</a>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">04</span>
+                    <div class="author-row">
+                        <div class="author-avatar">AW</div>
+                        <div class="author-info">
+                            <span class="author-name">AWS</span>
+                            <span class="author-handle">@awscloud</span>
+                            <span class="author-bio">亚马逊云科技官方发布</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(4, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">AWS Previews Bedrock Managed Agents for OpenAI Running the Codex Agent Harness</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12月29日，AWS 上线 Amazon Bedrock Managed Agents for OpenAI（BMA）预览版，由 AWS 与 OpenAI 联合开发，直接在 Bedrock 上以托管能力运行 OpenAI 的 Codex 智能体框架，并针对 OpenAI 模型的推理、上下文管理与工具调用做了优化。开发者只需定义指令、工具与模型，BMA 负责驱动 agent loop、模型调用、会话状态与上下文压缩，支持有状态多步任务、向子智能体委派独立工作，以及中途接收新指令而不重启。安全方面以 SigV4 与 IAM 替代外部 API 密钥，每个会话使用独立 IAM 角色；推理在 Bedrock 内完成，工具可运行于自有执行环境，并支持挂载 S3 技能与 MCP 服务器，与 Bedrock AgentCore 深度集成。此举意味着 OpenAI 的智能体能力正式进入 AWS 托管体系，企业可在既有身份与权限框架下构建长时运行 Agent。</p>
+                <p class="article-content en" data-lang="en" style="display:none">AWS launched a preview of Amazon Bedrock Managed Agents for OpenAI (BMA) on December 29, jointly developed with OpenAI. BMA runs OpenAI's Codex agent harness as a managed capability on Bedrock, tailored to how OpenAI models reason, manage context, and call tools. Developers define instructions, tools, and a model, while BMA handles the agent loop, model calls, sessions, and context compaction, supporting stateful multi-step work, subagent delegation, and mid-turn redirection. It uses SigV4 and IAM instead of external API keys, with each session under its own IAM role. Inference runs on Bedrock while tools execute in the customer's environment, with S3-mounted skills and MCP servers. BMA integrates with Bedrock AgentCore for enterprise-scale agents.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>官方发布</span><span>Agent 托管</span></div>
+                <a href="https://aws.amazon.com/bedrock/managed-agents-openai/" class="article-link" target="_blank">AWS 官方页面 →</a>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">05</span>
+                    <div class="author-row">
+                        <div class="author-avatar">PS</div>
+                        <div class="author-info">
+                            <span class="author-name">Pluto Security</span>
+                            <span class="author-handle">@pluto_security</span>
+                            <span class="author-bio">应用安全研究团队</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(5, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">CVSS 10 RCE in ByteDance UI-TARS MCP Servers Exploited While npm Still Ships It</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">安全团队 Pluto Security 披露，字节跳动 UI-TARS-desktop 附带的 MCP HTTP 服务存在正在被利用的 CVSS 10.0 未认证远程命令执行漏洞（CVE-2026-81735）。根因是 mcp-http-server 默认监听所有网络接口（'::'）且无鉴权，@agent-infra/mcp-server-commands 直接暴露 run_command / run_script，攻击者无需登录或 MCP 握手，只需向 /mcp 发一条 JSON-RPC tools/call 即可执行 shell 命令。VulnCheck 已将其纳入 KEV，依据为蜜罐观测。修复仅合入 GitHub PR #1918，从未发布到 npm：截至12月28日 @latest 仍安装脆弱版本，而字节已于11月9日归档仓库，8月底至12月底相关包累计下载逾10万次。另有 CVSS 9.6 的 DNS rebinding 漏洞（GHSA-h392-jwjc-v348）未修复。建议改用 stdio、显式绑定 127.0.0.1、校验 Host/Origin 并轮换可能泄露的凭证。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Pluto Security disclosed an actively exploited CVSS 10.0 unauthenticated RCE (CVE-2026-81735) in the MCP HTTP servers bundled with ByteDance's UI-TARS-desktop. The root cause is mcp-http-server defaulting to bind all interfaces ('::') with no authentication, while @agent-infra/mcp-server-commands exposes run_command/run_script, letting anyone reach /mcp with a single JSON-RPC tools/call to execute shell commands. VulnCheck added it to KEV based on canary observations. A fix exists only in GitHub PR #1918 and was never published to npm; as of December 28, @latest still installs vulnerable versions, though ByteDance archived the repo on November 9 and downloads exceeded 100,000. A separate CVSS 9.6 DNS-rebinding flaw also remains unpatched.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>CVSS 10</span><span>MCP 安全</span></div>
+                <a href="https://pluto.security/blog/cvss-10-in-bytedance" class="article-link" target="_blank">Pluto Security 原文 →</a>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">06</span>
+                    <div class="author-row">
+                        <div class="author-avatar">NP</div>
+                        <div class="author-info">
+                            <span class="author-name">No Priors</span>
+                            <span class="author-handle">@nopriors</span>
+                            <span class="author-bio">Sarah Guo &amp; Elad Gil 主持的硅谷 AI 访谈播客</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(6, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">A Conversation with Jensen Huang: Rebuilding Trust Through Action</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12月22日，No Priors 发布黄仁勋专访（39分钟），由 Sarah Guo 与 Gavin Baker 对谈，围绕他重返英伟达后的战略、AI 竞赛、国家安全、开源路线与接班人规划展开。黄仁勋回顾了英伟达在 AI 算力浪潮中的定位，强调信任需靠持续交付与行动而非口号重建；谈及开源时，他阐述了英伟达在开放生态与商业利益之间的取舍，以及 CUDA 与全栈平台如何构成难以替代的护城河。在国家安全与出口管制议题上，他讨论了芯片供应链的全球分工与合规边界。关于接班人，他表示核心职责是为董事会创造条件、遴选能带领公司未来10到20年的继任者，并建立可持续迭代的接班机制，而非一次性指定人选。这期访谈正值英伟达市值与自研芯片竞争压力同步攀升之际，为理解其长期战略与治理思路提供了罕见的一手窗口。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Released December 22 on No Priors, this 39-minute conversation features NVIDIA CEO Jensen Huang with Sarah Guo and Gavin Baker, covering his return to NVIDIA, the AI race, national security, open-source strategy, and succession planning. Huang argues that trust is rebuilt through sustained delivery rather than rhetoric, and explains NVIDIA's balancing of open ecosystems with commercial interests alongside the CUDA and full-stack moat. On export controls and national security, he addresses global supply-chain division of labor and compliance boundaries. On succession, he says his role is to enable the board to select a leader capable of guiding NVIDIA for the next 10 to 20 years and to build a repeatable succession mechanism, rather than name a single heir. It offers a rare first-hand window into NVIDIA's long-term strategy amid rising valuation and custom-silicon competition.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>播客 · 39 分钟</span><span>黄仁勋</span></div>
+                <a href="https://www.youtube.com/watch?v=RW2ExRs1U3o" class="article-link" target="_blank">No Priors 单集 →</a>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">07</span>
+                    <div class="author-row">
+                        <div class="author-avatar">LF</div>
+                        <div class="author-info">
+                            <span class="author-name">Lex Fridman</span>
+                            <span class="author-handle">@lexfridman</span>
+                            <span class="author-bio">MIT 研究员，深度访谈播客主持人</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(7, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Lex Fridman #506: Daniel Kokotajlo on Superintelligent AI and the Future of Civilization</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Lex Fridman 第506期邀请 AI 研究者、AI Futures Project 执行主任、《AI 2027》主笔 Daniel Kokotajlo，展开长达三小时的深度对话，聚焦超级智能如何重塑人类文明。Kokotajlo 以《AI 2027》《AI 2040》两份情景推演为骨架，剖析 AI 集群式网络攻击、未来「噩梦情景」、他离开 OpenAI 的经过，以及 AI 取代岗位、甚至建立永久性威权体制的风险路径；两人还就中美 AI 竞赛、2028 年前的「不归点」、AI 兵棋推演、意义危机、意识本质与大过滤器等议题交锋。这期访谈与12月28日辛顿「2027 或迎切尔诺贝利级灾难」的悲观预测、以及 OpenAI 宣称证明 BSD 猜想等事件形成强烈呼应，为年末 AI 安全与治理辩论提供了最系统、最具争议性的参照框架，在 YouTube 已积累约140万次观看。</p>
+                <p class="article-content en" data-lang="en" style="display:none">In episode #506, Lex Fridman sits down for a three-hour conversation with AI researcher Daniel Kokotajlo, executive director of the AI Futures Project and lead author of AI 2027. Drawing on the AI 2027 and AI 2040 scenarios, they examine AI swarm cyberattacks, a 'nightmare scenario,' Kokotajlo's departure from OpenAI, job displacement, and the risk of a permanent dictatorship, as well as the US-China AI race, a potential point of no return by 2028, AI war games, a crisis of meaning, consciousness, and the great filter. The episode resonates strongly with Geoffrey Hinton's December 28 warning of a possible 'Chernobyl-level' AI disaster in 2027, offering one of the year's most systematic and contentious frameworks for the AI safety debate, with roughly 1.4 million views on YouTube.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>播客 · 3 小时</span><span>AI 2027</span></div>
+                <a href="https://www.lexfridman.com/daniel-kokotajlo" class="article-link" target="_blank">Lex Fridman 单集 →</a>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">08</span>
+                    <div class="author-row">
+                        <div class="author-avatar">RA</div>
+                        <div class="author-info">
+                            <span class="author-name">Reflection AI</span>
+                            <span class="author-handle">@reflect_ai</span>
+                            <span class="author-bio">开源前沿模型团队技术博客</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(8, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Serving a 501B MoE on Four B300s: Beam 1.0 Inference Efficiency Deep Dive</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">Reflection AI 发布技术长文，系统拆解其 501B-A23B 稀疏 MoE 模型 Beam 1.0 的推理效率工程。该模型 49 个 MoE 层、每层 256 experts、top-8 路由，支持 100 万 token 上下文，BF16 权重达 934 GiB、需 8×B300；通过 FP8 动态量化（checkpoint 减半、22 项基准中位分保持 BF16 的 99.93%）与 NVFP4（仅量化 routed experts、体积降 71%、中位分 98.98%），可将完整 1M 上下文压进 4×B300。配合融合 kernel、专用路由、SGLang Unified Memory 统一 KV 池（75K 请求容量提升 4.7 倍）、DEP+MegaMoE 以及自研 DFlash2 1.93B 块扩散投机解码（平均接受长度 4.38–4.64，decode-only 提速 1.96–3.03 倍），最终在保持约 99% 质量的同时实现 2–3 倍每用户解码加速，并在 vLLM、SGLang、TensorRT-LLM 多框架落地。对关注大模型推理成本与部署的团队极具参考价值。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Reflection AI published a deep technical breakdown of inference efficiency for Beam 1.0, a 501B-A23B sparse MoE with 49 MoE layers, 256 experts per layer, top-8 routing, and 1M-token context. BF16 weights span 934 GiB and require 8× NVIDIA B300, but FP8 dynamic quantization halves the checkpoint while retaining 99.93% of median benchmark score, and NVFP4 quantizes routed experts to cut size by 71% at 98.98% quality, fitting 1M context on 4×B300. Combined with fused kernels, specialized routing, SGLang Unified Memory (4.7× request capacity on 75K tokens), DEP + MegaMoE, and the open-source DFlash2 1.93B block-diffusion speculative decoder (average acceptance 4.38–4.64, 1.96–3.03× decode-only speedup), the stack delivers roughly 2–3× faster per-user decoding at ~99% quality across vLLM, SGLang, and TensorRT-LLM.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>技术深潜</span><span>推理优化</span></div>
+                <a href="https://reflection.ai/blog/beam-inference-efficiency" class="article-link" target="_blank">Reflection AI 博客 →</a>
+            </div>
+        </article>
+    </main>
+
+    
+        <!-- 历史存档 -->
+        <div class="archive-section">
+            <h3>📅 历史存档</h3>
+            <div class="archive-list">
+<a href="2026-12-28.html" class="archive-item">2026年12月28日</a>
+<a href="2026-12-27.html" class="archive-item">2026年12月27日</a>
+<a href="2026-12-26.html" class="archive-item">2026年12月26日</a>
+<a href="2026-12-25.html" class="archive-item">2026年12月25日</a>
+<a href="2026-12-24.html" class="archive-item">2026年12月24日</a>
+<a href="2026-12-23.html" class="archive-item">2026年12月23日</a>
+<a href="2026-12-21.html" class="archive-item">2026年12月21日</a>
+<a href="2026-12-17.html" class="archive-item">2026年12月17日</a>
+<a href="2026-12-16.html" class="archive-item">2026年12月16日</a>
+<a href="2026-12-15.html" class="archive-item">2026年12月15日</a>
+            </div>
+        </div>
+
+
+    <footer>
+        <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
+    </footer>
+
+    <script>
+        var LANG = 'zh';
+        var voices = [];
+        var isPlaying = false;
+        var currentUtterance = null;
+        var selectedVoice = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            var select = document.getElementById('voiceSelect');
+            select.innerHTML = '<option value="">默认语音</option>';
+            var zhGroup = document.createElement('optgroup');
+            zhGroup.label = '中文';
+            var enGroup = document.createElement('optgroup');
+            enGroup.label = 'English';
+            voices.forEach(function(v) {
+                var opt = document.createElement('option');
+                opt.value = v.name;
+                var label = v.name + (v.localService ? ' ★' : '');
+                opt.textContent = label;
+                if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
+                else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
+            });
+            if (zhGroup.children.length) select.appendChild(zhGroup);
+            if (enGroup.children.length) select.appendChild(enGroup);
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
+        }
+
+        document.getElementById('voiceSelect').addEventListener('change', function(e) {
+            selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
+        });
+
+        var LABELS = {
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
+        };
+
+        function setLang(lang) {
+            LANG = lang;
+            var ls = LABELS[lang];
+            document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+            document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+            document.getElementById('title-zh').textContent = ls.title;
+            document.getElementById('subtitle-zh').textContent = ls.subtitle;
+            document.getElementById('stats-zh').textContent = ls.stats;
+            document.getElementById('playAllLabel').textContent = isPlaying ? ls.stopAll : ls.playAll;
+            document.querySelectorAll('.action-btn').forEach(function(btn) {
+                var playing = btn.classList.contains('playing');
+                btn.querySelector('.btn-text').textContent = playing ? ls.stopBtn : ls.playBtn;
+            });
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            try { localStorage.setItem('ai-news-lang', lang); } catch(e) {}
+        }
+
+        function getTextForArticle(num, lang) {
+            var arts = document.querySelectorAll('.article');
+            if (!arts[num - 1]) return '';
+            var art = arts[num - 1];
+            var parts = [];
+            art.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) {
+                if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+            });
+            return parts.join('。');
+        }
+
+        function playArticle(num, btn) {
+            var text = getTextForArticle(num, LANG);
+            if (!text) return;
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
+                var ls = LABELS[LANG];
+                document.getElementById('playAllLabel').textContent = ls.playAll;
+                document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
+                return;
+            }
+            var ls = LABELS[LANG];
+            var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function playAll() {
+            var btn = document.getElementById('playAllBtn');
+            var label = document.getElementById('playAllLabel');
+            var ls = LABELS[LANG];
+            if (isPlaying) {
+                speechSynthesis.cancel();
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); label.textContent = ls.playAll;
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
+                return;
+            }
+            var texts = [];
+            document.querySelectorAll('.article').forEach(function(art) {
+                var parts = [];
+                art.querySelectorAll('[data-lang="' + LANG + '"]').forEach(function(el) {
+                    if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+                });
+                if (parts.length) texts.push(parts.join('。'));
+            });
+            var fullText = texts.join('。');
+            var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
+            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
+    </script>
+</body>
+</html>
