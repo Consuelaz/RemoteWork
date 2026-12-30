@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Builders · 2026-12-30</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --text: #1c1917;
+            --text-secondary: #78716c;
+            --accent: #ea580c;
+            --border: #e7e5e4;
+            --tag-bg: #f5f5f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* 控制栏 */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,249,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch { display: flex; gap: 4px; }
+        .lang-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .lang-btn.active { background: var(--text); color: white; border-color: var(--text); }
+        .audio-controls { display: flex; gap: 8px; align-items: center; }
+        .audio-btn {
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        .audio-btn:hover { background: var(--tag-bg); }
+        .audio-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .audio-btn svg { width: 13px; height: 13px; }
+        .voice-select {
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 40px 40px 30px;
+            max-width: 760px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 10px; }
+        .hero-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; }
+        .stats { font-size: 12px; color: var(--text-secondary); }
+
+        /* 文章列表 */
+        .articles {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .article {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .article:last-child { border-bottom: none; }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .article-left { display: flex; align-items: center; gap: 12px; }
+        .article-number { font-size: 22px; font-weight: 700; color: var(--border); line-height: 1; min-width: 32px; }
+
+        .author-row { display: flex; align-items: center; gap: 10px; }
+        .author-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #1c1917 0%, #57534e 100%);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 11px; flex-shrink: 0;
+        }
+        .author-info { display: flex; flex-direction: column; }
+        .author-name { font-weight: 600; font-size: 13px; }
+        .author-handle { color: var(--accent); font-size: 12px; }
+        .author-bio { color: var(--text-secondary); font-size: 12px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .article-actions { display: flex; gap: 6px; }
+        .action-btn {
+            padding: 5px 12px; border: 1px solid var(--border);
+            background: white; cursor: pointer; font-size: 12px;
+            border-radius: 12px; display: flex; align-items: center; gap: 4px;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .action-btn:hover { background: var(--tag-bg); }
+        .action-btn.playing { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn svg { width: 11px; height: 11px; }
+
+        .article-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+            margin-bottom: 10px; margin-left: 46px;
+        }
+        .article-title.en { font-family: 'Inter', sans-serif; font-weight: 500; color: var(--text-secondary); font-size: 0.95rem; }
+
+        .article-body { margin-left: 46px; }
+        .article-content {
+            font-size: 14px; line-height: 1.85; color: var(--text);
+            margin-bottom: 8px;
+        }
+        .article-content.en { color: var(--text-secondary); }
+
+        .article-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 12px; margin-left: 46px;
+        }
+        .article-stats { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+        .article-link { color: var(--accent); font-size: 13px; font-weight: 500; text-decoration: none; }
+        .article-link:hover { text-decoration: underline; }
+
+        /* 历史存档 */
+        .archive-section {
+            max-width: 760px; margin: 0 auto;
+            padding: 32px 40px; border-top: 1px solid var(--border);
+        }
+        .archive-section h3 { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+        .archive-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .archive-item { padding: 6px 14px; background: var(--tag-bg); border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-size: 13px; transition: all .15s; }
+        .archive-item:hover { background: var(--accent); color: white; }
+
+        footer { text-align: center; padding: 32px 40px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .controls { padding: 10px 20px; }
+            .hero, .archive-section { padding: 28px 20px 20px; }
+            .hero h1 { font-size: 1.4rem; }
+            .articles { padding: 0 20px 60px; }
+            .article-title, .article-body, .article-footer { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制栏 -->
+    <div class="controls">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+            <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="audio-controls">
+            <select class="voice-select" id="voiceSelect" title="选择语音">
+                <option value="">默认语音</option>
+            </select>
+            <button class="audio-btn" id="playAllBtn" onclick="playAll()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span id="playAllLabel">全文朗读</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header class="hero">
+        <p class="date" id="date-en">Wednesday, December 30, 2026</p>
+        <h1 id="title-zh">AI Builders 每日精选</h1>
+        <p class="hero-sub" id="subtitle-zh">每日精选 AI 领域最有价值的深度内容</p>
+        <p class="stats" id="stats-zh">📝 8 篇精选</p>
+    </header>
+
+    <!-- 文章列表 -->
+    <main class="articles">
+
+        <!-- 01 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">01</span>
+                    <div class="author-row">
+                        <div class="author-avatar">GA</div>
+                        <div class="author-info">
+                            <span class="author-name">Google Security</span>
+                            <span class="author-handle">@Google</span>
+                            <span class="author-bio">Heather Adkins 与 Chris Betz 联合发布安全公告</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(1, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Google Discloses Theft of Gemini 4 Hydrogen and Carbon Model Code</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12月29日，谷歌安全工程副总裁 Heather Adkins 与谷歌云 CISO Chris Betz 联合公告：12月24日至25日，一名外部攻击者利用涉及员工凭据的漏洞，入侵托管 Gemini 模型的独立云端测试环境，复制了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两款模型部分版本的代码副本。母公司 Alphabet 已向美国 SEC 提交 Form 8-K，将其列为 Item 1.05「重大网络安全事件」，FBI 据报介入调查。谷歌强调已阻断访问，未发现模型被篡改、内部人员参与，或客户与训练数据遭未授权访问，也未触及未发布模型。最大悬念在于被盗的是推理技术栈还是核心权重：SentinelOne 等专家警告，若涉及权重，风险将呈数量级上升。谷歌称近期已观察到多起针对 AI 模型代码的蒸馏与窃取尝试，将以自动检测、反蒸馏采样及 SAIF 分层控制应对。这是硅谷巨头首次公开披露的 AI 核心技术资产失窃事件之一。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Google disclosed on December 29 that attackers exploited an employee-credential vulnerability to break into a standalone cloud testing environment on December 24-25 and copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Parent Alphabet filed a Form 8-K with the SEC classifying it as a material cybersecurity incident under Item 1.05, and the FBI is reportedly investigating. Google says it blocked access and found no signs of model tampering, insider involvement, or unauthorized access to customer or training data, nor to unreleased models. The key unanswered question is whether the haul included core model weights rather than just inference-stack code — a distinction experts say changes the severity dramatically. Google noted a rising wave of distillation and exfiltration attempts against AI firms.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>重大安全事件</span><span>FBI 介入</span></div>
+                <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment" class="article-link" target="_blank">Google 官方公告 →</a>
+            </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">02</span>
+                    <div class="author-row">
+                        <div class="author-avatar">CC</div>
+                        <div class="author-info">
+                            <span class="author-name">赛迪网 AI 全球眼</span>
+                            <span class="author-handle">@CCIDNET</span>
+                            <span class="author-bio">援引彭博社、金融时报等报道</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(2, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Anthropic Arranges $60B Project Polaris Debt to Finance Google TPU Purchase</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12月30日，AI 行业同时摊开「效率账」与「利率账」。为采购约 1.5 吉瓦谷歌 TPU 算力，Anthropic 安排了代号「Project Polaris」的 600 亿美元债务融资，黑石旗下一只基金认购 90 亿美元，票息高达 10%，明显高于同类信用在公开债市约 7% 的水平。同日另有消息称，Anthropic 正与贷款方洽谈约 170 亿美元融资用于采购英伟达芯片，若落地将是英伟达 5000 亿美元合作计划下的首单。与之形成对照的是模型侧降本：谷歌把 Gemini Helium 铺到 API、AI Studio、企业版与搜索 AI 模式，官方称默认思考档追平 Hydrogen 最高智能分，输出 token 少用 40% 以上，内部实时编码测试成本估算下降 20% 至 30%。省下来的 token，正以利息的形式重新花出去——算力扩张的融资成本成为 2026 年末 AI 竞赛的新焦点。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 30 the AI industry laid out two ledgers at once. To finance roughly 1.5 gigawatts of Google TPU capacity, Anthropic arranged a $60 billion debt facility codenamed Project Polaris, with a Blackstone fund subscribing $9 billion at a 10% coupon — well above the roughly 7% comparable credit trades in public bond markets. Separately, Anthropic is reportedly in talks for about $17 billion to buy Nvidia chips, which would be the first draw under Nvidia's $500 billion partnership. On the efficiency side, Google rolled Gemini Helium across its API, AI Studio, enterprise and Search AI Mode, claiming it matches Hydrogen's top intelligence at the default thinking tier while using over 40% fewer output tokens and cutting internal coding test cost estimates by 20-30%. Saved tokens are being spent again as interest.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>600 亿美元融资</span><span>算力军备</span></div>
+                <a href="https://www.ccidnet.com/AIqqy/1137382.jhtml" class="article-link" target="_blank">赛迪网报道 →</a>
+            </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">03</span>
+                    <div class="author-row">
+                        <div class="author-avatar">RT</div>
+                        <div class="author-info">
+                            <span class="author-name">Reuters</span>
+                            <span class="author-handle">@Reuters</span>
+                            <span class="author-bio">援引十余位行业高管的路透社独家报道</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(3, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Google TPU Output Set to Rival Nvidia in 2027 as Meta Leases Capacity</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">路透社援引知情人士称，谷歌正把自研 AI 芯片销售拓展至自有数据中心之外，预计 2027 年在台积电等代工厂的 AI 芯片产量将与英伟达大致持平。Meta 已同意租用谷歌与黑石合资企业 Crux AI 所持 2027 年大部分 TPU 算力，微软亦称继续推进芯片供应多元化。十余位行业高管表示，客户开始认真考虑 AMD 与谷歌的替代方案，AI 软件正降低从 CUDA 迁移的门槛，英伟达的议价能力承压——尽管其下一财年营收仍料增长约 75%。与此同时，英伟达预训练研究员乔治·格里戈列夫透露，公司正研发总参数约 2 万亿、单次激活约 1000 亿的旗舰开放权重模型，预计明年晚些时候推出。英伟达 2026 年已参与 139 笔初创投资，但因股价较 10 月高点回落约 40%，未来投入或趋谨慎。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Reuters reports, citing people familiar with the matter, that Google is expanding sales of its in-house AI chips beyond its own data centers and expects foundry output in 2027 to roughly match Nvidia's. Meta has agreed to lease most of the 2027 TPU capacity held by Crux AI, a Google-Blackstone venture, while Microsoft says it continues diversifying chip supply. More than a dozen executives said customers are weighing AMD and Google alternatives as AI software lowers the cost of migrating off CUDA, pressuring Nvidia's pricing power even as its next-fiscal-year revenue is still forecast to grow about 75%. Nvidia is also said to be developing a flagship open-weight model of roughly 2 trillion total parameters with about 100 billion active per token, targeted for late next year.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>芯片格局</span><span>TPU 扩张</span></div>
+                <a href="https://www.163.com/dy/article/LFCKQO7605198RSU.html" class="article-link" target="_blank">陆家嘴财经早餐汇编 →</a>
+            </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">04</span>
+                    <div class="author-row">
+                        <div class="author-avatar">US</div>
+                        <div class="author-info">
+                            <span class="author-name">凤凰网科技 AI 早班车</span>
+                            <span class="author-handle">@ifengtech</span>
+                            <span class="author-bio">美国众议院能源与商务委员会公告</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(4, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Five AI CEOs to Testify Together at US House Hearing in February</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">美国众议院能源与商务委员会民主党方面宣布，即将出任主席的弗兰克·帕隆于 12 月 29 日公布听证会安排：委员会拟于 2027 年 2 月 9 日举行前沿 AI 企业负责人听证会，OpenAI 的 Sam Altman、Anthropic 的 Dario Amodei、谷歌的 Sundar Pichai、Meta 的马克·扎克伯格与特斯拉/SpaceX 的埃隆·马斯克已同意自愿出席。这是五大前沿 AI 掌门人首次同台接受国会质询，也是民主党重掌两院后强化 AI 监管的首个重大动作。帕隆表示希望推动制定「有约束力、可执行」的 AI 规则。此外，罗得岛、肯塔基、新墨西哥与新罕布什尔四州总检察长已在罗得岛联邦法院起诉多家 AI 企业，要求将高风险 AI 开发认定为异常危险活动并引入第三方监督。听证会能否转化为具体的模型发布、安全评估或责任规则，比高管是否到场更值得追踪。</p>
+                <p class="article-content en" data-lang="en" style="display:none">The US House Energy and Commerce Committee announced a hearing on frontier AI for February 9, 2027, with OpenAI's Sam Altman, Anthropic's Dario Amodei, Google's Sundar Pichai, Meta's Mark Zuckerberg and Elon Musk all agreeing to testify voluntarily. It marks the first time the five leading AI CEOs appear together before Congress and the first major regulatory move after Democrats retook both chambers. Incoming chair Frank Pallone said he wants binding, enforceable AI rules. Separately, four state attorneys general filed suit alleging that high-risk AI development constitutes an abnormally dangerous activity and seeking third-party oversight and mandatory incident reporting. Whether the hearing yields concrete rules on model releases, safety evaluations or liability will matter more than the CEOs' attendance.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>国会听证</span><span>监管升级</span></div>
+                <a href="https://www.163.com/dy/article/LFCQM4TF0556I485.html" class="article-link" target="_blank">凤凰网科技报道 →</a>
+            </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">05</span>
+                    <div class="author-row">
+                        <div class="author-avatar">SA</div>
+                        <div class="author-info">
+                            <span class="author-name">腾讯研究院 AI 速递</span>
+                            <span class="author-handle">@TencentResearch</span>
+                            <span class="author-bio">12 月 30 日生成式 AI 速递</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(5, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Sand.ai Open-Sources MAGI-2 Video Model Generating Sight and Sound</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 30 日，专注视频生成基础模型的 Sand.ai 兑现承诺，正式开源旗舰视频生成模型 MAGI-2 的权重与推理代码，支持以文字、参考素材或指定首帧图片生成视频，并可直接输出带声音的 540p 或 720p 视频，实现画面与声音同步生成。推理代码基于通用框架编写，便于移植到不同芯片运行，华为昇腾、摩尔线程、商汤等十余家厂商及多个开源社区已宣布适配；官方也坦言模型体量较大、部署门槛仍高。同日 vLLM 团队披露 MAGI-2 是一个 482B 参数的扩散 Transformer，其 vLLM-Omni 已在八张 B300 上完成四种 MoE 专家精度的推理实测，其中 NVFP4 相比原生 BF16 峰值显存减少 84.01 GiB 而耗时仅差 1.78 秒。声画一体生成正成为开放视频模型的新竞争点。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Sand.ai open-sourced the weights and inference code of its flagship video model MAGI-2 on December 30, fulfilling an earlier promise. The model supports text, reference assets, or a specified first frame and can directly output 540p or 720p video with synchronized audio. Its inference code is written on a general framework for portability across chips, with Huawei Ascend, Moore Threads, SenseTime and a dozen other vendors and communities announcing adaptation, though the team concedes deployment remains heavy. vLLM separately described MAGI-2 as a 482B-parameter diffusion Transformer and benchmarked it on eight B300 GPUs across four MoE expert precisions, finding NVFP4 cut peak memory by 84.01 GiB versus native BF16 with only 1.78 seconds of extra latency.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>模型开源</span><span>音视频一体</span></div>
+                <a href="https://www.sohu.com/a/1121580967_455313" class="article-link" target="_blank">腾讯研究院 AI 速递 →</a>
+            </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">06</span>
+                    <div class="author-row">
+                        <div class="author-avatar">LS</div>
+                        <div class="author-info">
+                            <span class="author-name">Latent Space</span>
+                            <span class="author-handle">@swyx</span>
+                            <span class="author-bio">AI Engineer 播客 · 嘉宾 Kwindla Hultman Kramer（Deepgram）</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(6, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 29 日更新的 Latent Space 最新一期（76 分钟），邀请 Deepgram 联合创始人兼首席战略官 Kwindla Hultman Kramer 探讨「计算的未来是一场对话」。Kramer 长期深耕实时语音 AI 与语音智能体基础设施，这期对话围绕一个核心判断展开：随着端到端语音模型延迟与成本持续下降，人机交互正在从图形界面与打字框，转向更自然、可随时打断的实时语音对话，语音将不再只是输入输出的外壳，而是智能体理解上下文、协同完成任务的主界面。节目结合工程实践讨论低延迟流式识别与合成、全双工对话中的打断与轮次管理、以及语音 Agent 在客服、助手等真实场景落地时面临的可靠性与评测难题。对正在构建 Voice Agent 的 AI 工程师而言，这期提供了一次从基础设施视角审视「对话式计算」范式的系统梳理，也与当日蚂蚁开源全双工语音模型 LLaDA3.0-Live、谷歌 Gemini 语音能力进展形成呼应。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Latent Space's December 29 episode (76 min) features Deepgram co-founder and chief strategy officer Kwindla Hultman Kramer on 'The Future of Computing Is a Conversation.' A longtime builder of real-time speech AI and voice-agent infrastructure, Kramer argues that as end-to-end speech models get faster and cheaper, human-computer interaction is shifting away from GUIs and text boxes toward natural, interruptible, always-on spoken dialogue — making voice the primary interface through which agents understand context and get work done, not merely an input/output wrapper. The conversation digs into low-latency streaming ASR and TTS, turn-taking and barge-in handling for full-duplex dialogue, and the reliability and evaluation challenges of deploying voice agents in production customer-service and assistant settings.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>语音 AI</span><span>76 分钟</span></div>
+                <a href="https://latent.space/p/dailygram/" class="article-link" target="_blank">收听单集 →</a>
+            </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">07</span>
+                    <div class="author-row">
+                        <div class="author-avatar">DP</div>
+                        <div class="author-info">
+                            <span class="author-name">Dwarkesh Podcast</span>
+                            <span class="author-handle">@dwarkesh_sp</span>
+                            <span class="author-bio">深度访谈 · 嘉宾 Sergey Levine（Physical Intelligence 联合创始人、UC Berkeley 教授）</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(7, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Sergey Levine – Will We Unlock General-Purpose Robotics in 2027?</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 22 日发布、时长 1 小时 10 分的 Dwarkesh Podcast 对话 Physical Intelligence 联合创始人、UC Berkeley 教授 Sergey Levine，主题直指「我们能否在 2027 年解锁通用机器人」，副标题称这是「AI 中最重要却最被忽视的趋势」。Levine 是深度强化学习与机器人学习的奠基者之一，长期推动从视觉-语言-动作（VLA）模型到机器人基础模型的范式演进。节目围绕通用机器人能否跨越数据瓶颈与泛化鸿沟展开：如何从人类演示与多源遥操作数据中获取可规模化的物理交互经验，模型在开放环境中的零样本泛化距离真实家用与工业部署还有多远，以及算力与数据飞轮是否会像大语言模型一样在机器人领域触发相变。在 12 月 30 日蚂蚁灵波完成约 60 亿元 A 轮、腾讯混元发布物理智能体 Hypa、宇树开源灵巧手技能等具身智能密集动态背景下，这场对话为判断通用机器人的时间线提供了扎实的技术坐标系。</p>
+                <p class="article-content en" data-lang="en" style="display:none">Released December 22 (70 min), Dwarkesh Podcast hosts Sergey Levine, co-founder of Physical Intelligence and professor at UC Berkeley, on 'Will we unlock general-purpose robotics in 2027?' — subtitled 'the most important and neglected trend in AI.' Levine helped lay the foundations of deep reinforcement learning and has driven the shift toward vision-language-action and robot foundation models. The interview explores whether robotics can overcome its data bottleneck and generalization gap: how to scale physical interaction data from human demonstrations and teleoperation, how far zero-shot generalization in open environments remains from real home and industrial deployment, and whether compute-and-data flywheels could trigger an LLM-like phase change for embodied AI. It is a grounded benchmark for the robotics timeline amid a flurry of embodied-AI news.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>通用机器人</span><span>70 分钟</span></div>
+                <a href="https://www.dwarkesh.com/p/sergey-levine-2" class="article-link" target="_blank">收听单集 →</a>
+            </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="article">
+            <div class="article-header">
+                <div class="article-left">
+                    <span class="article-number">08</span>
+                    <div class="author-row">
+                        <div class="author-avatar">VL</div>
+                        <div class="author-info">
+                            <span class="author-name">vLLM Blog</span>
+                            <span class="author-handle">@vllm_project</span>
+                            <span class="author-bio">vLLM 官方工程博客 · 12 月 30 日发布</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="article-actions">
+                    <button class="action-btn play-btn" onclick="playArticle(8, this)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <span class="btn-text">朗读</span>
+                    </button>
+                </div>
+            </div>
+                        <h2 class="article-title en" data-lang="en">Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation</h2>
+            <div class="article-body">
+                <p class="article-content" data-lang="zh">12 月 30 日，vLLM 团队发布技术博客，正式推出 vLLM-Omni 的 Cloud TPU 后端，以 vllm-omni-torchtpu 0.34.0 软件包交付，把覆盖文本、图像、视频、音频的全模态推理服务栈带到 Google Cloud TPU。此版本基于 10 月发布的 vllm-torchtpu 构建，无需改动模型代码即可让 vLLM-Omni 的流水线与调度器直接运行在 TPU v7x（Ironwood）上，首批支持 FLUX、Qwen-Image、Wan 与 LTX-2 四大模型家族的扩散阶段，涵盖文生图、图像编辑、文生视频与图生视频等任务。加速来自定制 Pallas 注意力核、可选 torch.compile 编译，以及单机最多 8 张 TPU v7x 的张量并行、CFG 并行、Ulysses 序列并行与 Ring Attention；对外提供 OpenAI 兼容 API，可通过 pip 或 Docker 镜像部署。团队表示已用 CI 与每日夜间任务在 v7x 上自动回归验证，下一步将支持 MiniMax-H3、HunyuanVideo 1.5、多机服务、FP8 与语音模型。这篇博客是理解全模态推理如何在非 GPU 硬件上工程化落地的一手材料。</p>
+                <p class="article-content en" data-lang="en" style="display:none">On December 30 the vLLM team introduced the Cloud TPU backend for vLLM-Omni, shipped as vllm-omni-torchtpu 0.34.0, bringing its omni-modality serving stack for text, image, video and audio to Google Cloud TPU. Built on October's vllm-torchtpu, it lets vLLM-Omni pipelines and schedulers run unmodified on TPU v7x (Ironwood), with diffusion-stage support for four model families: FLUX, Qwen-Image, Wan and LTX-2. Acceleration comes from custom Pallas attention kernels, opt-in torch.compile, and single-host parallelism across up to 8 TPU v7x devices via tensor, CFG, Ulysses sequence and Ring Attention parallelism, exposed through an OpenAI-compatible API. Every PR is tested on TPU v7x in CI. Next up: MiniMax-H3, HunyuanVideo 1.5, multi-host serving, FP8 and speech models.</p>
+            </div>
+            <div class="article-footer">
+                <div class="article-stats"><span>技术深潜</span><span>TPU v7x</span></div>
+                <a href="https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu" class="article-link" target="_blank">阅读技术博客 →</a>
+            </div>
+        </article>
+    </main>
+
+    
+        <!-- 历史存档 -->
+        <div class="archive-section">
+            <h3>📅 历史存档</h3>
+            <div class="archive-list">
+<a href="2026-12-29.html" class="archive-item">2026年12月29日</a>
+<a href="2026-12-28.html" class="archive-item">2026年12月28日</a>
+<a href="2026-12-27.html" class="archive-item">2026年12月27日</a>
+<a href="2026-12-26.html" class="archive-item">2026年12月26日</a>
+<a href="2026-12-25.html" class="archive-item">2026年12月25日</a>
+<a href="2026-12-24.html" class="archive-item">2026年12月24日</a>
+<a href="2026-12-23.html" class="archive-item">2026年12月23日</a>
+<a href="2026-12-21.html" class="archive-item">2026年12月21日</a>
+<a href="2026-12-17.html" class="archive-item">2026年12月17日</a>
+<a href="2026-12-16.html" class="archive-item">2026年12月16日</a>
+            </div>
+        </div>
+
+
+    <footer>
+        <p>Data by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> · <a href="../index.html">Junes远程</a></p>
+    </footer>
+
+    <script>
+        var LANG = 'zh';
+        var voices = [];
+        var isPlaying = false;
+        var currentUtterance = null;
+        var selectedVoice = null;
+
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            var select = document.getElementById('voiceSelect');
+            select.innerHTML = '<option value="">默认语音</option>';
+            var zhGroup = document.createElement('optgroup');
+            zhGroup.label = '中文';
+            var enGroup = document.createElement('optgroup');
+            enGroup.label = 'English';
+            voices.forEach(function(v) {
+                var opt = document.createElement('option');
+                opt.value = v.name;
+                var label = v.name + (v.localService ? ' ★' : '');
+                opt.textContent = label;
+                if (v.lang.startsWith('zh')) zhGroup.appendChild(opt);
+                else if (v.lang.startsWith('en')) enGroup.appendChild(opt);
+            });
+            if (zhGroup.children.length) select.appendChild(zhGroup);
+            if (enGroup.children.length) select.appendChild(enGroup);
+            var highQ = voices.find(function(v) {
+                return v.localService && (v.lang.startsWith('zh') || v.lang.startsWith('en'));
+            });
+            if (highQ) { select.value = highQ.name; selectedVoice = highQ; }
+        }
+
+        document.getElementById('voiceSelect').addEventListener('change', function(e) {
+            selectedVoice = voices.find(function(v) { return v.name === e.target.value; }) || null;
+        });
+
+        var LABELS = {
+            'zh': {
+                'title':    'AI Builders 每日精选',
+                'subtitle': '每日精选 AI 领域最有价值的深度内容',
+                'stats':    '📝 8 篇精选',
+                'playBtn':  '朗读',
+                'stopBtn':  '停止',
+                'playAll':  '全文朗读',
+                'stopAll':  '停止',
+            },
+            'en': {
+                'title':    'AI Builders Daily Digest',
+                'subtitle': 'Daily curated deep content from AI builders',
+                'stats':    '📝 8 Articles',
+                'playBtn':  'Read',
+                'stopBtn':  'Stop',
+                'playAll':  'Read All',
+                'stopAll':  'Stop',
+            }
+        };
+
+        function setLang(lang) {
+            LANG = lang;
+            var ls = LABELS[lang];
+            document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+            document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+            document.getElementById('title-zh').textContent = ls.title;
+            document.getElementById('subtitle-zh').textContent = ls.subtitle;
+            document.getElementById('stats-zh').textContent = ls.stats;
+            document.getElementById('playAllLabel').textContent = isPlaying ? ls.stopAll : ls.playAll;
+            document.querySelectorAll('.action-btn').forEach(function(btn) {
+                var playing = btn.classList.contains('playing');
+                btn.querySelector('.btn-text').textContent = playing ? ls.stopBtn : ls.playBtn;
+            });
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+            });
+            try { localStorage.setItem('ai-news-lang', lang); } catch(e) {}
+        }
+
+        function getTextForArticle(num, lang) {
+            var arts = document.querySelectorAll('.article');
+            if (!arts[num - 1]) return '';
+            var art = arts[num - 1];
+            var parts = [];
+            art.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) {
+                if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+            });
+            return parts.join('。');
+        }
+
+        function playArticle(num, btn) {
+            var text = getTextForArticle(num, LANG);
+            if (!text) return;
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                currentUtterance = null;
+                document.querySelectorAll('.action-btn, .audio-btn').forEach(function(b) {
+                    b.classList.remove('playing');
+                });
+                var ls = LABELS[LANG];
+                document.getElementById('playAllLabel').textContent = ls.playAll;
+                document.querySelectorAll('.action-btn .btn-text').forEach(function(t) { t.textContent = ls.playBtn; });
+                return;
+            }
+            var ls = LABELS[LANG];
+            var u = new SpeechSynthesisUtterance(text.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); btn.querySelector('.btn-text').textContent = ls.stopBtn; };
+            u.onend = u.onerror = function() {
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); btn.querySelector('.btn-text').textContent = ls.playBtn;
+            };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function playAll() {
+            var btn = document.getElementById('playAllBtn');
+            var label = document.getElementById('playAllLabel');
+            var ls = LABELS[LANG];
+            if (isPlaying) {
+                speechSynthesis.cancel();
+                isPlaying = false; currentUtterance = null;
+                btn.classList.remove('playing'); label.textContent = ls.playAll;
+                document.querySelectorAll('.action-btn').forEach(function(b) {
+                    b.classList.remove('playing'); b.querySelector('.btn-text').textContent = ls.playBtn;
+                });
+                return;
+            }
+            var texts = [];
+            document.querySelectorAll('.article').forEach(function(art) {
+                var parts = [];
+                art.querySelectorAll('[data-lang="' + LANG + '"]').forEach(function(el) {
+                    if (el.tagName === 'H2' || el.tagName === 'P') parts.push(el.textContent);
+                });
+                if (parts.length) texts.push(parts.join('。'));
+            });
+            var fullText = texts.join('。');
+            var u = new SpeechSynthesisUtterance(fullText.replace(/\s+/g, ' '));
+            u.lang = LANG === 'zh' ? 'zh-CN' : 'en-US';
+            u.rate = 0.85;
+            u.pitch = 0.95;
+            var voice = selectedVoice || voices.find(function(v) {
+                if (!v.lang.startsWith(LANG)) return false;
+                return v.localService || v.name.toLowerCase().includes('google');
+            });
+            if (voice) u.voice = voice;
+            u.onstart = function() { isPlaying = true; currentUtterance = u; btn.classList.add('playing'); label.textContent = ls.stopAll; };
+            u.onend = u.onerror = function() { isPlaying = false; currentUtterance = null; btn.classList.remove('playing'); label.textContent = ls.playAll; };
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        try { var saved = localStorage.getItem('ai-news-lang'); if (saved) setLang(saved); } catch(e) {}
+    </script>
+</body>
+</html>
