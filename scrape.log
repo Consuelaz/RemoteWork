@@ -16534,3 +16534,441 @@ Himalayas: 100 jobs
   ✅ submit.html
 
 完成：6 个页面已注入 SEO meta（幂等）
+[master 53887662] 自动更新: 2027-01-01 CN=1639 Global=2000
+ 807 files changed, 38836 insertions(+), 36404 deletions(-)
+ rewrite jobs/engineering.html (70%)
+ create mode 100644 jobs/job/cn-rebase-7400391078.html
+ create mode 100644 jobs/job/cn-rebase-7409910996.html
+ rename jobs/job/{cn-zhaopin-f89787d152.html => cn-ycgz-10dfe8532a.html} (58%)
+ rename jobs/job/{global-himalayas-c9f0caebd0.html => cn-ycgz-c74bc5fb37.html} (51%)
+ create mode 100644 jobs/job/cn-zhaopin-0af3716370.html
+ create mode 100644 jobs/job/cn-zhaopin-0fc730f4e3.html
+ rename jobs/job/{cn-zhaopin-5ec498178f.html => cn-zhaopin-1d41cd18aa.html} (81%)
+ create mode 100644 jobs/job/cn-zhaopin-2098f434ad.html
+ create mode 100644 jobs/job/cn-zhaopin-722fb15f6c.html
+ create mode 100644 jobs/job/cn-zhaopin-9e75b18797.html
+ delete mode 100644 jobs/job/cn-zhaopin-a4b0e4849d.html
+ create mode 100644 jobs/job/cn-zhaopin-c3a46d0bf2.html
+ create mode 100644 jobs/job/cn-zhaopin-d158d795fc.html
+ create mode 100644 jobs/job/cn-zhaopin-d4e00bc4db.html
+ rename jobs/job/{cn-zhaopin-a33822ca8d.html => cn-zhaopin-db1adccdf1.html} (93%)
+ create mode 100644 jobs/job/cn-zhaopin-dbb0f7d076.html
+ rename jobs/job/{global-himalayas-9423ff28d1.html => cn-zhaopin-e8cc64207a.html} (55%)
+ rename jobs/job/{cn-zhaopin-9427fc79e6.html => cn-zhaopin-e9714d3af6.html} (88%)
+ create mode 100644 jobs/job/cn-zhaopin-f545f762a6.html
+ delete mode 100644 jobs/job/global-himalayas-07c90d3bc9.html
+ rename jobs/job/{global-himalayas-736786a352.html => global-himalayas-097f7889a8.html} (70%)
+ delete mode 100644 jobs/job/global-himalayas-130b3b900c.html
+ rename jobs/job/{global-himalayas-6a26cb6546.html => global-himalayas-13da46ef4a.html} (62%)
+ rename jobs/job/{global-himalayas-48d86a9122.html => global-himalayas-16cdd1d8ed.html} (60%)
+ delete mode 100644 jobs/job/global-himalayas-1937ddd56b.html
+ delete mode 100644 jobs/job/global-himalayas-1b13d47ed7.html
+ delete mode 100644 jobs/job/global-himalayas-1d1aa98fd3.html
+ rename jobs/job/{global-himalayas-7d12bfc710.html => global-himalayas-1fa1ac1090.html} (55%)
+ rename jobs/job/{global-himalayas-0db9b11e97.html => global-himalayas-235a04edeb.html} (61%)
+ rename jobs/job/{global-himalayas-d90d9c0f2f.html => global-himalayas-24f61e92d7.html} (53%)
+ rename jobs/job/{global-himalayas-c95d102aa6.html => global-himalayas-25459b8a62.html} (59%)
+ create mode 100644 jobs/job/global-himalayas-268487f9a3.html
+ rename jobs/job/{global-himalayas-70609030ab.html => global-himalayas-2746ce8d6f.html} (65%)
+ rename jobs/job/{global-himalayas-9e717b3d30.html => global-himalayas-29ca011fb7.html} (61%)
+ rename jobs/job/{global-himalayas-3d85bb2bb8.html => global-himalayas-2c11e6b9ee.html} (62%)
+ rename jobs/job/{global-himalayas-2538cff543.html => global-himalayas-2d2aa5d421.html} (57%)
+ rename jobs/job/{global-himalayas-f212ead36d.html => global-himalayas-33b37ea77a.html} (60%)
+ rename jobs/job/{global-himalayas-5199a38df3.html => global-himalayas-38cef38150.html} (60%)
+ delete mode 100644 jobs/job/global-himalayas-38e7c3242f.html
+ rename jobs/job/{global-yuanchengdao-46822.html => global-himalayas-3a394337e0.html} (59%)
+ rename jobs/job/{global-himalayas-49a5a4405a.html => global-himalayas-3d03cd6166.html} (59%)
+ rename jobs/job/{global-remoteok-remote-regional-sales-manager-public-sector-qld-remote-aus-crowdstrike-1139303.html => global-himalayas-3d26405250.html} (62%)
+ rename jobs/job/{global-remoteok-remote-senior-recruiter-directive-1139270.html => global-himalayas-3fb521c368.html} (61%)
+ rename jobs/job/{global-himalayas-5380919439.html => global-himalayas-452fb97556.html} (60%)
+ delete mode 100644 jobs/job/global-himalayas-456c7c722a.html
+ delete mode 100644 jobs/job/global-himalayas-46de251477.html
+ rename jobs/job/{global-remoteok-remote-azure-cloud-engineer-i-rackspace-1139280.html => global-himalayas-48e34fc450.html} (60%)
+ rename jobs/job/{global-himalayas-2aa960fc16.html => global-himalayas-4a5ecd5122.html} (60%)
+ create mode 100644 jobs/job/global-himalayas-500ea25c18.html
+ rename jobs/job/{global-himalayas-fc093a78e0.html => global-himalayas-5121acf1a2.html} (63%)
+ rename jobs/job/{global-himalayas-a226cf352e.html => global-himalayas-5279b5caa3.html} (62%)
+ rename jobs/job/{global-himalayas-37c3015c86.html => global-himalayas-53bd2d650e.html} (59%)
+ rename jobs/job/{global-himalayas-dda4ba4c88.html => global-himalayas-541fe6f158.html} (63%)
+ rename jobs/job/{global-himalayas-fdba492cdd.html => global-himalayas-56c3bc588e.html} (52%)
+ delete mode 100644 jobs/job/global-himalayas-584a32de17.html
+ rename jobs/job/{global-himalayas-56ea84abe1.html => global-himalayas-589e934f99.html} (64%)
+ rename jobs/job/{global-himalayas-88131a457d.html => global-himalayas-58fca1c2f8.html} (65%)
+ rename jobs/job/{global-himalayas-cdd46c9407.html => global-himalayas-5e2afc6f3c.html} (63%)
+ rename jobs/job/{global-himalayas-076fb7ab34.html => global-himalayas-5f20861c42.html} (64%)
+ rename jobs/job/{global-remoteok-remote-global-business-process-outsourcing-bpo-program-manager-zoom-1139293.html => global-himalayas-5fe2874c3c.html} (62%)
+ rename jobs/job/{global-remoteok-remote-onboarding-engineer-mexico-cdw-1139277.html => global-himalayas-61f8f4100e.html} (57%)
+ rename jobs/job/{global-himalayas-6751e44019.html => global-himalayas-627fe87345.html} (67%)
+ rename jobs/job/{global-remoteok-remote-sr-product-operations-manager-falcon-complete-remote-crowdstrike-1139274.html => global-himalayas-6431ece29a.html} (58%)
+ rename jobs/job/{global-himalayas-2377f26c90.html => global-himalayas-6f5e5d3524.html} (65%)
+ create mode 100644 jobs/job/global-himalayas-70bc1c848b.html
+ rename jobs/job/{global-remoteok-remote-software-engineer-iii-ai-sdlc-engineer-remote-crowdstrike-1139276.html => global-himalayas-730945b73b.html} (59%)
+ rename jobs/job/{global-himalayas-e8225f3beb.html => global-himalayas-731dcd92ab.html} (59%)
+ delete mode 100644 jobs/job/global-himalayas-79449a1a2d.html
+ create mode 100644 jobs/job/global-himalayas-7aef665508.html
+ rename jobs/job/{global-himalayas-6b99541e3d.html => global-himalayas-7f6e214377.html} (65%)
+ rename jobs/job/{global-himalayas-dc8a3a2e99.html => global-himalayas-7fb1a81095.html} (66%)
+ rename jobs/job/{global-remoteok-remote-principal-security-engineer-threat-detection-response-cdw-1139278.html => global-himalayas-8189f96092.html} (57%)
+ rename jobs/job/{global-himalayas-8a03341911.html => global-himalayas-844f63bd0b.html} (59%)
+ delete mode 100644 jobs/job/global-himalayas-85fc07a895.html
+ rename jobs/job/{global-remoteok-remote-senior-specialist-legal-editor-capital-markets-corporate-governance-startups-thomson-reuters-1139310.html => global-himalayas-870ddda145.html} (57%)
+ rename jobs/job/{global-himalayas-8fb7bb4fe4.html => global-himalayas-88a16775fb.html} (54%)
+ delete mode 100644 jobs/job/global-himalayas-892e5b8be6.html
+ rename jobs/job/{global-himalayas-5a2ce61441.html => global-himalayas-8a27b32449.html} (60%)
+ rename jobs/job/{global-remoteok-remote-senior-manager-product-design-ai-buildertrend-1139332.html => global-himalayas-8c07d6838f.html} (61%)
+ rename jobs/job/{global-himalayas-e18fd79a01.html => global-himalayas-8c9eaafaa4.html} (61%)
+ rename jobs/job/{global-himalayas-a6eb21c015.html => global-himalayas-9658f6bfea.html} (60%)
+ create mode 100644 jobs/job/global-himalayas-9764ee004e.html
+ rename jobs/job/{global-himalayas-00e995d517.html => global-himalayas-98e222e4d0.html} (64%)
+ rename jobs/job/{global-himalayas-17408c5c8d.html => global-himalayas-9b6c7348c7.html} (62%)
+ rename jobs/job/{global-himalayas-a7686cc13c.html => global-himalayas-9cf8bd70fa.html} (62%)
+ rename jobs/job/{global-remoteok-remote-director-strategic-planning-eversana-1139300.html => global-himalayas-9dbc8cb0c6.html} (66%)
+ rename jobs/job/{global-himalayas-ece48cb170.html => global-himalayas-9eed36eb9b.html} (58%)
+ create mode 100644 jobs/job/global-himalayas-a06d0e641c.html
+ rename jobs/job/{global-remoteok-remote-assistant-general-counsel-thomson-reuters-1139308.html => global-himalayas-a307a326df.html} (67%)
+ rename jobs/job/{global-remoteok-remote-senior-engineering-manager-gitlab-delivery-gitlab-1139295.html => global-himalayas-a53c3d8f1a.html} (57%)
+ rename jobs/job/{global-remoteok-remote-senior-counsel-ii-development-legal-business-partner-gilead-1139315.html => global-himalayas-a671e47bd6.html} (62%)
+ rename jobs/job/{global-remoteok-remote-people-operations-lead-highlevel-1139271.html => global-himalayas-a8a96f6c8b.html} (65%)
+ create mode 100644 jobs/job/global-himalayas-ac55fb1579.html
+ rename jobs/job/{global-himalayas-5345929f6a.html => global-himalayas-acd43b13a1.html} (61%)
+ rename jobs/job/{global-himalayas-f48e74f762.html => global-himalayas-ae98b484a8.html} (59%)
+ delete mode 100644 jobs/job/global-himalayas-af381d2341.html
+ rename jobs/job/{global-himalayas-738ef45d9a.html => global-himalayas-b4b645ecb8.html} (61%)
+ rename jobs/job/{global-yuanchengdao-46799.html => global-himalayas-b6afa6ccca.html} (59%)
+ rename jobs/job/{global-remoteok-remote-engineering-manager-performance-reliability-feedzai-1139297.html => global-himalayas-b76c16c6b8.html} (60%)
+ rename jobs/job/{global-himalayas-4919212f59.html => global-himalayas-b949a849b3.html} (64%)
+ rename jobs/job/{global-himalayas-e1e28a770c.html => global-himalayas-b9bf3fbad6.html} (58%)
+ rename jobs/job/{global-himalayas-5f0d5dc3fb.html => global-himalayas-bc5199f6f3.html} (58%)
+ rename jobs/job/{global-himalayas-179aea5316.html => global-himalayas-c06e198a07.html} (69%)
+ create mode 100644 jobs/job/global-himalayas-c0cd485c3d.html
+ delete mode 100644 jobs/job/global-himalayas-c0e91b341f.html
+ delete mode 100644 jobs/job/global-himalayas-c2077cc038.html
+ rename jobs/job/{global-himalayas-a8130124ad.html => global-himalayas-c3d36254e9.html} (58%)
+ rename jobs/job/{global-himalayas-0688a25493.html => global-himalayas-c3f6989f69.html} (65%)
+ rename jobs/job/{global-himalayas-0bf3aaf98d.html => global-himalayas-c40609424c.html} (66%)
+ create mode 100644 jobs/job/global-himalayas-caf5ea6765.html
+ rename jobs/job/{global-remoteok-remote-ai-solutions-specialist-editor-thomson-reuters-1139269.html => global-himalayas-cbbc2e4fc7.html} (57%)
+ rename jobs/job/{global-himalayas-e8c4636c9a.html => global-himalayas-ce25507cd0.html} (68%)
+ rename jobs/job/{global-himalayas-60fcf04f11.html => global-himalayas-ce92559be9.html} (67%)
+ rename jobs/job/{global-himalayas-c0513bf5fc.html => global-himalayas-d22b1e1809.html} (65%)
+ rename jobs/job/{global-himalayas-da9b0e2d7d.html => global-himalayas-d4a727a816.html} (53%)
+ rename jobs/job/{global-himalayas-f49e9f8965.html => global-himalayas-d7c3d0b7a4.html} (62%)
+ rename jobs/job/{global-himalayas-ae07778b98.html => global-himalayas-d8b7fcc330.html} (62%)
+ delete mode 100644 jobs/job/global-himalayas-d977eb2e6b.html
+ delete mode 100644 jobs/job/global-himalayas-d9bf4bea53.html
+ rename jobs/job/{global-remoteok-remote-senior-technical-project-manager-datacenter-nvidia-1139305.html => global-himalayas-daa836588a.html} (64%)
+ delete mode 100644 jobs/job/global-himalayas-dd4e272f98.html
+ rename jobs/job/{global-remoteok-remote-recruiter-browserstack-1139338.html => global-himalayas-de0cf5cbc8.html} (57%)
+ rename jobs/job/{global-himalayas-feedcf0335.html => global-himalayas-de723de82c.html} (68%)
+ rename jobs/job/{global-himalayas-bddd1065c9.html => global-himalayas-e1e234411b.html} (52%)
+ rename jobs/job/{global-remoteok-remote-product-manager-super-dispatch-1139266.html => global-himalayas-e278b561da.html} (60%)
+ rename jobs/job/{global-himalayas-d6915437df.html => global-himalayas-e32cb7803a.html} (65%)
+ create mode 100644 jobs/job/global-himalayas-e4441e273e.html
+ create mode 100644 jobs/job/global-himalayas-e46f4ebceb.html
+ rename jobs/job/{global-remoteok-remote-rvp-of-enterprise-sales-sailpoint-1139285.html => global-himalayas-ea8fc14e08.html} (64%)
+ create mode 100644 jobs/job/global-himalayas-eb2193e360.html
+ rename jobs/job/{global-himalayas-d0d08ebb2a.html => global-himalayas-ed4e990ff6.html} (58%)
+ rename jobs/job/{global-himalayas-529a46e5ee.html => global-himalayas-edb4f9e31d.html} (65%)
+ delete mode 100644 jobs/job/global-himalayas-ee37a2b27e.html
+ delete mode 100644 jobs/job/global-himalayas-ef2c23da18.html
+ rename jobs/job/{global-himalayas-4f31d79041.html => global-himalayas-ef9f2da9ff.html} (61%)
+ rename jobs/job/{global-remoteok-remote-pre-sales-legal-engineer-gllf-thomson-reuters-1139284.html => global-himalayas-efb42e7213.html} (54%)
+ delete mode 100644 jobs/job/global-himalayas-f0394cedd9.html
+ create mode 100644 jobs/job/global-himalayas-f358842db1.html
+ delete mode 100644 jobs/job/global-himalayas-f362cfbfd8.html
+ rename jobs/job/{global-himalayas-271c9f236d.html => global-himalayas-f75dac3c19.html} (60%)
+ create mode 100644 jobs/job/global-himalayas-f9e832544c.html
+ rename jobs/job/{global-himalayas-56e856dae8.html => global-himalayas-fc3c66a564.html} (58%)
+ rename jobs/job/{global-himalayas-0269917f4a.html => global-remoteok-remote-ai-ml-engineer-solvative-1139508.html} (64%)
+ rename jobs/job/{global-himalayas-ca905ed2a3.html => global-remoteok-remote-associate-general-counsel-global-trade-nvidia-1139505.html} (64%)
+ delete mode 100644 jobs/job/global-remoteok-remote-backend-engineer-iii-user-safety-reddit-1139298.html
+ rename jobs/job/{global-remoteok-remote-senior-retail-and-cpg-account-manager-nvidia-1139291.html => global-remoteok-remote-cuda-python-technical-product-manager-nvidia-1139507.html} (64%)
+ delete mode 100644 jobs/job/global-remoteok-remote-deal-desk-senior-manager-airtable-1139296.html
+ create mode 100644 jobs/job/global-remoteok-remote-devops-engineer-us-remote-motorola-solutions-1139601.html
+ rename jobs/job/{global-remoteok-remote-people-organisation-development-pod-lead-unisys-1139283.html => global-remoteok-remote-manager-conversion-rate-optimization-hard-rock-digital-1139511.html} (56%)
+ delete mode 100644 jobs/job/global-remoteok-remote-nexthink-experience-delivery-lead-unisys-1139326.html
+ create mode 100644 jobs/job/global-remoteok-remote-practice-growth-specialist-fullscript-1139604.html
+ rename jobs/job/{global-himalayas-b0d5ddda93.html => global-remoteok-remote-program-manager-shop-builder-xsolla-1139509.html} (63%)
+ create mode 100644 jobs/job/global-remoteok-remote-regional-director-enterprise-zscaler-1139588.html
+ create mode 100644 jobs/job/global-remoteok-remote-regional-sales-manager-public-sector-transport-crowdstrike-1139590.html
+ create mode 100644 jobs/job/global-remoteok-remote-sales-engineering-director-emerging-markets-zscaler-1139589.html
+ create mode 100644 jobs/job/global-remoteok-remote-senior-account-executive-inbound-sales-browserstack-1139593.html
+ create mode 100644 jobs/job/global-remoteok-remote-senior-cobol-programmer-zos-mainframe-unisys-1139594.html
+ delete mode 100644 jobs/job/global-remoteok-remote-senior-data-scientist-marketing-analytics-copy-ttec-digital-1139439.html
+ delete mode 100644 jobs/job/global-remoteok-remote-senior-full-stack-software-engineer-storage-management-platform-dgx-cloud-nvidia-1139306.html
+ rename jobs/job/{global-remoteok-remote-customer-engineering-manager-browserstack-1139337.html => global-remoteok-remote-senior-incident-response-technical-program-manager-nvidia-1139506.html} (63%)
+ delete mode 100644 jobs/job/global-remoteok-remote-senior-manager-global-trade-compliance-advanced-technologies-nvidia-1139288.html
+ delete mode 100644 jobs/job/global-remoteok-remote-senior-specialist-legal-editor-corp-ma-private-equity-thomson-reuters-1139309.html
+ create mode 100644 jobs/job/global-remoteok-remote-senior-technical-recruiter-remote-opportunity-vetsez-1139608.html
+ rename jobs/job/{global-himalayas-9ee4b77e38.html => global-remoteok-remote-sr-intel-public-relations-specialist-remote-crowdstrike-1139502.html} (56%)
+ delete mode 100644 jobs/job/global-remoteok-remote-sr-manager-transformation-cdw-1139319.html
+ create mode 100644 jobs/job/global-remoteok-remote-sr-principal-engineer-frontier-agentic-ai-remote-crowdstrike-1139602.html
+ delete mode 100644 jobs/job/global-remoteok-remote-staff-backend-engineer-python-ai-platform-evaluations-gitlab-1139294.html
+ create mode 100644 jobs/job/global-remoteok-remote-technical-writer-remote-opportunity-mind-computing-1139600.html
+ rename jobs/job/{global-himalayas-87c4bd4d54.html => global-remoteok-remote-ui-ux-designer-remote-opportunity-mind-computing-1139595.html} (51%)
+ create mode 100644 jobs/job/global-workingnomads-5f35c039a1.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46297.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46421.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46714.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46716.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46717.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46718.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46719.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46720.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46721.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46722.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46723.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46724.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46725.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46727.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46728.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46729.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46730.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46731.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46732.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46733.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46734.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46735.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46736.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46737.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46738.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46739.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46740.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46741.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46742.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46743.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46744.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46745.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46747.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46748.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46749.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46750.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46752.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46753.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46754.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46755.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46756.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46757.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46759.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46760.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46761.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46762.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46763.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46764.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46765.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46766.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46767.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46768.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46769.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46770.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46771.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46772.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46773.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46774.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46775.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46776.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46777.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46778.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46779.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46781.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46783.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46784.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46787.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46788.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46789.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46790.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46791.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46792.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46793.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46794.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46795.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46796.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46800.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46801.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46802.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46803.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46804.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46805.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46806.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46807.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46809.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46810.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46811.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46812.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46813.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46814.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46815.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46817.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46818.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46819.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46820.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46821.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46824.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46825.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46826.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46827.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46872.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46873.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46874.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46876.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46877.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46878.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46880.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46882.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46883.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46884.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46885.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46886.html
+ delete mode 100644 jobs/job/global-yuanchengdao-46887.html
+ delete mode 100644 jobs/job/global-yuanchengdao-47728.html
+ delete mode 100644 jobs/job/global-yuanchengdao-48090.html
+ create mode 100644 jobs/job/global-yuanchengdao-48269.html
+ create mode 100644 jobs/job/global-yuanchengdao-48270.html
+ rename jobs/job/{global-himalayas-56b74caecb.html => global-yuanchengdao-48271.html} (50%)
+ create mode 100644 jobs/job/global-yuanchengdao-48272.html
+ create mode 100644 jobs/job/global-yuanchengdao-48273.html
+ create mode 100644 jobs/job/global-yuanchengdao-48274.html
+ create mode 100644 jobs/job/global-yuanchengdao-48275.html
+ create mode 100644 jobs/job/global-yuanchengdao-48276.html
+ create mode 100644 jobs/job/global-yuanchengdao-48277.html
+ create mode 100644 jobs/job/global-yuanchengdao-48278.html
+ create mode 100644 jobs/job/global-yuanchengdao-48279.html
+ create mode 100644 jobs/job/global-yuanchengdao-48280.html
+ create mode 100644 jobs/job/global-yuanchengdao-48281.html
+ create mode 100644 jobs/job/global-yuanchengdao-48282.html
+ create mode 100644 jobs/job/global-yuanchengdao-48283.html
+ create mode 100644 jobs/job/global-yuanchengdao-48284.html
+ create mode 100644 jobs/job/global-yuanchengdao-48285.html
+ create mode 100644 jobs/job/global-yuanchengdao-48286.html
+ create mode 100644 jobs/job/global-yuanchengdao-48287.html
+ create mode 100644 jobs/job/global-yuanchengdao-48288.html
+ create mode 100644 jobs/job/global-yuanchengdao-48289.html
+ create mode 100644 jobs/job/global-yuanchengdao-48290.html
+ create mode 100644 jobs/job/global-yuanchengdao-48291.html
+ create mode 100644 jobs/job/global-yuanchengdao-48292.html
+ create mode 100644 jobs/job/global-yuanchengdao-48293.html
+ create mode 100644 jobs/job/global-yuanchengdao-48294.html
+ create mode 100644 jobs/job/global-yuanchengdao-48295.html
+ create mode 100644 jobs/job/global-yuanchengdao-48296.html
+ create mode 100644 jobs/job/global-yuanchengdao-48297.html
+ create mode 100644 jobs/job/global-yuanchengdao-48298.html
+ create mode 100644 jobs/job/global-yuanchengdao-48299.html
+ create mode 100644 jobs/job/global-yuanchengdao-48300.html
+ create mode 100644 jobs/job/global-yuanchengdao-48301.html
+ create mode 100644 jobs/job/global-yuanchengdao-48302.html
+ create mode 100644 jobs/job/global-yuanchengdao-48303.html
+ create mode 100644 jobs/job/global-yuanchengdao-48304.html
+ rename jobs/job/{global-yuanchengdao-47770.html => global-yuanchengdao-48305.html} (68%)
+ create mode 100644 jobs/job/global-yuanchengdao-48306.html
+ rename jobs/job/{global-himalayas-015c7d75e1.html => global-yuanchengdao-48307.html} (56%)
+ create mode 100644 jobs/job/global-yuanchengdao-48308.html
+ create mode 100644 jobs/job/global-yuanchengdao-48309.html
+ create mode 100644 jobs/job/global-yuanchengdao-48310.html
+ create mode 100644 jobs/job/global-yuanchengdao-48311.html
+ rename jobs/job/{global-yuanchengdao-46881.html => global-yuanchengdao-48312.html} (63%)
+ create mode 100644 jobs/job/global-yuanchengdao-48313.html
+ create mode 100644 jobs/job/global-yuanchengdao-48314.html
+ create mode 100644 jobs/job/global-yuanchengdao-48315.html
+ create mode 100644 jobs/job/global-yuanchengdao-48316.html
+ create mode 100644 jobs/job/global-yuanchengdao-48317.html
+ create mode 100644 jobs/job/global-yuanchengdao-48318.html
+ rename jobs/job/{global-himalayas-c6ece8c823.html => global-yuanchengdao-48319.html} (51%)
+ create mode 100644 jobs/job/global-yuanchengdao-48320.html
+ create mode 100644 jobs/job/global-yuanchengdao-48321.html
+ create mode 100644 jobs/job/global-yuanchengdao-48322.html
+ create mode 100644 jobs/job/global-yuanchengdao-48323.html
+ create mode 100644 jobs/job/global-yuanchengdao-48324.html
+ create mode 100644 jobs/job/global-yuanchengdao-48325.html
+ create mode 100644 jobs/job/global-yuanchengdao-48327.html
+ create mode 100644 jobs/job/global-yuanchengdao-48328.html
+ rename jobs/job/{global-himalayas-e90c29e0b5.html => global-yuanchengdao-48329.html} (51%)
+ create mode 100644 jobs/job/global-yuanchengdao-48330.html
+ create mode 100644 jobs/job/global-yuanchengdao-48331.html
+ create mode 100644 jobs/job/global-yuanchengdao-48332.html
+ create mode 100644 jobs/job/global-yuanchengdao-48333.html
+ create mode 100644 jobs/job/global-yuanchengdao-48334.html
+ create mode 100644 jobs/job/global-yuanchengdao-48336.html
+ create mode 100644 jobs/job/global-yuanchengdao-48337.html
+ create mode 100644 jobs/job/global-yuanchengdao-48338.html
+ create mode 100644 jobs/job/global-yuanchengdao-48339.html
+ create mode 100644 jobs/job/global-yuanchengdao-48340.html
+ create mode 100644 jobs/job/global-yuanchengdao-48341.html
+ create mode 100644 jobs/job/global-yuanchengdao-48342.html
+ create mode 100644 jobs/job/global-yuanchengdao-48343.html
+ create mode 100644 jobs/job/global-yuanchengdao-48344.html
+ create mode 100644 jobs/job/global-yuanchengdao-48345.html
+ create mode 100644 jobs/job/global-yuanchengdao-48347.html
+ create mode 100644 jobs/job/global-yuanchengdao-48348.html
+ create mode 100644 jobs/job/global-yuanchengdao-48349.html
+ create mode 100644 jobs/job/global-yuanchengdao-48350.html
+ create mode 100644 jobs/job/global-yuanchengdao-48351.html
+ create mode 100644 jobs/job/global-yuanchengdao-48352.html
+ create mode 100644 jobs/job/global-yuanchengdao-48353.html
+ create mode 100644 jobs/job/global-yuanchengdao-48354.html
+ create mode 100644 jobs/job/global-yuanchengdao-48355.html
+ create mode 100644 jobs/job/global-yuanchengdao-48356.html
+ create mode 100644 jobs/job/global-yuanchengdao-48357.html
+ create mode 100644 jobs/job/global-yuanchengdao-48358.html
+ create mode 100644 jobs/job/global-yuanchengdao-48360.html
+ create mode 100644 jobs/job/global-yuanchengdao-48361.html
+ rename jobs/job/{global-himalayas-f538f1d1ba.html => global-yuanchengdao-48362.html} (56%)
+ create mode 100644 jobs/job/global-yuanchengdao-48363.html
+ create mode 100644 jobs/job/global-yuanchengdao-48364.html
+ create mode 100644 jobs/job/global-yuanchengdao-48365.html
+ rename jobs/job/{global-yuanchengdao-47989.html => global-yuanchengdao-48366.html} (57%)
+ create mode 100644 jobs/job/global-yuanchengdao-48367.html
+ create mode 100644 jobs/job/global-yuanchengdao-48368.html
+ create mode 100644 jobs/job/global-yuanchengdao-48369.html
+ create mode 100644 jobs/job/global-yuanchengdao-48370.html
+ create mode 100644 jobs/job/global-yuanchengdao-48371.html
+ create mode 100644 jobs/job/global-yuanchengdao-48372.html
+ create mode 100644 jobs/job/global-yuanchengdao-48373.html
+ create mode 100644 jobs/job/global-yuanchengdao-48374.html
+ create mode 100644 jobs/job/global-yuanchengdao-48375.html
+ create mode 100644 jobs/job/global-yuanchengdao-48376.html
+ create mode 100644 jobs/job/global-yuanchengdao-48377.html
+ create mode 100644 jobs/job/global-yuanchengdao-48378.html
+ create mode 100644 jobs/job/global-yuanchengdao-48379.html
+ create mode 100644 jobs/job/global-yuanchengdao-48380.html
+ create mode 100644 jobs/job/global-yuanchengdao-48381.html
+ create mode 100644 jobs/job/global-yuanchengdao-48382.html
+ create mode 100644 jobs/job/global-yuanchengdao-48383.html
+ create mode 100644 jobs/job/global-yuanchengdao-48384.html
+ create mode 100644 jobs/job/global-yuanchengdao-48385.html
+ create mode 100644 jobs/job/global-yuanchengdao-48386.html
+ create mode 100644 jobs/job/global-yuanchengdao-48387.html
+ create mode 100644 jobs/job/global-yuanchengdao-48388.html
+ create mode 100644 jobs/job/global-yuanchengdao-48389.html
+ create mode 100644 jobs/job/global-yuanchengdao-48390.html
+ create mode 100644 jobs/job/global-yuanchengdao-48391.html
+ create mode 100644 jobs/job/global-yuanchengdao-48392.html
+ create mode 100644 jobs/job/global-yuanchengdao-48393.html
+ create mode 100644 jobs/job/global-yuanchengdao-48394.html
+ create mode 100644 jobs/job/global-yuanchengdao-48395.html
+ rename jobs/job/{global-yuanchengdao-47199.html => global-yuanchengdao-48396.html} (54%)
+ rename jobs/job/{global-yuanchengdao-47146.html => global-yuanchengdao-48397.html} (60%)
+ create mode 100644 jobs/job/global-yuanchengdao-48398.html
+ create mode 100644 jobs/job/global-yuanchengdao-48399.html
+ create mode 100644 jobs/job/global-yuanchengdao-48400.html
+ create mode 100644 jobs/job/global-yuanchengdao-48401.html
+ create mode 100644 jobs/job/global-yuanchengdao-48402.html
+ create mode 100644 jobs/job/global-yuanchengdao-48403.html
+ create mode 100644 jobs/job/global-yuanchengdao-48404.html
+ create mode 100644 jobs/job/global-yuanchengdao-48405.html
+ create mode 100644 jobs/job/global-yuanchengdao-48406.html
+ create mode 100644 jobs/job/global-yuanchengdao-48407.html
+ create mode 100644 jobs/job/global-yuanchengdao-48408.html
+ create mode 100644 jobs/job/global-yuanchengdao-48409.html
+ create mode 100644 jobs/job/global-yuanchengdao-48410.html
+ create mode 100644 jobs/job/global-yuanchengdao-48411.html
+ create mode 100644 jobs/job/global-yuanchengdao-48412.html
+ create mode 100644 jobs/job/global-yuanchengdao-48413.html
+ rename jobs/job/{global-himalayas-64f1470754.html => global-yuanchengdao-48414.html} (50%)
+ create mode 100644 jobs/job/global-yuanchengdao-48415.html
+ create mode 100644 jobs/job/global-yuanchengdao-48416.html
+ create mode 100644 jobs/job/global-yuanchengdao-48417.html
+ create mode 100644 jobs/job/global-yuanchengdao-48418.html
+ rewrite jobs/job/ids.js (98%)
+To github.com:Consuelaz/RemoteWork.git
+   e47c178e..53887662  master -> master
+✅ Git 推送完成
