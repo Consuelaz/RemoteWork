@@ -2,6 +2,19 @@
 
 > 规则变更（2026-10-23）：money.xlsx 已从 Git 索引移除并加入 .gitignore，**只保留本地**，不再提交/推送到远程。scrape.sh 仍在本地更新该文件（追加 V2EX + who-is-hiring 数据）。
 
+## 最近一次执行: 2026-12-31 09:42
+
+**结果**: ✅ 成功（耗时约 3m，Git 已推送，远端真实 HEAD=e47c178 与本地一致）
+- **代理**: 7892 已有监听（PID 25083），v2ex 出口验证 200（V2EX 抓取代码已移除，不影响其余源）
+- 各源：Remote OK 100 / Remotive 10 / 远程岛 150 / who-is-hiring 440（含联系方式 440）/ 智联 27（严格过滤后）/ 远程工作网 800（40/40 页有效）/ Working Nomads 35 / Himalayas 100
+- **时效过滤(>89天)**: 丢弃 CN=363, Global=0
+- **汇总**: CN=1634→**1637**（+3）, Global=**2000**（顶格不变）；基线 HEAD=4e95286
+- **脱敏复核**: featured/cn/global 的 contact/applyUrl 明文全部 0；精选4文件 md5 与基线完全一致未改动
+- **SEO**: gen-seo 自动重建 8 聚合页 + 独立详情页
+- **Git**: 8de6ee4（数据+SEO）；期间 ai-news 并发推送 3d1dab6；补提交 scrape.log 尾巴 443 行 e47c178，HEAD=origin/master
+- **money.xlsx**: 427KB，插入 0 V2EX + 4 who-is-hiring（去重后），未提交
+- **页面校验**: index.html 14199 字节（未发生清空事故）；数据文件工作区全部干净
+
 ## 最近一次执行: 2026-12-30 13:26
 
 **结果**: ✅ 成功（耗时约 3m07s，Git 已推送，远端真实 HEAD=4e95286 与本地一致）
